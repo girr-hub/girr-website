@@ -444,3 +444,4 @@ textarea.inp{resize:vertical;min-height:120px}
   .safety .big{font-size:84px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+:lang(ko) .out{-webkit-text-stroke-width:1.1px}
