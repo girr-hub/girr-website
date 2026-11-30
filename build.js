@@ -207,25 +207,33 @@ function page({ title, description, canonical, body, jsonld = [], ogType = 'webs
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="기르 인사이트" href="${SITE}/insights/feed.xml">
 ${extraHead}
-${FONTS}
-<link rel="stylesheet" href="/sub.css">
-<style>${CSS}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/home.css?v=${HOME.IMG.__v}">
+<link rel="stylesheet" href="/insights.css?v=${HOME.IMG.__v}">
+<meta name="theme-color" content="#0a0a0a">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 ${IS_PREVIEW ? '<div class="preview">미리보기 화면입니다. 승인(병합)하면 실제 사이트에 게시됩니다.</div>' : ''}
-<header class="nav"><div class="wrap"><a class="logo" href="/ko/">Girr<small>기르</small></a><a class="back" href="/insights/">인사이트 전체 보기 →</a></div></header>
+${HOME.chromeTop('ko', { base: '/ko/', current: '/insights/' })}
+<main id="main">
 ${body}
-<footer><div class="wrap"><span>© ${new Date().getFullYear()} GIRR Inc. · 주식회사 기르</span><span><a href="/ko/">홈</a> · <a href="/insights/">인사이트</a> · <a href="/privacy.html">개인정보처리방침</a></span></div></footer>
+</main>
+${HOME.chromeFoot('ko', { base: '/ko/' })}
+<script src="/home.js?v=${HOME.IMG.__v}" defer></script>
 </body>
 </html>`;
 }
 const orgLd = { '@type': 'Organization', name: '주식회사 기르', alternateName: ['기르', 'GIRR'], url: SITE + '/', logo: SITE + '/og.jpg' };
 const authorLd = { '@type': 'Person', name: '이미현', alternateName: 'Sophia Lee', jobTitle: '대표이사', worksFor: orgLd, url: AUTHOR.url };
 
-function card(p) {
+function row(p, lead = false) {
   const c = CATEGORIES.find(x => x.slug === p.meta.category);
-  return `<a class="card" href="/insights/${p.meta.slug}/"><div class="meta"><span class="cat">${esc(c.name)}</span><time datetime="${p.meta.date}">${fmtDate(p.meta.date)}</time><span>${p.readMin}분 읽기</span></div><h2>${esc(p.meta.title)}</h2><p>${esc(p.meta.description)}</p></a>`;
+  return `<a class="irow${lead ? ' lead-post' : ''}" href="/insights/${p.meta.slug}/"><div class="d"><time class="mono" datetime="${p.meta.date}">${p.meta.date.replace(/-/g, '.')}</time><span class="c mono k">${esc(c.name)}</span></div><div>${lead ? '<span class="new mono">Latest</span>' : ''}<h2>${esc(p.meta.title)}</h2><p>${esc(p.meta.description)}</p></div><span class="r mono">${p.readMin} min read</span><span class="go sg" aria-hidden="true">→</span></a>`;
 }
 
 // ---------- 빌드 ----------
@@ -233,7 +241,8 @@ rmrf(OUT);
 copyDir(path.join(ROOT, 'static'), OUT);
 
 // 홈페이지: 영문 기본(/) + 한국어(/ko/)
-const { render: renderHome } = require('./home/render.js');
+const HOME = require('./home/render.js');
+const renderHome = HOME.render;
 write('index.html', renderHome('en'));
 write('ko/index.html', renderHome('ko'));
 
@@ -257,20 +266,25 @@ for (const p of posts) {
   const related = posts.filter(x => x !== p && x.meta.category === p.meta.category).slice(0, 3);
   const more = related.length < 3 ? posts.filter(x => x !== p && !related.includes(x)).slice(0, 3 - related.length) : [];
   const body = `
-<main><div class="wrap"><article class="article">
-  <nav class="crumb" aria-label="경로"><a href="/ko/">홈</a> › <a href="/insights/">인사이트</a> › <a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
-  <p class="eyebrow" style="margin-top:18px">${esc(c.name)}</p>
+<article>
+<header class="wrap art-head grid-bg">
+  <nav class="crumb mono k" aria-label="경로"><a href="/ko/">홈</a><span>/</span><a href="/insights/">인사이트</a><span>/</span><a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
   <h1>${esc(p.meta.title)}</h1>
   <p class="dek">${esc(p.meta.description)}</p>
-  <div class="byline"><span class="av" aria-hidden="true">S</span><div><b>글 · ${esc(AUTHOR.short)} (${esc(AUTHOR.name)})</b><span>${esc(AUTHOR.role)} · <time datetime="${p.meta.date}">${fmtDate(p.meta.date)}</time>${p.meta.updated ? ` · 수정 ${fmtDate(p.meta.updated)}` : ''} · ${p.readMin}분 읽기</span></div></div>
-  ${p.toc.length > 2 ? `<nav class="toc" aria-label="목차"><b>목차</b><ol>${p.toc.map(t => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ol></nav>` : ''}
-  <div class="body">${p.html}</div>
-  ${p.sources.length ? `<section class="sources" aria-label="출처"><h2>출처</h2><ol>${p.sources.map((s, i) => `<li id="src-${i + 1}">${inline(s)}</li>`).join('')}</ol></section>` : ''}
-  ${p.meta.tags.length ? `<div class="tags">${p.meta.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
-  <div class="authorbox"><b>소피아 · 이미현 (Sophia Lee)</b><p>주식회사 기르 대표이사. 국회 보좌관으로 외국인 비자 관련 입법을 맡았고, 홍콩·일본에서 7년간 외국인으로 살았습니다. 1.9만 명 규모의 재한 외국인 커뮤니티와 함께 행사·투어를 만들며 외국인 정주 데이터를 기록합니다.</p></div>
-  <div class="cta"><p>외국인 대상 행사·모객·투어가 필요하신가요?</p><a class="btn point" href="/ko/#contact">기르에 문의하기 →</a></div>
-  ${(related.length + more.length) ? `<section class="related"><h2>함께 읽으면 좋은 글</h2>${[...related, ...more].map(r => `<a href="/insights/${r.meta.slug}/">${esc(r.meta.title)}<small>${fmtDate(r.meta.date)}</small></a>`).join('')}</section>` : ''}
-</article></div></main>`;
+  <div class="byline"><span class="av" aria-hidden="true">${p.meta.category === 'essay' ? 'S' : 'G'}</span><div><b>${p.meta.category === 'essay' ? '글 · 소피아 (이미현, 기르 대표)' : '기르 GIRR 인사이트'}</b><span class="mono k"><time datetime="${p.meta.date}">${p.meta.date.replace(/-/g, '.')}</time>${p.meta.updated ? ` · 수정 ${p.meta.updated.replace(/-/g, '.')}` : ''} · ${p.readMin}분 읽기 · ${esc(c.name)}</span></div></div>
+</header>
+<div class="wrap art">
+  <aside>${p.toc.length > 2 ? `<nav class="toc" aria-label="목차"><p class="mono" style="margin:0">Contents</p><ol>${p.toc.map(t => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ol></nav>` : ''}</aside>
+  <div>
+    <div class="prose">${p.html}</div>
+    ${p.sources.length ? `<section class="src" aria-label="출처"><p class="mono" style="margin:0">Sources · 출처</p><ol>${p.sources.map((s, i) => `<li id="src-${i + 1}">${inline(s)}</li>`).join('')}</ol></section>` : ''}
+    ${p.meta.tags.length ? `<div class="itags mono k">${p.meta.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
+    <div class="abox"><span class="av" aria-hidden="true">S</span><div><b>소피아 · 이미현 (Sophia Lee)</b><p>주식회사 기르 대표이사. 국회에서 외국인 비자 관련 입법을 맡았고, 홍콩·일본에서 7년간 외국인으로 살았습니다. 1.9만 명 규모의 재한 외국인 커뮤니티와 함께 행사·투어를 만들며 외국인 정주 데이터를 기록합니다.</p></div></div>
+  </div>
+</div>
+</article>
+<section class="dk bb"><div class="wrap icta"><div><p class="eyebrow mono k"><i></i>Contact</p><h2 style="margin-top:18px">외국인 대상 행사·모객·투어,<br><span class="acc">기르와 함께 만들까요?</span></h2></div><a class="btn pri" href="/ko/#contact">행사 문의하기 <span class="ar">→</span></a></div></section>
+${(related.length + more.length) ? `<section class="wrap irel"><div class="head"><div><p class="eyebrow mono k"><i></i>Read next</p><h2 class="h2" style="font-size:clamp(30px,3.6vw,52px)">함께 읽으면 좋은 글</h2></div><a class="ul sg" href="/insights/" style="font-weight:700">전체 인사이트 →</a></div><div class="ilist">${[...related, ...more].map(r => row(r)).join('')}</div></section>` : ''}`;
   write(`insights/${p.meta.slug}/index.html`, page({
     title: `${p.meta.title} | 기르 인사이트`, description: p.meta.description, canonical: url, body, ogType: 'article',
     extraHead: `<meta property="article:published_time" content="${p.meta.date}T22:00:00+09:00"><meta property="article:author" content="이미현 (Sophia Lee)"><meta property="article:section" content="${esc(c.name)}">${p.meta.tags.map(t => `<meta property="article:tag" content="${esc(t)}">`).join('')}`,
@@ -287,16 +301,18 @@ function listPage(cat) {
   const url = cat ? `${SITE}/insights/category/${cat.slug}/` : `${SITE}/insights/`;
   const title = cat ? `${cat.name} 인사이트 | 기르 GIRR` : '외국인 인사이트 · 행사, 통계, 유학생, 창업, 비자 | 기르 GIRR';
   const desc = cat ? cat.desc : '외국인 행사, 외국인 통계, 외국인 유학생, 외국인 창업, 비자, 외국인 관광 데이터를 기르가 공식 통계와 현장 경험으로 분석합니다.';
+  const counts = c => posts.filter(p => p.meta.category === c.slug).length;
   const body = `
-<section class="ins-hero"><span class="wave" aria-hidden="true"></span><div class="wrap">
-  <p class="eyebrow">Insights${cat ? ' · ' + esc(cat.name) : ''}</p>
-  <h1>${cat ? esc(cat.name) : '외국인 인사이트'}</h1>
+<section class="wrap ins-hero grid-bg">
+  <p class="eyebrow mono k"><i></i>(Insights)${cat ? ' · ' + esc(cat.name) : ' 외국인 인사이트'}</p>
+  <h1>${cat ? esc(cat.name) : '외국인을 <span class="out">숫자로</span><br>다시 읽습니다<span class="dot">.</span>'}</h1>
   <p class="lead">${esc(desc)}</p>
-  <nav class="chips" aria-label="카테고리"><a href="/insights/"${cat ? '' : ' class="on"'}>전체</a>${CATEGORIES.map(c => `<a href="/insights/category/${c.slug}/"${cat && cat.slug === c.slug ? ' class="on"' : ''}>${esc(c.name)}</a>`).join('')}</nav>
-</div></section>
-<main><div class="wrap">
-  ${list.length ? `<div class="list">${list.map(card).join('')}</div>` : '<div class="empty"><b style="display:block;color:var(--k);font-size:calc(18px + 3px);margin-bottom:6px">곧 첫 글이 올라옵니다</b>공식 통계를 바탕으로 한 분석 글을 매일 준비하고 있습니다.</div>'}
-</div></main>`;
+  ${cat ? '' : `<div class="ins-meta"><div><p class="mono k mut">발행</p><p class="sg">${posts.length}편</p></div><div><p class="mono k mut">최근 글</p><p class="sg">${posts[0] ? posts[0].meta.date.replace(/-/g, '.') : '-'}</p></div><div><p class="mono k mut">주기</p><p class="sg">매일 2편</p></div></div>`}
+  <nav class="icats" aria-label="카테고리"><a href="/insights/"${cat ? '' : ' class="on" aria-current="page"'}>전체 <sup>${String(posts.length).padStart(2, '0')}</sup></a>${CATEGORIES.filter(c => counts(c)).map(c => `<a href="/insights/category/${c.slug}/"${cat && cat.slug === c.slug ? ' class="on" aria-current="page"' : ''}>${esc(c.name)} <sup>${String(counts(c)).padStart(2, '0')}</sup></a>`).join('')}</nav>
+</section>
+<section class="wrap" style="padding-block:56px 112px">
+  ${list.length ? `<div class="ilist">${list.map((p, i) => row(p, !cat && i === 0)).join('')}</div>` : '<div class="iempty">곧 첫 글이 올라옵니다.</div>'}
+</section>`;
   return page({
     title, description: desc, canonical: url, body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, publisher: orgLd, mainEntity: { '@type': 'ItemList', itemListElement: list.slice(0, 50).map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/insights/${p.meta.slug}/`, name: p.meta.title })) } }],

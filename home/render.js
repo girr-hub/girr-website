@@ -298,6 +298,50 @@ const T = {
 
 const pad = n => String(n).padStart(2, '0');
 
+// 공통 상단(탑바·헤더)과 하단(푸터). 인사이트 페이지도 같이 쓴다.
+// opts.base: 같은 페이지 앵커 대신 붙일 경로 (예: '/ko/'), opts.current: 현재 메뉴 href
+function chromeTop(lang, opts = {}) {
+  const t = T[lang];
+  const en = lang === 'en';
+  const base = opts.base || '';
+  const fix = h => (h.startsWith('#') ? base + h : h);
+  const navHtml = t.nav.map(([h, l]) => `<a class="ul${opts.current === h ? ' on' : ''}" href="${fix(h)}"${opts.current === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  return `<div class="dk wrap topbar mono">
+  <span class="now"><i class="live" aria-hidden="true"></i>${t.top}</span>
+  <span class="k2">${t.kst} <span id="kst">--:--</span></span>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="${t.path}" aria-label="GIRR ${en ? 'home' : '홈'}"><b>GIRR<span class="dot">/</span></b><span class="mono">${t.tagline}</span></a>
+    <nav class="nav" id="nav" aria-label="${en ? 'Main' : '주 메뉴'}">${navHtml}<a class="btn sm pri m-cta" href="${fix('#contact')}">${t.cta} <span class="ar">→</span></a></nav>
+    <div class="hdr-r">
+      <div class="lang mono" role="group" aria-label="Language"><a href="/" ${en ? 'aria-current="true"' : ''} hreflang="en" lang="en">EN</a><a href="/ko/" ${en ? '' : 'aria-current="true"'} hreflang="ko" lang="ko">KR</a></div>
+      <a class="btn sm pri" href="${fix('#contact')}">${t.cta} <span class="ar">→</span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.menu}"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>`;
+}
+function chromeFoot(lang, opts = {}) {
+  const t = T[lang];
+  const en = lang === 'en';
+  const base = opts.base || '';
+  const fix = h => (h.startsWith('#') ? base + h : h);
+  return `<footer>
+  <div class="ft-big mq sg" aria-hidden="true"><div class="l slow"><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span></div></div>
+  <div class="wrap ft-grid">
+    <div><p style="font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px">GIRR Inc. · 주식회사 기르</p><p class="mut" style="max-width:30ch">${t.ftTag}</p></div>
+    <nav aria-label="Footer"><p class="mono mut" style="margin-bottom:12px">${t.ftMenu}</p><div class="ft-menu">${t.nav.map(([h, l]) => `<a class="ul" href="${fix(h)}">${l}</a>`).join('')}<a class="ul" href="${fix('#contact')}">${t.contactL}</a><a class="ul" href="${t.other.href}" lang="${en ? 'ko' : 'en'}">${t.other.label}</a></div></nav>
+    <div><p class="mono mut" style="margin-bottom:12px">${t.ftCh}</p><a class="ul" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><br><a class="ul" href="${LINKS.kogemcon}" target="_blank" rel="noopener">KOGEMCON ↗</a><br><a class="ul" href="/insights/">${en ? 'Insights (KR)' : '인사이트'}</a></div>
+    <div class="mut"><p class="mono" style="margin-bottom:12px">${t.ftCo}</p><p>${t.co}<br><a class="ul" href="mailto:girr.official@gmail.com" style="color:var(--ink)">girr.official@gmail.com</a></p></div>
+  </div>
+  <div class="wrap ft-bot mono k"><span>© 2026 GIRR Inc. All rights reserved. · <a class="ul" href="/privacy.html">${t.privacy}</a></span><span>${t.biz}</span><a class="ul" href="${fix('#top')}" style="color:var(--ink)">${t.toTop}</a></div>
+</footer>`;
+}
+
+
 function render(lang) {
   const t = T[lang];
   const en = lang === 'en';
@@ -352,23 +396,7 @@ function render(lang) {
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 
-<div class="dk wrap topbar mono">
-  <span class="now"><i class="live" aria-hidden="true"></i>${t.top}</span>
-  <span class="k2">${t.kst} <span id="kst">--:--</span></span>
-</div>
-
-<header class="hdr">
-  <div class="wrap hdr-in">
-    <a class="logo" href="${t.path}" aria-label="GIRR ${en ? 'home' : '홈'}"><b>GIRR<span class="dot">/</span></b><span class="mono">${t.tagline}</span></a>
-    <nav class="nav" id="nav" aria-label="${en ? 'Main' : '주 메뉴'}">${navHtml}<a class="btn sm pri m-cta" href="#contact">${t.cta} <span class="ar">→</span></a></nav>
-    <div class="hdr-r">
-      <div class="lang mono" role="group" aria-label="Language"><a href="/" ${en ? 'aria-current="true"' : ''} hreflang="en" lang="en">EN</a><a href="/ko/" ${en ? '' : 'aria-current="true"'} hreflang="ko" lang="ko">KR</a></div>
-      <a class="btn sm pri" href="#contact">${t.cta} <span class="ar">→</span></a>
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.menu}"><i></i><i></i><i></i></button>
-    </div>
-  </div>
-  <div class="prog" id="prog" aria-hidden="true"></div>
-</header>
+${chromeTop(lang)}
 
 <main id="main">
 <section id="top" class="hero grid-bg">
@@ -645,16 +673,7 @@ function render(lang) {
 </section>
 </main>
 
-<footer>
-  <div class="ft-big mq sg" aria-hidden="true"><div class="l slow"><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span></div></div>
-  <div class="wrap ft-grid">
-    <div><p style="font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px">GIRR Inc. · 주식회사 기르</p><p class="mut" style="max-width:30ch">${t.ftTag}</p></div>
-    <nav aria-label="Footer"><p class="mono mut" style="margin-bottom:12px">${t.ftMenu}</p><div class="ft-menu">${t.nav.map(([h, l]) => `<a class="ul" href="${h}">${l}</a>`).join('')}<a class="ul" href="#contact">${t.contactL}</a><a class="ul" href="${t.other.href}" lang="${en ? 'ko' : 'en'}">${t.other.label}</a></div></nav>
-    <div><p class="mono mut" style="margin-bottom:12px">${t.ftCh}</p><a class="ul" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><br><a class="ul" href="${LINKS.kogemcon}" target="_blank" rel="noopener">KOGEMCON ↗</a><br><a class="ul" href="/insights/">${en ? 'Insights (KR)' : '인사이트'}</a></div>
-    <div class="mut"><p class="mono" style="margin-bottom:12px">${t.ftCo}</p><p>${t.co}<br><a class="ul" href="mailto:girr.official@gmail.com" style="color:var(--ink)">girr.official@gmail.com</a></p></div>
-  </div>
-  <div class="wrap ft-bot mono k"><span>© 2026 GIRR Inc. All rights reserved. · <a class="ul" href="/privacy.html">${t.privacy}</a></span><span>${t.biz}</span><a class="ul" href="#top" style="color:var(--ink)">${t.toTop}</a></div>
-</footer>
+${chromeFoot(lang)}
 
 <script src="/config.js"></script>
 <script src="/home.js?v=${IMG.__v}" defer></script>
@@ -663,4 +682,4 @@ function render(lang) {
 `;
 }
 
-module.exports = { render };
+module.exports = { render, chromeTop, chromeFoot, T, IMG };
