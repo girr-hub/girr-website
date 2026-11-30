@@ -271,7 +271,7 @@ for (const p of posts) {
   <nav class="crumb mono k" aria-label="경로"><a href="/ko/">홈</a><span>/</span><a href="/insights/">인사이트</a><span>/</span><a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
   <h1>${esc(p.meta.title)}</h1>
   <p class="dek">${esc(p.meta.description)}</p>
-  <div class="byline"><span class="av" aria-hidden="true">${p.meta.category === 'essay' ? 'S' : 'G'}</span><div><b>${p.meta.category === 'essay' ? '글 · 소피아 (이미현, 기르 대표)' : '기르 GIRR 인사이트'}</b><span class="mono k"><time datetime="${p.meta.date}">${p.meta.date.replace(/-/g, '.')}</time>${p.meta.updated ? ` · 수정 ${p.meta.updated.replace(/-/g, '.')}` : ''} · ${p.readMin}분 읽기 · ${esc(c.name)}</span></div></div>
+  <div class="byline">${p.meta.category === 'essay' ? '<img class="av ph" src="/img/sophia-112.webp" srcset="/img/sophia-112.webp 1x, /img/sophia-224.webp 2x" width="44" height="44" alt="소피아(이미현) 대표 사진">' : '<span class="av" aria-hidden="true">G</span>'}<div><b>${p.meta.category === 'essay' ? '글 · 소피아 (이미현, 기르 대표)' : '기르 GIRR 인사이트'}</b><span class="mono k"><time datetime="${p.meta.date}">${p.meta.date.replace(/-/g, '.')}</time>${p.meta.updated ? ` · 수정 ${p.meta.updated.replace(/-/g, '.')}` : ''} · ${p.readMin}분 읽기 · ${esc(c.name)}</span></div></div>
 </header>
 <div class="wrap art">
   <aside>${p.toc.length > 2 ? `<nav class="toc" aria-label="목차"><p class="mono" style="margin:0">Contents</p><ol>${p.toc.map(t => `<li><a href="#${t.id}">${inline(t.text)}</a></li>`).join('')}</ol></nav>` : ''}</aside>
@@ -279,7 +279,7 @@ for (const p of posts) {
     <div class="prose">${p.html}</div>
     ${p.sources.length ? `<section class="src" aria-label="출처"><p class="mono" style="margin:0">Sources · 출처</p><ol>${p.sources.map((s, i) => `<li id="src-${i + 1}">${inline(s)}</li>`).join('')}</ol></section>` : ''}
     ${p.meta.tags.length ? `<div class="itags mono k">${p.meta.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
-    <div class="abox"><span class="av" aria-hidden="true">S</span><div><b>소피아 · 이미현 (Sophia Lee)</b><p>주식회사 기르 대표이사. 국회에서 외국인 비자 관련 입법을 맡았고, 홍콩·일본에서 7년간 외국인으로 살았습니다. 1.9만 명 규모의 재한 외국인 커뮤니티와 함께 행사·투어를 만들며 외국인 정주 데이터를 기록합니다.</p></div></div>
+    <div class="abox"><img class="av ph" src="/img/sophia-112.webp" srcset="/img/sophia-112.webp 1x, /img/sophia-224.webp 2x" width="56" height="56" alt="소피아(이미현) 대표 사진"><div><b>소피아 · 이미현 (Sophia Lee)</b><p>주식회사 기르 대표이사. 국회에서 외국인 비자 관련 입법을 맡았고, 홍콩·일본에서 7년간 외국인으로 살았습니다. 1.9만 명 규모의 재한 외국인 커뮤니티와 함께 행사·투어를 만들며 외국인 정주 데이터를 기록합니다.</p></div></div>
   </div>
 </div>
 </article>

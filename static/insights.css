@@ -93,3 +93,7 @@
   .prose{font-size:17px}
   .abox{flex-direction:column}
 }
+
+.av.ph{border-radius:50%;object-fit:cover;background:var(--soft);padding:0}
+.abox .av.ph{width:56px;height:56px}
+.byline .av.ph{width:44px;height:44px}
