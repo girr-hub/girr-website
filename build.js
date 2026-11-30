@@ -214,9 +214,9 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
 </head>
 <body>
 ${IS_PREVIEW ? '<div class="preview">미리보기 화면입니다. 승인(병합)하면 실제 사이트에 게시됩니다.</div>' : ''}
-<header class="nav"><div class="wrap"><a class="logo" href="/">Girr<small>기르</small></a><a class="back" href="/insights/">인사이트 전체 보기 →</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="/ko/">Girr<small>기르</small></a><a class="back" href="/insights/">인사이트 전체 보기 →</a></div></header>
 ${body}
-<footer><div class="wrap"><span>© ${new Date().getFullYear()} GIRR Inc. · 주식회사 기르</span><span><a href="/">홈</a> · <a href="/insights/">인사이트</a> · <a href="/privacy.html">개인정보처리방침</a></span></div></footer>
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} GIRR Inc. · 주식회사 기르</span><span><a href="/ko/">홈</a> · <a href="/insights/">인사이트</a> · <a href="/privacy.html">개인정보처리방침</a></span></div></footer>
 </body>
 </html>`;
 }
@@ -231,6 +231,11 @@ function card(p) {
 // ---------- 빌드 ----------
 rmrf(OUT);
 copyDir(path.join(ROOT, 'static'), OUT);
+
+// 홈페이지: 영문 기본(/) + 한국어(/ko/)
+const { render: renderHome } = require('./home/render.js');
+write('index.html', renderHome('en'));
+write('ko/index.html', renderHome('ko'));
 
 const files = fs.existsSync(CONTENT) ? fs.readdirSync(CONTENT).filter(f => f.endsWith('.md')) : [];
 const posts = files.map(f => {
@@ -253,7 +258,7 @@ for (const p of posts) {
   const more = related.length < 3 ? posts.filter(x => x !== p && !related.includes(x)).slice(0, 3 - related.length) : [];
   const body = `
 <main><div class="wrap"><article class="article">
-  <nav class="crumb" aria-label="경로"><a href="/">홈</a> › <a href="/insights/">인사이트</a> › <a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
+  <nav class="crumb" aria-label="경로"><a href="/ko/">홈</a> › <a href="/insights/">인사이트</a> › <a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
   <p class="eyebrow" style="margin-top:18px">${esc(c.name)}</p>
   <h1>${esc(p.meta.title)}</h1>
   <p class="dek">${esc(p.meta.description)}</p>
@@ -263,7 +268,7 @@ for (const p of posts) {
   ${p.sources.length ? `<section class="sources" aria-label="출처"><h2>출처</h2><ol>${p.sources.map((s, i) => `<li id="src-${i + 1}">${inline(s)}</li>`).join('')}</ol></section>` : ''}
   ${p.meta.tags.length ? `<div class="tags">${p.meta.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   <div class="authorbox"><b>소피아 · 이미현 (Sophia Lee)</b><p>주식회사 기르 대표이사. 국회 보좌관으로 외국인 비자 관련 입법을 맡았고, 홍콩·일본에서 7년간 외국인으로 살았습니다. 1.9만 명 규모의 재한 외국인 커뮤니티와 함께 행사·투어를 만들며 외국인 정주 데이터를 기록합니다.</p></div>
-  <div class="cta"><p>외국인 대상 행사·모객·투어가 필요하신가요?</p><a class="btn point" href="/#contact">기르에 문의하기 →</a></div>
+  <div class="cta"><p>외국인 대상 행사·모객·투어가 필요하신가요?</p><a class="btn point" href="/ko/#contact">기르에 문의하기 →</a></div>
   ${(related.length + more.length) ? `<section class="related"><h2>함께 읽으면 좋은 글</h2>${[...related, ...more].map(r => `<a href="/insights/${r.meta.slug}/">${esc(r.meta.title)}<small>${fmtDate(r.meta.date)}</small></a>`).join('')}</section>` : ''}
 </article></div></main>`;
   write(`insights/${p.meta.slug}/index.html`, page({
@@ -311,7 +316,7 @@ ${posts.slice(0, 30).map(p => `<item><title>${esc(p.meta.title)}</title><link>${
 
 // 사이트맵
 const urls = [
-  { loc: SITE + '/', pri: '1.0' }, { loc: SITE + '/insights/', pri: '0.9', mod: posts[0] && posts[0].meta.date },
+  { loc: SITE + '/', pri: '1.0' }, { loc: SITE + '/ko/', pri: '1.0' }, { loc: SITE + '/insights/', pri: '0.9', mod: posts[0] && posts[0].meta.date },
   ...CATEGORIES.map(c => ({ loc: `${SITE}/insights/category/${c.slug}/`, pri: '0.6' })),
   ...posts.map(p => ({ loc: `${SITE}/insights/${p.meta.slug}/`, pri: '0.8', mod: p.meta.updated || p.meta.date })),
   { loc: SITE + '/careers.html', pri: '0.5' }, { loc: SITE + '/privacy.html', pri: '0.2' },

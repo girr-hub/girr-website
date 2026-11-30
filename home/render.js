@@ -1,0 +1,666 @@
+// 홈페이지(영문 기본 / 한국어) 생성기. build.js 가 dist/index.html, dist/ko/index.html 로 씁니다.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const SITE = 'https://www.girr.co.kr';
+const IMG = JSON.parse(fs.readFileSync(path.join(__dirname, 'images.json'), 'utf8'));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// 반응형 사진: /img/home/<key>-<w>.webp
+function pic(key, alt, { sizes = '(max-width: 900px) 100vw, 50vw', cls = '', eager = false, style = '' } = {}) {
+  const m = IMG[key];
+  if (!m) throw new Error('사진 없음: ' + key);
+  const srcset = m.w.map(w => `/img/home/${key}-${w}.webp ${w}w`).join(', ');
+  const def = m.w.find(w => w >= 1200) || m.w[m.w.length - 1];
+  return `<img src="/img/home/${key}-${def}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}>`;
+}
+
+const LINKS = {
+  instagram: 'https://www.instagram.com/girr_official_/',
+  kogemcon: 'https://kojaemcon.vercel.app',
+  press: [
+    'https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03322646642301104',
+    'https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04372246642337512',
+    'https://plus.hankyung.com/apps/newsinside.view?aid=202510304327d&category=&sns=y',
+    'https://www.newsis.com/view/NISX20260429_0003611932',
+    'https://news.mtn.co.kr/news-detail/2026082411273484165',
+    'https://www.venturesquare.net/1114724/',
+  ],
+};
+
+// 행사 실적 (공통 데이터)
+const EVENTS = [
+  { cat: 'public', date: '2026.11.18', img: 'forum', scale: '200' },
+  { cat: 'meetup', date: '2026.09.16', img: 'group', scale: '80' },
+  { cat: 'expo', date: '2026.06.04–07', img: 'booth', scale: '5,300' },
+  { cat: 'public', date: '2026.05.05', img: 'kids', scale: '25,000' },
+  { cat: 'expo', date: '2026.04.17–19', img: 'expo', scale: '2,100' },
+  { cat: 'expo', date: '2026.03.19–22', img: 'naenara', scale: '3,500' },
+  { cat: 'meetup', date: '2025.09.18', img: 'dragon', scale: '100+' },
+  { cat: 'public', date: '2025.09.11–12', img: 'jobs', scale: '200' },
+  { cat: 'public', date: '2025.09.03', img: 'gender', scale: '500' },
+  { cat: 'public', date: '2025.06.10', img: 'social', scale: '600' },
+];
+
+const T = {
+  en: {
+    lang: 'en', locale: 'en_US', path: '/',
+    title: 'GIRR | Global Event Partner — MICE, International Audience & Local Tours in Korea',
+    desc: 'GIRR is a Seoul-based global event partner. MICE and public events, international audience recruitment from a 19K foreign-resident community, multilingual operations and regional local tours — with one team.',
+    skip: 'Skip to content',
+    top: 'Now planning the 2027 season — public, hotel & brand events', kst: 'Seoul · KST',
+    tagline: 'Global event partner',
+    nav: [['#work', 'Work'], ['#services', 'Services'], ['#strengths', 'Strengths'], ['#about', 'About'], ['/insights/', 'Insights'], ['/careers.html', 'Careers']],
+    menu: 'Menu', cta: 'Start a project',
+    eyebrow: 'MICE &amp; global events · Seoul, since 2025',
+    h1: ['Cheers.', 'Applause.', 'Resonance'],
+    heroP: 'The global event partner that fills every room with cheers and applause — <span class="mut">concept, international audience, multilingual operations and the final report, with one team.</span>',
+    profileBtn: 'Company profile',
+    meta: [['Est.', 'Aug 2025'], ['Delivered', '120 events'], ['In one room', '28 nationalities']],
+    scroll: 'Scroll',
+    featured: 'Featured', featuredT: 'WAVE OF GSC Global Meetup · 2026.09.16',
+    heroAlt: 'International participants at the WAVE OF GSC Global Meetup with Tyler Rasch',
+    marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
+    numEy: '(00) GIRR in numbers', numH: 'Fifteen months.<br><span class="out">No pause.</span>',
+    numP: 'Since incorporating in August 2025 we have run public ceremonies, expos, forums, global meetups and regional tour pilots back to back.',
+    stats: [
+      { k: 'Events', n: 120, u: '', t: 'Events delivered', s: '2025–2026, in one year', h: 120, a: true },
+      { k: 'KTO', n: 3, u: 'yrs', t: 'Better里 official operator', s: 'Korea Tourism Organization, three years running', h: 56 },
+      { k: 'Community', n: 19, u: 'K', t: 'Instagram followers', s: 'Our own foreign-resident community', h: 96 },
+      { k: 'Reach', n: 28, u: '', t: 'Nationalities', s: 'At a single global meetup', h: 76 },
+    ],
+    workEy: '(01) Track record', workH: 'Different scale.<br>Same standard<span class="dot">.</span>',
+    filters: [['all', 'All'], ['public', 'Public &amp; forums'], ['expo', 'Expo booths'], ['meetup', 'Global meetups']],
+    filterLabel: 'Filter events',
+    cols: ['No.', 'Date', 'Event', 'Client', 'Attendance'], pax: 'pax',
+    ev: [
+      ['2026 Yonsei Future INVEST FORUM', 'Yonsei University Mirae Campus'],
+      ['WAVE OF GSC Global Meetup', 'Global Startup Center (KISED)'],
+      ['41st Seoul International Tourism Fair — Incheon Pavilion', 'SITF Organizing Committee'],
+      ['104th Children’s Day Celebration', 'Incheon Metropolitan City'],
+      ['6th Korea Festival Expo — Incheon Pavilion', 'Korea Local Newspaper Association'],
+      ['23rd Naenara Travel Fair — Incheon Pavilion', 'Ministry of Culture, Sports and Tourism'],
+      ['GIRR × Seoul Dragon City Global Meetup', 'Seoul Dragon City Hotel'],
+      ['2nd Korea Jobs Forum 2025', 'Incheon Metropolitan City'],
+      ['Incheon Gender Equality Day Ceremony', 'Incheon Metropolitan City'],
+      ['10th Anniversary, Community Social Security Council', 'Incheon Metropolitan City'],
+    ],
+    casesEy: 'Case files', allEvents: 'Talk to us about yours →',
+    cases: [
+      { img: 'forum', alt: 'Investor presentation at the Future INVEST FORUM, Yonsei University', big: '200 attendees', k: 'MICE · Investment forum · 2026.11', n: '2026 Yonsei Future INVEST FORUM', s: 'Yonsei University Mirae Campus · 6 investors incl. Bluepoint Partners and Y&amp;Archer', f: 'IR × investor matching · Plan, run, install' },
+      { img: 'group', alt: 'Group photo of WAVE OF GSC Global Meetup participants', big: '80 attendees', k: 'MICE · Global meetup · 2026.09', n: 'WAVE OF GSC Global Meetup', s: 'Hosted by GSC under KISED · Delivered solely by GIRR', f: 'Talk by Tyler Rasch · Plan, audience, run' },
+      { img: 'booth', alt: 'Lucky-ball event at the Incheon booth', big: 'Best Booth Award', a: true, k: 'Expo · Booth · 2026.06', n: 'Seoul International Tourism Fair — Incheon', s: '41st edition · SITF Organizing Committee', f: '5,300 visitors · 2-min average dwell' },
+      { img: 'kids', alt: 'Families filling the Children’s Day venue', big: '25,000 · 2.5× forecast', k: 'Public · Festival · 2026.05', n: '104th Children’s Day Celebration', s: 'Hosted by Incheon Metropolitan City', f: 'Zero safety incidents · 60+ staff' },
+      { img: 'dragon', alt: 'Rooftop global meetup at Seoul Dragon City', big: '28 nationalities', k: 'Private · Hotel meetup · 2025.09', n: 'GIRR × Seoul Dragon City Global Meetup', s: 'Seoul Dragon City Hotel, pocha34', f: 'KRW 5M+ same-day sales · 60+ posts' },
+      { img: 'jobs', alt: 'Ballroom at the Korea Jobs Forum', big: '17 provinces', k: 'Public · MICE forum · 2025.09', n: '2nd Korea Jobs Forum 2025', s: 'Incheon · Korea Regional Employment Association', f: '200 people · 2 days · Student job fair' },
+    ],
+    pEy: '(02) Partner network', pH: 'From city halls<br>to <span class="acc">global brands</span>.', pP: 'Public institutions, hotels, brands and universities that trust us with their rooms.',
+    partners: [
+      ['Public', '10', 'Korea Tourism Organization · Incheon Metropolitan City · Danyang · Jecheon · Gimje · KISED · Global Startup Center · Daejeon · Gangwon · Incheon Center for Creative Economy &amp; Innovation ·'],
+      ['Hotels', '04', 'Seoul Dragon City · INSPIRE · Paradise · Sky Park Hotel · Seoul Dragon City · INSPIRE · Paradise · Sky Park Hotel ·'],
+      ['Brands', '04', 'Amorepacific · Papa Recipe · and more · Amorepacific · Papa Recipe · and more ·'],
+      ['Campus', '08', 'Seoul National · Hanyang · HUFS · Sejong · Dankook · Yonsei · Dongduk Women’s · International Student Council (8 countries) ·'],
+    ],
+    sEy: '(03) What we do', sH: 'Three ways<br>we fill a room<span class="dot">.</span>',
+    services: [
+      { k: 'MICE', t: 'MICE &amp; public events', d: 'Ceremonies, expo booths, forums and conferences — from planning and protocol to on-site operations and the final report.', tags: ['Ceremonies', 'Expo booths', 'Forums', 'Protocol'] },
+      { k: 'Audience', t: 'International audience &amp; global meetups', d: 'We recruit the right international participants through our 19K community and KOGEMCON — then run the room.', tags: ['Recruitment', 'Meetups', 'KOGEMCON'] },
+      { k: 'Local', t: 'Regional local tours', d: 'Regional assets become tours for foreign residents, run as pilots for local governments and the Korea Tourism Organization.', tags: ['Better里', 'Pilots', 'UGC'] },
+    ],
+    eEy: '(04) MICE, end to end', eH: 'One contract.<br><span class="out">Plan to archive.</span>', eP: 'One point of contact. One point of accountability. Results loop back into the next plan.',
+    stepWord: 'Step',
+    steps: [['Plan &amp; design', 'Event identity, space and visual branding.'], ['International audience', 'Targeted recruitment from our own 19K community.'], ['Multilingual operations', 'Incident-free operations and protocol with EN · ZH · JA staff.'], ['Results archive', 'Data report and UGC amplification.']],
+    loop: 'Results feed straight into the next event plan',
+    ops: [['Risk management', 'Separate decision lines cut the chance of incidents at every stage.'], ['Parallel delivery', 'Independent decision lines let us run several events at once.'], ['Real-time improvement', 'Participant insights are analysed on site and applied immediately.']],
+    rEy: '(05) Relational tourism', rH: 'Regions, meet foreigners.<br><span class="out">Found with data.</span>',
+    rel: [['Hyper-local tours', '92.2%', 'Average satisfaction'], ['Hyper-local tours', '35%', 'Repeat participation (tours, max.)'], ['Audience marketing', '8.2%', 'Conversion on our own channels', true], ['Audience marketing', '18.3%', 'Conversion via student associations', true]],
+    rNote: '* Measured on site at Korea Tourism Organization Better里 regional pilot tours.',
+    rCap: 'Danyang · Better里 · Winter', rAlt: 'Foreign participants on a winter tour in Danyang',
+    dEy: '(06) Differentiation &amp; safety', dH: 'Audience <span class="acc">and</span> safety.<br><span class="out">We own both.</span>',
+    cmpCap: 'Core capabilities compared', cmpCols: ['Capability', 'Typical agency', 'GIRR'], yes: 'Yes',
+    cmp: [['Expertise in Korea’s foreign residents', 'Partial'], ['Own recruitment channels &amp; platform', 'None'], ['In-house multilingual operations', 'Partial'], ['Understanding of public governance', 'Partial'], ['Data-driven results reports', 'Partial']],
+    safeK: 'Safety record', safeT: '70,000 attendees. Zero incidents.',
+    safety: [['Pre-event health check', 'Participant condition confirmed before the event.'], ['Multilingual safety manual', 'English, Chinese and Japanese guidance on site.'], ['24/7 emergency line', 'A live contact system throughout the event.'], ['Event liability insurance', 'Coverage for unexpected incidents.']],
+    cEy: '(07) Our channels', cH: 'Agencies make events.<br><span class="acc">We bring the people.</span>', cP: 'Our own 19K community and booking platform recruit international participants directly — no paid media required.',
+    ig: { k: 'Instagram', h: '@girr_official_', figs: [['19K', 'Followers'], ['84', 'Posts'], ['50K', 'Top poster views']], d: 'Tours, socials, conventions and event promotion — where Korea’s foreign-resident community meets GIRR first.', b: 'Open Instagram', alt: 'GIRR Instagram profile' },
+    kg: { k: 'KOGEMCON', h: 'Event booking platform', tags: ['Party', 'Tour', 'Meetup', 'Language', 'Social', 'Culture'], d: 'Our own platform where foreign residents find, book and pay for events and tours in Korea — straight from our Instagram content.', b: 'Open KOGEMCON', alt: 'KOGEMCON app home screen' },
+    tEy: '(08) Local tour · Oct 2024 — now', tH: 'Korea’s small towns,<br><span class="out">lived first-hand.</span>',
+    tP: 'Korea Tourism Organization Better里 tours in Jecheon, Danyang and Gimje — cauldron tofu, kimchi-making, mission shopping and a local cooking contest. Residents meet foreigners, and the visit turns into local spending. 30–35 people per tour.',
+    regions: [['Danyang', 'Better里 · 2024 · 2025', 'k'], ['Jecheon', 'Better里 · 2025', 'k'], ['Gimje', 'Better里 · 2026', 'a'], ['Cheorwon', 'Inbound pilot · 2026', ''], ['Buyeo', 'DJ–Chungnam Tourism · 2026', '']],
+    tStats: [['480', 'Participants from 28 countries'], ['92.2%', 'Average satisfaction'], ['80+', 'Participant UGC per tour'], ['35%', 'Repeat participation (max.)'], ['50K', 'Views per poster (max.), no ads']],
+    tours: [['gimje', 'Case 01', 'Better里 Gimje 2026', 'Mystery content tour for international students', 'Mystery tour participants in front of a modern building in Gimje'], ['cheorwon', 'Case 02', 'Cheorwon Pilot 2026', 'Inbound tourism pilot · Gangwon', 'Pilot tour participants at a market in Cheorwon'], ['gimje2', 'Case 03', 'Better里 Gimje 2026', 'Local experience tour for international students', 'Local experience tour participants in Gimje'], ['buyeo', 'Case 04', 'DJ–Chungnam Tourism 2026', 'Inbound tourism pilot · Buyeo', 'Participants at the BUYEO sculpture']],
+    mEy: '(09) Mission', mH: 'We design the moment<br>a crowd <span class="acc">reacts out loud</span>.',
+    mission: [['Cheers &amp; applause', 'We plan flow, stage and participation around the moment people clap and react.'], ['Resonance', 'On-site data and reviews confirm results — and shape the next event.'], ['Global', 'Multilingual staff and our community bring Koreans and foreigners into one room.'], ['Event partner', 'One team owns planning, audience, operations and the final report.']],
+    coEy: '(10) Company', coH: 'A data-driven<br>global event company.',
+    facts: [['Company', 'GIRR Inc. (주식회사 기르)'], ['Founded', 'August 5, 2025'], ['CEO', 'Lee Mihyun'], ['HQ', '6F, 20 Teheran-ro 114-gil, Gangnam-gu, Seoul'], ['Business', 'Exhibition, convention &amp; event agency / Domestic travel agency'], ['Platform', '<a class="ul" href="https://kojaemcon.vercel.app" target="_blank" rel="noopener">KOGEMCON ↗</a>']],
+    tmEy: '(11) Leadership &amp; team', tmH: 'We plan the event<br><span class="out">and design the visuals.</span>',
+    ceoRole: 'Founder &amp; CEO', ceoName: 'Lee Mihyun', ceoAlt: 'Lee Mihyun, Founder and CEO of GIRR',
+    ceo: [['Education', 'Political Science &amp; Diplomacy, Dankook University'], ['Protocol &amp; planning', 'Former National Assembly secretary; event flow and VIP protocol'], ['Global', 'Former sales director for global beauty and F&amp;B brands']],
+    quote: 'Different nationalities, cheering at the same moment. We design global events for that one scene.',
+    team: [['Planning', 'Concepts, programs, budgets, SOPs, proposals and bids'], ['Design', 'Key visuals, space and signage, posters, photo and short-form'], ['Operations', 'Five languages on site; protocol, safety, flow and staffing'], ['Sales', 'Public sector, hotels and brands; partner management'], ['Management', 'Contracts, settlement, insurance, KPI reports']],
+    langs: 'Languages on site — KO · EN · ZH · JA · MS',
+    meEy: '(12) Media', meH: 'In the press<span class="dot">.</span>', meNote: '6 articles · 2025 — 2026',
+    media: [['Edaily', '2025.09.17', 'GIRR and Encowithus complete a foreigner-only local tour in Jecheon'], ['Edaily', '2025.10.28', 'GIRR and Encowithus complete the foreigner-only “Danyang Running Tour”'], ['Hankyung', '2025.10.30', 'GIRR offers travel, social networking and living info for international students'], ['Newsis', '2026.04.29', 'Reviving regions through tourism: KTO runs “Better里” in Gimje and Gangjin'], ['MTN', '2026.08.24', 'Gimje completes mystery tour “Arirang, the Unfinished Song”'], ['Venture Square', '2026.09', 'GSC and Tyler Rasch introduce the K-startup ecosystem to foreign founders']],
+    kr: ' <span class="mono" style="opacity:.6">(KR)</span>',
+    caEy: '(13) Careers', caH: 'Help us design<br>the <span class="out">roar</span> of the crowd.', caP: 'Join us across events, tours and our platform. If you have taken an event all the way from plan to finish, we want to hear from you.',
+    jobPills: ['Always open', 'Gangnam, Seoul', 'Full-time'], jobT: 'Event &amp; Tour Planning–Operations Manager',
+    jobL: ['MICE, public events and global meetups — planning, on-site operations, reporting', 'Local tours with local governments and tourism organisations', 'Proposals and public bids; KOGEMCON event content'],
+    lookK: 'What we look for',
+    look: [['Project planning', 'Top priority', 'You have aligned stakeholders and budget to deliver an event end to end.', true], ['Program design', 'Plus', 'An eye for raising one program’s quality and creating moments people react to.'], ['Business thinking', 'Growth signal', 'You want to design structures that repeat and scale.']],
+    process: ['Application', 'Assignment', 'Interview', 'Join'], rolesBtn: 'View open roles',
+    prEy: '(14) Company profile', prH: 'The GIRR<br>profile, <span class="out">in 12 pages.</span>', prP: 'Leave your email and download the PDF instantly — ready for proposal reviews and internal reports.',
+    toc: ['Company overview &amp; GIRR in numbers', 'Services and how we deliver MICE', '10 selected events', 'Regional local tour results', 'Audience channels and safety', 'Partners, team and press'],
+    pdfMeta: 'PDF · 12 pages · Korean · Nov 2026',
+    bEmail: 'Work email *', bOrg: 'Organization', bEmailPh: 'name@organization.com', bOrgPh: 'Organization or company',
+    bAgree: '<b>[Required]</b> I agree to the collection and use of my email and organization name to receive the company profile and respond to business inquiries. Kept for one year from collection, then deleted. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">Privacy policy</a>)',
+    bMkt: '<b>[Optional]</b> Send me GIRR event and service news by email.', bBtn: 'Download PDF',
+    ctEy: '(15) Contact', ctH: 'Let’s make<br><span class="acc">some noise.</span>',
+    aud: [['Public sector &amp; local governments', 'Hit foreign-visitor targets in numbers and raise regional awareness with multilingual UGC.'], ['Hotels, venues &amp; brands', 'Grow revenue with precisely targeted audiences and keep the experience as brand data.'], ['Tourism foundations &amp; associations', 'Build relational tourism models from regional assets, with accountable network results.']],
+    email: 'Email', address: 'Address', addr: '6F, 20 Teheran-ro 114-gil,<br>Gangnam-gu, Seoul, Korea', copy: 'Copy',
+    formH: 'Event &amp; partnership inquiry', typeL: 'Inquiry type *',
+    types: ['Event planning &amp; ops', 'International audience', 'Local tours', 'Partnership &amp; other'],
+    f: { name: 'Name *', org: 'Organization *', email: 'Email *', tel: 'Phone', date: 'Preferred date', datePh: 'e.g. May 2027', size: 'Expected attendance', sizeOpts: ['Select', 'Under 100', '100–500', '500–3,000', '3,000+', 'Not sure yet'], msg: 'Tell us about the event *', msgPh: 'Goals, audience, venue, budget range…' },
+    cAgree: 'I agree to the collection and use of my name, phone and email to answer this inquiry. Deleted without delay once the inquiry is resolved. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">Privacy policy</a>)',
+    cBtn: 'Send inquiry', cNote: 'Opens your mail app with the details filled in.',
+    ftTag: 'The global event partner that fills every room with cheers and applause.',
+    ftMenu: 'Menu', ftCh: 'Channels', ftCo: 'Company', contactL: 'Contact',
+    co: 'CEO Lee Mihyun<br>Business reg. 406-81-07423<br>6F, 20 Teheran-ro 114-gil, Gangnam-gu, Seoul',
+    privacy: 'Privacy policy', biz: 'Exhibition, convention &amp; event agency / Domestic travel agency', toTop: 'Back to top ↑',
+    other: { code: 'KR', href: '/ko/', label: '한국어' },
+  },
+  ko: {
+    lang: 'ko', locale: 'ko_KR', path: '/ko/',
+    title: '기르 GIRR | 글로벌 행사·MICE 전문 기업 — 외국인 모객·로컬 투어',
+    desc: '기르(GIRR)는 외국인 행사·투어·MICE 전문 기업입니다. 함성과 박수가 가득한 울림있는 글로벌 행사 파트너. MICE·공공행사 운영, 1.9만 외국인 커뮤니티 기반 모객, 다국어 운영, 지역 연계 로컬 투어.',
+    skip: '본문 바로가기',
+    top: '2027 시즌 행사를 준비하고 있습니다 — 공공·호텔·브랜드 행사', kst: 'Seoul · KST',
+    tagline: '글로벌 행사 파트너',
+    nav: [['#work', '레퍼런스'], ['#services', '사업'], ['#strengths', '강점'], ['#about', '회사소개'], ['/insights/', '인사이트'], ['/careers.html', '채용']],
+    menu: '메뉴', cta: '행사 문의',
+    eyebrow: 'MICE · 글로벌 행사 · 서울, 2025년부터',
+    h1: ['함성과', '박수가 가득한', '울림'],
+    heroP: '함성과 박수가 가득한 울림있는 글로벌 행사 파트너. <span class="mut">기획부터 외국인 모객, 다국어 현장 운영, 결과 리포트까지 한 팀으로 수행합니다.</span>',
+    profileBtn: '회사소개서 받기',
+    meta: [['설립', '2025년 8월'], ['누적 수행', '행사 120회'], ['한 자리에', '28개국']],
+    scroll: 'Scroll',
+    featured: 'Featured', featuredT: 'WAVE OF GSC 글로벌 밋업 · 2026.09.16',
+    heroAlt: '타일러 라쉬와 함께한 WAVE OF GSC 글로벌 밋업의 외국인 참가자들',
+    marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
+    numEy: '(00) 숫자로 보는 기르', numH: '15개월,<br><span class="out">쉬지 않았습니다.</span>',
+    numP: '2025년 8월 법인 설립 이후 공공 기념행사, 박람회, 포럼, 글로벌 밋업, 지역 실증 투어를 쉬지 않고 운영해 왔습니다.',
+    stats: [
+      { k: 'Events', n: 120, u: '회', t: '누적 행사 수행', s: '2025~2026년, 1년 기준', h: 120, a: true },
+      { k: 'KTO', n: 3, u: '년', t: 'Better里 공식 수행사', s: '한국관광공사 지역 관광 사업, 3년 연속', h: 56 },
+      { k: 'Community', n: 19, u: 'K', t: '인스타그램 팔로워', s: '재한 외국인 중심 자체 커뮤니티', h: 96 },
+      { k: 'Reach', n: 28, u: '개국', t: '밋업 참가자 국적', s: '서울드래곤시티 글로벌 밋업 기준', h: 76 },
+    ],
+    workEy: '(01) 주요 행사 수행 사례', workH: '규모는 달라도<br>기준은 같습니다<span class="dot">.</span>',
+    filters: [['all', '전체'], ['public', '공공 행사·포럼'], ['expo', '박람회 부스'], ['meetup', '글로벌 밋업']],
+    filterLabel: '행사 분류',
+    cols: ['No.', '일시', '행사명', '주최·발주', '규모'], pax: '명',
+    ev: [
+      ['2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스'],
+      ['WAVE OF GSC 글로벌 밋업', '창업진흥원 산하 GSC'],
+      ['제41회 서울국제관광전 인천관', '서울국제관광전조직위'],
+      ['제104회 어린이날 기념행사', '인천광역시'],
+      ['제6회 대한민국 대표 축제박람회 인천관', '한국지방신문협회'],
+      ['제23회 내나라 여행박람회 인천관', '문화체육관광부'],
+      ['기르 × 서울드래곤시티 글로벌 밋업', '서울드래곤시티호텔'],
+      ['2025 제2회 대한민국 일자리 포럼', '인천광역시'],
+      ['인천광역시 양성평등의 날 기념행사', '인천광역시'],
+      ['지역사회보장협의체 10주년 기념행사', '인천광역시'],
+    ],
+    casesEy: 'Case files', allEvents: '우리 행사 상담하기 →',
+    cases: [
+      { img: 'forum', alt: '연세대 미래캠퍼스 컨버전스홀에서 열린 미래 INVEST FORUM 발표 현장', big: '200명', k: 'MICE · 투자 포럼 · 2026.11', n: '2026 연세 미래 INVEST FORUM', s: '연세대학교 미래캠퍼스 · 블루포인트파트너스, 강쎈, 와이앤아처 등 투자사 6개사', f: '기업별 IR·투자사 매칭 · 기획·운영·설치' },
+      { img: 'group', alt: 'WAVE OF GSC 글로벌 밋업 참가자 단체 사진', big: '80명', k: 'MICE · 글로벌 밋업 · 2026.09', n: 'WAVE OF GSC 글로벌 밋업', s: '창업진흥원 산하 GSC 주최 · 기르 단독 수행', f: '타일러 라쉬 특강 · 기획·모객·운영' },
+      { img: 'booth', alt: '서울국제관광전 인천관 부스 럭키볼 이벤트', big: '최우수 부스운영상', a: true, k: 'EXPO · 부스 운영 · 2026.06', n: '제41회 서울국제관광전 인천관', s: '서울국제관광전조직위 주최', f: '방문 5,300 · 평균 체류 2분' },
+      { img: 'kids', alt: '어린이날 행사장을 메운 가족 방문객', big: '2.5만 명 (예상 1만)', k: 'PUBLIC · 축제 운영 · 2026.05', n: '제104회 어린이날 기념행사', s: '인천광역시 주최·주관', f: '안전사고 0건 · 운영 인력 60+' },
+      { img: 'dragon', alt: '서울드래곤시티 루프탑 글로벌 밋업', big: '28개국', k: 'PRIVATE · 호텔 밋업 · 2025.09', n: '기르 × 서울드래곤시티 글로벌 밋업', s: '서울드래곤시티호텔 pocha34', f: '당일 매출 500만원+ · SNS 콘텐츠 60건+' },
+      { img: 'jobs', alt: '홀리데이 인 볼룸 일자리 포럼 전경', big: '17개 시·도', k: 'PUBLIC · MICE 포럼 · 2025.09', n: '2025 제2회 대한민국 일자리 포럼', s: '인천광역시 주최 · 한국지역고용학회 추계학술대회', f: '200명 · 2일 · 유학생 취업박람회' },
+    ],
+    pEy: '(02) 파트너', pH: '공공기관부터<br><span class="acc">글로벌 브랜드</span>까지.', pP: '행사장을 맡겨 주신 공공기관, 호텔, 브랜드, 대학입니다.',
+    partners: [
+      ['공공·지자체', '10', '한국관광공사 · 인천광역시 · 단양군 · 제천시 · 김제시 · 창업진흥원 · 글로벌스타트업센터 · 대전창조경제혁신센터 · 강원창조경제혁신센터 · 인천창조경제혁신센터 ·'],
+      ['호텔·베뉴', '04', '서울드래곤시티 · 인스파이어 · 파라다이스 · 스카이파크 호텔 · 서울드래곤시티 · 인스파이어 · 파라다이스 · 스카이파크 호텔 ·'],
+      ['뷰티·브랜드', '04', '아모레퍼시픽 · 파파레시피 · 에가톳 · 이엘뷰티엔바이오 · 아모레퍼시픽 · 파파레시피 · 에가톳 · 이엘뷰티엔바이오 ·'],
+      ['대학', '08', '서울대 · 한양대 · 한국외대 · 세종대 · 단국대 · 연세대 · 동덕여대 · 8개국 국제유학생협의회 ·'],
+    ],
+    sEy: '(03) 기르가 하는 일', sH: '행사장을 채우는<br>세 가지 방법<span class="dot">.</span>',
+    services: [
+      { k: 'MICE', t: 'MICE · 공공행사 운영', d: '기념행사, 박람회 부스, 포럼, 컨퍼런스를 기획부터 의전·현장 운영, 결과 리포트까지 수행합니다.', tags: ['기념행사', '박람회 부스', '포럼', '의전'] },
+      { k: 'Audience', t: '외국인 모객 · 글로벌 밋업', d: '1.9만 자체 커뮤니티와 예약 플랫폼 코잼컨으로 타깃별 외국인 참가자를 모으고 행사를 운영합니다.', tags: ['모객', '밋업', '코잼컨'] },
+      { k: 'Local', t: '지역 연계 로컬 투어', d: '지역 자원을 발굴해 재한 외국인 대상 투어를 만들고, 지자체·관광공사 실증사업을 수행합니다.', tags: ['Better里', '실증사업', 'UGC'] },
+    ],
+    eEy: '(04) MICE End-to-End', eH: '한 번의 계약으로<br><span class="out">기획부터 아카이빙까지.</span>', eP: '창구는 하나, 책임도 하나입니다. 결과 데이터는 다음 행사 기획에 반영합니다.',
+    stepWord: 'Step',
+    steps: [['기획·디자인', '행사 아이덴티티, 공간·비주얼 브랜딩 설계'], ['외국인 유치', '자체 1.9만 커뮤니티에서 타깃별 모객'], ['다국어 운영', '영·중·일 상근 인력의 무사고 운영과 의전'], ['성과 아카이빙', '데이터 결과 리포트와 UGC 확산']],
+    loop: '결과 데이터를 다음 행사 기획에 반영합니다',
+    ops: [['리스크 관리', '의사결정 라인을 나눠 단계별 사고 가능성을 낮춥니다.'], ['동시 다발 대응', '결정 라인이 분리돼 여러 행사를 동시에 진행합니다.'], ['실시간 개선', '참가자 인사이트를 현장에서 분석해 바로 반영합니다.']],
+    rEy: '(05) 관계형 관광', rH: '지역과 외국인을 잇고,<br><span class="out">데이터로 타깃을 찾습니다.</span>',
+    rel: [['하이퍼 로컬 투어', '92.2%', '평균 만족도'], ['하이퍼 로컬 투어', '35%', '재참여율 (투어 행사 분야, 최대)'], ['외국인 모객 마케팅', '8.2%', '자체 채널 전환율', true], ['외국인 모객 마케팅', '18.3%', '유학생회 협력 전환율', true]],
+    rNote: '* 수치는 한국관광공사 배터리(Better里) 지역 실증 투어 현장 집계입니다.',
+    rCap: '단양 · Better里 · 겨울', rAlt: '겨울 단양 투어 외국인 참가자 단체 사진',
+    dEy: '(06) 차별성 · 안전', dH: '모객<span class="acc">과</span> 안전,<br><span class="out">둘 다 책임집니다.</span>',
+    cmpCap: '핵심 역량 비교', cmpCols: ['핵심 역량', '일반 대행사', 'GIRR'], yes: '보유',
+    cmp: [['재한 외국인 타깃 전문성', '일부'], ['자체 모객 채널·플랫폼 보유', '없음'], ['다국어 현장 운영 내재화', '일부'], ['공공 거버넌스 이해도', '일부'], ['데이터 기반 성과 리포트', '일부']],
+    safeK: 'Safety record', safeT: '누적 7만 명 무사고 운영',
+    safety: [['사전 건강 상태 조사', '참가자 상태를 행사 전에 확인'], ['다국어 안전 매뉴얼', '영·중·일 안내로 현장 혼선 방지'], ['24시간 비상 연락망', '행사 중 상시 연락 체계'], ['행사배상보험 가입', '돌발 사고 대비 보험']],
+    cEy: '(07) 자체 채널', cH: '대행사는 행사를 만들고,<br><span class="acc">기르는 사람까지 데려옵니다.</span>', cP: '1.9만 커뮤니티와 예약 플랫폼으로 외국인 참가자를 직접 모읍니다.',
+    ig: { k: 'Instagram', h: '@girr_official_', figs: [['1.9만', '팔로워'], ['84', '게시물'], ['5만', '포스터 최대 조회']], d: '투어·소셜·컨벤션 소식과 행사 홍보물을 올리는 기르 공식 계정입니다. 재한 외국인 커뮤니티가 가장 먼저 기르를 만나는 곳입니다.', b: '인스타그램 바로가기', alt: '기르 인스타그램 계정 프로필 화면' },
+    kg: { k: 'KOGEMCON · 코잼컨', h: '외국인 행사 예약 플랫폼', tags: ['Party', 'Tour', 'Meetup', 'Language', 'Social', 'Culture'], d: '재한 외국인이 한국의 행사와 투어를 찾고 신청·결제까지 마치는 기르 자체 플랫폼입니다. 인스타그램 콘텐츠를 보고 넘어와 바로 예약합니다.', b: '코잼컨 바로가기', alt: '코잼컨 앱 홈 화면' },
+    tEy: '(08) 로컬 투어 · 2024.10 — 현재', tH: '한국관광공사 Better里<br><span class="out">제천 · 단양 · 김제</span>',
+    tP: '재한 외국인이 소도시를 직접 경험하는 로컬 투어입니다. 가마솥 두부 만들기, 김장 담그기, 미션 장보기, 향토음식 요리대회로 주민과 외국인이 만나고, 체험이 지역 소비로 이어집니다. 회당 30~35명.',
+    regions: [['단양', 'Better里 · 2024 · 2025', 'k'], ['제천', 'Better里 · 2025', 'k'], ['김제', 'Better里 · 2026', 'a'], ['철원', '인바운드 실증 · 2026', ''], ['부여', '대전충남관광공사 · 2026', '']],
+    tStats: [['480명', '누적 참가 · 28개국'], ['92.2%', '평균 만족도'], ['80건+', '투어당 참가자 UGC'], ['35%', '재참여율 (최대)'], ['5만 회', '포스터당 조회수 (최대) · 광고 없이']],
+    tours: [['gimje', 'Case 01', '2026 배터리 투어 김제', '외국인 유학생 대상 미스터리 콘텐츠 투어 · 김제시', '김제 근대 건축물 앞 미스터리 투어 참가자'], ['cheorwon', 'Case 02', '2026 철원군 실증사업', '인바운드 관광활성화 실증사업 · 강원 철원군', '철원 시장 앞 실증 투어 참가자'], ['gimje2', 'Case 03', '2026 배터리 투어 김제', '외국인 유학생 대상 로컬 체험 투어 · 김제시', '김제 로컬 체험 투어 참가자'], ['buyeo', 'Case 04', '2026 대전충남관광공사', '인바운드 관광활성화 실증사업 · 충남 부여군', '부여 BUYEO 조형물 앞 참가자들']],
+    mEy: '(09) 미션 · 슬로건', mH: '관객이 <span class="acc">소리 내어 반응하는</span><br>순간을 처음부터 설계합니다.',
+    mission: [['함성과 박수', '관객이 반응하고 손뼉 치는 장면을 기준으로 동선, 무대, 참여 프로그램을 짭니다.'], ['울림', '현장 데이터와 후기 콘텐츠로 성과를 확인하고, 다음 행사 기획에 반영합니다.'], ['글로벌', '영·중·일 운영 인력과 재한 외국인 커뮤니티로 한국인과 외국인이 한자리에서 어울리게 합니다.'], ['행사 파트너', '기획, 모객, 운영, 결과 리포트를 한 팀이 끝까지 책임집니다.']],
+    coEy: '(10) 회사 개요', coH: '데이터로 설계하는<br>글로벌 행사 전문 기업.',
+    facts: [['회사명', '주식회사 기르 (GIRR Inc.)'], ['설립일', '2025년 8월 5일 (전 여행의목적 포괄 양수도)'], ['대표이사', '이미현 (Lee Mihyun)'], ['본사', '서울특별시 강남구 테헤란로114길 20, 6층'], ['업종', '전시·컨벤션 및 행사 대행 / 국내여행업'], ['예약 플랫폼', '<a class="ul" href="https://kojaemcon.vercel.app" target="_blank" rel="noopener">코잼컨 ↗</a>']],
+    tmEy: '(11) 리더십 · 팀', tmH: '행사 기획과 시각 디자인을<br><span class="out">직접 하는 전문가 집단.</span>',
+    ceoRole: 'Founder &amp; CEO', ceoName: '이미현', ceoAlt: '주식회사 기르 이미현 대표',
+    ceo: [['학력', '단국대학교 정치외교학 전공'], ['의전·기획', '국회 비서 출신의 의전·행사 기획 전문가. 행사 동선과 의전 운영에 강점'], ['글로벌', '글로벌 브랜드(뷰티·F&amp;B) 세일즈 디렉터 출신']],
+    quote: '국적이 달라도 같은 순간 함께 환호하는 현장. 그 한 장면을 위해 글로벌 행사를 설계합니다.',
+    team: [['기획', '컨셉·프로그램 설계, 예산·운영 계획, SOP, 제안서·입찰 대응'], ['디자인', '아이덴티티·키비주얼, 공간·사이니지, 포스터, 촬영·숏폼'], ['현장운영', '한·영·중·일·말레이어 운영, 의전, 안전, 동선·인력'], ['영업', '공공·지자체·호텔·브랜드 제안, 파트너 관리'], ['경영지원', '계약·정산, 보험·안전 서류, KPI·결과 리포트']],
+    langs: '현장 운영 언어 — 한 · 영 · 중 · 일 · 말레이',
+    meEy: '(12) 언론 보도', meH: '언론에 소개된 기르<span class="dot">.</span>', meNote: '기사 6건 · 2025 — 2026',
+    media: [['이데일리', '2025.09.17', '기르·엔코위더스, 외국인 전용 제천 로컬 관광 성료'], ['이데일리', '2025.10.28', '기르, 엔코위더스와 외국인 전용 ‘단양 러닝 투어’ 성료'], ['한경', '2025.10.30', '외국인 유학생 여행·소셜 네트워킹·생활정보 서비스를 제공하는 기르'], ['뉴시스', '2026.04.29', '관광으로 지역 살린다, 관광공사 김제·강진서 ‘배터리’ 추진'], ['MTN', '2026.08.24', '김제시, 미스터리 투어 ‘아리랑, 끝나지 않은 노래’ 성료'], ['벤처스퀘어', '2026.09', 'GSC, 타일러 라쉬와 함께 외국인 창업가에게 K-스타트업 생태계 소개']],
+    kr: '',
+    caEy: '(13) 채용', caH: '현장의 <span class="out">함성</span>을<br>함께 설계할 사람.', caP: '행사, 투어, 플랫폼까지 기르의 기획과 운영 전반을 함께할 동료를 모십니다. 한 번의 행사를 끝까지 책임져 본 경험이 있다면 지원해 주세요.',
+    jobPills: ['상시 채용', '서울 강남', '정규직'], jobT: '행사·투어 기획운영 매니저',
+    jobL: ['MICE·공공행사·글로벌 밋업의 기획부터 현장 운영, 결과 리포트까지', '지자체·관광공사 연계 로컬 투어 기획과 운영', '제안서·입찰 대응, 코잼컨 행사 콘텐츠 운영'],
+    lookK: 'What we look for',
+    look: [['프로젝트 기획', '최우선', '여러 이해관계자와 예산을 조율해 하나의 행사를 끝까지 완결해 본 경험', true], ['프로그램 기획', '가점', '단일 콘텐츠의 완성도를 끌어올리는 감각, 참가자가 반응하는 장면을 만드는 힘'], ['사업 기획', '성장 시그널', '반복되고 확장되는 구조를 설계하려는 사고']],
+    process: ['서류 접수', '실무 과제', '인터뷰', '합류'], rolesBtn: '진행 중인 공고 보기',
+    prEy: '(14) 회사소개서', prH: '기르 회사소개서,<br><span class="out">12쪽으로.</span>', prP: '이메일을 남기면 바로 PDF를 내려받을 수 있습니다. 제안 검토나 내부 보고에 그대로 쓰실 수 있도록 정리했습니다.',
+    toc: ['회사 개요와 숫자로 보는 기르', '사업 영역과 MICE 수행 방식', '주요 행사 수행 실적 10건', '지역 연계 로컬 투어 성과', '외국인 모객 채널과 안전 관리', '파트너·팀·언론 보도'],
+    pdfMeta: 'PDF · 12쪽 · 2026년 11월 기준',
+    bEmail: '이메일 *', bOrg: '기관·회사명', bEmailPh: 'name@organization.com', bOrgPh: '기관 또는 회사명',
+    bAgree: '<b>[필수]</b> 회사소개서 제공과 사업 문의 응대를 위한 이메일, 기관·회사명 수집·이용에 동의합니다. 수집일로부터 1년간 보관 후 파기합니다. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">개인정보처리방침</a>)',
+    bMkt: '<b>[선택]</b> 기르의 행사·서비스 소식을 이메일로 받겠습니다.', bBtn: 'PDF 다운로드',
+    ctEy: '(15) 문의하기', ctH: '함성과 박수가 가득한 현장,<br><span class="acc">기르가 함께 만들겠습니다.</span>',
+    aud: [['공공 · 지자체', '외국인 방문객 목표를 수치로 달성하고, 다국어 UGC로 지역 인지도를 높입니다.'], ['호텔 · 베뉴 · 브랜드', '타깃별 정밀 모객으로 매출을 올리고, 행사 경험을 브랜드 데이터로 남깁니다.'], ['관광 재단 · 협회', '지역 자원 기반 관계형 관광 모델을 만들고, 글로벌 네트워크 확장 성과를 책임집니다.']],
+    email: 'Email', address: 'Address', addr: '서울 강남구 테헤란로114길 20, 6층', copy: '복사',
+    formH: '행사·제휴 문의', typeL: '문의 유형 *',
+    types: ['행사 기획·운영', '외국인 모객·마케팅', '로컬 투어', '제휴·기타'],
+    f: { name: '담당자명 *', org: '기관·회사명 *', email: '이메일 *', tel: '연락처', date: '희망 일정', datePh: '예: 2027년 3월 중', size: '예상 규모', sizeOpts: ['선택', '100명 미만', '100~500명', '500~3,000명', '3,000명 이상', '미정'], msg: '문의 내용 *', msgPh: '행사 목적, 대상, 예산 범위 등을 적어주시면 검토 후 연락드립니다.' },
+    cAgree: '문의 응대를 위한 개인정보(이름, 연락처, 이메일) 수집·이용에 동의합니다. 수집 정보는 문의 처리 후 지체 없이 파기합니다. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">개인정보처리방침</a>)',
+    cBtn: '문의 메일 보내기', cNote: '메일 앱에 문의 내용이 채워진 채로 열립니다.',
+    ftTag: '함성과 박수가 가득한 울림있는 글로벌 행사 파트너',
+    ftMenu: 'Menu', ftCh: 'Channels', ftCo: 'Company', contactL: '문의하기',
+    co: '주식회사 기르 (GIRR Inc.)<br>대표이사 이미현<br>사업자등록번호 406-81-07423<br>서울특별시 강남구 테헤란로114길 20, 6층',
+    privacy: '개인정보처리방침', biz: '전시·컨벤션 및 행사 대행 / 국내여행업', toTop: '맨 위로 ↑',
+    other: { code: 'EN', href: '/', label: 'English' },
+  },
+};
+
+const pad = n => String(n).padStart(2, '0');
+
+function render(lang) {
+  const t = T[lang];
+  const en = lang === 'en';
+  const url = SITE + t.path;
+  const counts = { all: EVENTS.length };
+  EVENTS.forEach(e => { counts[e.cat] = (counts[e.cat] || 0) + 1; });
+  const marq = t.marquee.map((w, i) => (i % 2 ? `<span class="out">${w}</span>` : w) + ' <span class="dot">■</span> ').join('');
+  const navHtml = t.nav.map(([h, l]) => `<a class="ul" href="${h}">${l}</a>`).join('');
+  const orgLd = {
+    '@context': 'https://schema.org', '@type': 'Organization', name: '주식회사 기르', alternateName: ['기르', 'GIRR', 'GIRR Inc.', 'Girr'],
+    url: SITE + '/', logo: SITE + '/og.jpg', email: 'girr.official@gmail.com',
+    description: en ? 'Global event partner in Seoul: MICE and public events, international audience recruitment, multilingual operations and regional local tours.' : '함성과 박수가 가득한 울림있는 글로벌 행사 파트너. MICE·공공행사 운영, 외국인 모객, 지역 연계 로컬 투어.',
+    address: { '@type': 'PostalAddress', streetAddress: '테헤란로114길 20, 6층', addressLocality: '강남구', addressRegion: '서울특별시', addressCountry: 'KR' },
+    foundingDate: '2025-08-05', founder: { '@type': 'Person', name: '이미현', alternateName: 'Lee Mihyun' },
+    sameAs: [LINKS.instagram, 'https://www.tiktok.com/@girr.official', LINKS.kogemcon],
+  };
+  const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: en ? 'GIRR' : '기르', alternateName: ['기르', 'GIRR', '기르 GIRR', '주식회사 기르'], url: SITE + '/', inLanguage: en ? 'en' : 'ko' };
+
+  return `<!doctype html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="naver-site-verification" content="6086b2f69a45e16ba9d64433afea0ab64a4a8e97">
+<title>${esc(t.title)}</title>
+<meta name="description" content="${esc(t.desc)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="en" href="${SITE}/">
+<link rel="alternate" hreflang="ko" href="${SITE}/ko/">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="기르, 주식회사 기르, GIRR, GIRR Inc., global event, MICE Korea, 글로벌 행사, MICE, 행사 대행, 외국인 모객, 외국인 행사, 로컬 투어, 코잼컨, KOGEMCON">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GIRR 기르">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:image" content="${SITE}/og.jpg">
+<meta property="og:locale" content="${t.locale}">
+<meta property="og:locale:alternate" content="${en ? 'ko_KR' : 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="image" href="/img/home/hero-1600.webp" imagesrcset="${IMG.hero.w.map(w => `/img/home/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="(max-width: 900px) 100vw, 40vw">
+<link rel="stylesheet" href="/home.css?v=${IMG.__v}">
+<script type="application/ld+json">${JSON.stringify(orgLd)}</script>
+<script type="application/ld+json">${JSON.stringify(siteLd)}</script>
+</head>
+<body>
+<a class="skip" href="#main">${t.skip}</a>
+
+<div class="dk wrap topbar mono">
+  <span class="now"><i class="live" aria-hidden="true"></i>${t.top}</span>
+  <span class="k2">${t.kst} <span id="kst">--:--</span></span>
+</div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="${t.path}" aria-label="GIRR ${en ? 'home' : '홈'}"><b>GIRR<span class="dot">/</span></b><span class="mono">${t.tagline}</span></a>
+    <nav class="nav" id="nav" aria-label="${en ? 'Main' : '주 메뉴'}">${navHtml}<a class="btn sm pri m-cta" href="#contact">${t.cta} <span class="ar">→</span></a></nav>
+    <div class="hdr-r">
+      <div class="lang mono" role="group" aria-label="Language"><a href="/" ${en ? 'aria-current="true"' : ''} hreflang="en" lang="en">EN</a><a href="/ko/" ${en ? '' : 'aria-current="true"'} hreflang="ko" lang="ko">KR</a></div>
+      <a class="btn sm pri" href="#contact">${t.cta} <span class="ar">→</span></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.menu}"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<section id="top" class="hero grid-bg">
+  <div class="wrap hero-l">
+    <p class="eyebrow mono k"><i></i>${t.eyebrow}</p>
+    <h1><span class="flip"><span>${t.h1[0]}</span></span><br><span class="flip f2"><span class="out">${t.h1[1]}</span></span><br><span class="flip f3"><span class="acc">${t.h1[2]}</span></span><span class="caret" aria-hidden="true"></span></h1>
+    <p class="hero-p">${t.heroP}</p>
+    <div class="hero-ctas">
+      <a class="btn pri" href="#contact">${t.cta} <span class="ar">→</span></a>
+      <a class="btn" href="#profile">${t.profileBtn} <span class="ar">↓</span></a>
+    </div>
+    <div class="hero-meta">
+      ${t.meta.map(([k, v]) => `<div><p class="mono k mut">${k}</p><p class="sg">${v}</p></div>`).join('')}
+      <a class="scroll" href="#numbers"><span class="mono">${t.scroll}</span><span class="cue" aria-hidden="true"></span></a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <figure class="wipe">${pic('hero', t.heroAlt, { sizes: '(max-width: 900px) 100vw, 40vw', eager: true })}</figure>
+    <div class="tag"><span class="mono">${t.featured}</span><b>${t.featuredT}</b></div>
+    <div class="badge" aria-hidden="true">
+      <svg class="spin" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#2F5BFF"/><text><textPath href="#circ">GLOBAL EVENT PARTNER • SINCE 2025 • SEOUL •</textPath></text></svg>
+      <span class="sg">↗</span>
+    </div>
+  </div>
+</section>
+
+<section class="dk marq mq sg bb" aria-label="${en ? 'What we do' : '행사 분야'}">
+  <div class="l"><span style="padding-right:44px">${marq}</span><span aria-hidden="true" style="padding-right:44px">${marq}</span></div>
+</section>
+
+<section id="numbers" class="bb">
+  <div class="wrap head" style="padding-top:clamp(72px,8vw,104px)">
+    <div><p class="eyebrow mono k"><i></i>${t.numEy}</p><h2 class="h2 rv">${t.numH}</h2></div>
+    <p class="lead rv">${t.numP}</p>
+  </div>
+  <div class="stats">
+    ${t.stats.map((s, i) => `<div class="wrap stat">
+      <div class="top mono"><span>(${pad(i + 1)})</span><span class="mut">${s.k}</span></div>
+      <div class="fig"><div class="bar vt" style="height:${s.h}px${s.a ? ';background:var(--acc)' : ''}"></div><p class="num sg"><span class="count" style="--num:${s.n}"></span><small>${s.u}</small></p></div>
+      <div><h3>${s.t}</h3><p>${s.s}</p></div>
+    </div>`).join('')}
+  </div>
+</section>
+
+<section id="work" class="wrap sec bb">
+  <p class="eyebrow mono k"><i></i>${t.workEy}</p>
+  <div class="head">
+    <h2 class="h2 rv">${t.workH}</h2>
+    <div class="chips" role="group" aria-label="${t.filterLabel}">
+      ${t.filters.map(([id, l], i) => `<button class="chip" type="button" data-filter="${id}" aria-pressed="${i === 0}">${l} <sup>${pad(counts[id])}</sup></button>`).join('')}
+    </div>
+  </div>
+  <div class="tbl" id="events">
+    <div class="th mono" aria-hidden="true"><span class="c-no">${t.cols[0]}</span><span class="c-date">${t.cols[1]}</span><span class="c-name" style="font-size:12px">${t.cols[2]}</span><span class="c-cl">${t.cols[3]}</span><span class="c-sc" style="font-size:12px">${t.cols[4]}</span><span class="c-go" style="opacity:1"></span></div>
+    ${EVENTS.map((e, i) => `<div class="tr" data-cat="${e.cat}">
+      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale}<span class="mono">${t.pax}</span></span><span class="c-go sg" aria-hidden="true">→</span>
+      ${pic(e.img, '', { sizes: '220px', cls: 'thumb' })}
+    </div>`).join('')}
+  </div>
+  <div class="head" style="margin-top:96px"><p class="eyebrow mono"><i></i>${t.casesEy}</p><a class="ul sg" href="#contact" style="font-weight:700;font-size:16px">${t.allEvents}</a></div>
+  <div class="cards">
+    ${t.cases.map((c, i) => `<article class="card">
+      <div class="im">${pic(c.img, c.alt, { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw' })}<span class="big sg${c.a ? ' a' : ''}">${c.big}</span><span class="no mono">${pad(i + 1)} / ${pad(t.cases.length)}</span></div>
+      <div class="bd"><p class="k mono k">${c.k}</p><h3>${c.n}</h3><p class="sub">${c.s}</p><div class="ft"><p>${c.f}</p><span class="cor sg" aria-hidden="true">↗</span></div></div>
+    </article>`).join('')}
+  </div>
+</section>
+
+<section class="dk sec bb" aria-labelledby="partners-h">
+  <div class="wrap head">
+    <div><p class="eyebrow mono k"><i></i>${t.pEy}</p><h2 class="h2 rv" id="partners-h">${t.pH}</h2></div>
+    <p class="lead rv">${t.pP}</p>
+  </div>
+  <div style="margin-top:64px;border-top:1px solid var(--dk-line)">
+    ${t.partners.map(([g, n, names], i) => `<div class="prow mq"><div class="wrap lab mono k"><span>${g}</span><b>${n}</b></div><div class="belt"><div class="${i % 2 ? 'r' : 'l'}"><span>${names}</span><span aria-hidden="true">${names}</span></div></div></div>`).join('')}
+  </div>
+</section>
+
+<section id="services" class="bb">
+  <div class="wrap sec" style="padding-bottom:56px"><p class="eyebrow mono k"><i></i>${t.sEy}</p><h2 class="h2 rv">${t.sH}</h2></div>
+  <div class="tiles">
+    ${t.services.map((s, i) => `<a class="wrap tile" href="#contact">
+      <div style="display:flex;justify-content:space-between;align-items:start"><span class="n sg">${pad(i + 1)}</span><span class="mono">${s.k}</span></div>
+      <span class="t">${s.t}</span><span class="d">${s.d}</span>
+      <ul class="mono k">${s.tags.map(x => `<li>${x}</li>`).join('')}</ul>
+      <span class="ar sg" aria-hidden="true">↗</span>
+    </a>`).join('')}
+  </div>
+</section>
+
+<section class="wrap sec bb">
+  <p class="eyebrow mono k"><i></i>${t.eEy}</p>
+  <div class="head"><h2 class="h2 rv">${t.eH}</h2><p class="lead rv">${t.eP}</p></div>
+  <ol class="steps" style="list-style:none;padding:0">
+    ${t.steps.map(([b, d], i) => `<li class="step"><div style="display:flex;justify-content:space-between"><span class="mono mut">${t.stepWord} ${pad(i + 1)}</span><span class="sg${i === 3 ? ' acc' : ''}" aria-hidden="true">→</span></div><span class="n sg${i === 3 ? ' acc' : ''}">${pad(i + 1)}</span><b>${b}</b><span class="d">${d}</span></li>`).join('')}
+  </ol>
+  <div class="track" aria-hidden="true"><i class="barx vt"></i></div>
+  <p class="mono k" style="margin:16px 0 0;display:flex;gap:10px;align-items:center"><span class="sg acc" style="font-size:18px">↻</span>${t.loop}</p>
+  <div class="ops">${t.ops.map(([h, p], i) => `<div><p class="mono acc" style="margin:0">${'ABC'[i]}</p><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+</section>
+
+<section class="split bb">
+  <div class="wrap main sec" style="border-right:2px solid var(--ink)">
+    <p class="eyebrow mono k"><i></i>${t.rEy}</p>
+    <h2 class="h2 rv" style="font-size:clamp(34px,4.4vw,66px)">${t.rH}</h2>
+    <div class="boxes" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:56px">
+      ${t.rel.map(([g, v, l, a]) => `<div><p class="mono k mut" style="margin:0">${g}</p><p class="v sg${a ? ' acc' : ''}">${v}</p><p class="t">${l}</p></div>`).join('')}
+    </div>
+    <p class="mut" style="margin:18px 0 0;font-size:13px">${t.rNote}</p>
+  </div>
+  <figure class="side-photo zoomable">${pic('danyang', t.rAlt, { sizes: '(max-width: 900px) 100vw, 40vw' })}<figcaption class="mono k">${t.rCap}</figcaption></figure>
+</section>
+
+<section id="strengths" class="wrap sec bb">
+  <p class="eyebrow mono k"><i></i>${t.dEy}</p>
+  <h2 class="h2 rv">${t.dH}</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:48px;margin-top:64px">
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption class="mono k">${t.cmpCap}</caption>
+        <thead><tr class="mono k"><th scope="col">${t.cmpCols[0]}</th><th scope="col" style="width:150px">${t.cmpCols[1]}</th><th scope="col" class="g">${t.cmpCols[2]}</th></tr></thead>
+        <tbody>${t.cmp.map(([k, a]) => `<tr><th scope="row">${k}</th><td><span class="mono k">${a}</span></td><td class="g"><svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="${t.yes}"><circle cx="11" cy="11" r="10" fill="#2F5BFF"/><path d="M6.5 11.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"/></svg></td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="safety">
+      <div class="hd"><p class="mono mut" style="margin:0">${t.safeK}</p><p class="big sg"><span class="count" style="--num:100"></span><span class="acc">%</span></p><p style="margin:14px 0 0;font-size:19px;font-weight:800;letter-spacing:-.02em">${t.safeT}</p></div>
+      ${t.safety.map(([b, s], i) => `<div class="it"><span class="mono acc" style="padding-top:3px">${pad(i + 1)}</span><p><b>${b}</b><small>${s}</small></p></div>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="dk sec bb">
+  <div class="wrap">
+    <p class="eyebrow mono k"><i></i>${t.cEy}</p>
+    <h2 class="h2 rv">${t.cH}</h2>
+    <p class="lead rv" style="margin-top:24px;max-width:46ch">${t.cP}</p>
+  </div>
+  <div class="wrap chs">
+    <article class="ch">
+      <div class="hd"><span class="mono">${t.ig.k}</span><span class="mono mut">${t.ig.h}</span></div>
+      <div class="body"><div class="shot">${pic('instagram', t.ig.alt, { sizes: '132px' })}</div><div class="figs">${t.ig.figs.map(([v, l]) => `<div><p class="sg">${v}</p><p class="mono k">${l}</p></div>`).join('')}</div></div>
+      <p class="desc">${t.ig.d}</p>
+      <div class="cta"><a class="btn inv sm" href="${LINKS.instagram}" target="_blank" rel="noopener">${t.ig.b} <span class="ar">↗</span></a></div>
+    </article>
+    <article class="ch">
+      <div class="hd"><span class="mono">${t.kg.k}</span><span class="mono k mut">${t.kg.h}</span></div>
+      <div class="body"><div class="shot">${pic('kogemcon', t.kg.alt, { sizes: '132px' })}</div><div class="tags mono">${t.kg.tags.map((x, i) => `<span${i === 5 ? ' class="a"' : ''}>${x}</span>`).join('')}</div></div>
+      <p class="desc">${t.kg.d}</p>
+      <div class="cta"><a class="btn inv sm" href="${LINKS.kogemcon}" target="_blank" rel="noopener">${t.kg.b} <span class="ar">↗</span></a></div>
+    </article>
+  </div>
+</section>
+
+<section id="tour" class="wrap sec bb">
+  <p class="eyebrow mono k"><i></i>${t.tEy}</p>
+  <h2 class="h2 rv">${t.tH}</h2>
+  <p class="lead rv" style="margin-top:28px;max-width:60ch">${t.tP}</p>
+  <div class="timeline"><ol>${t.regions.map(([n, y, c]) => `<li><i class="${c}"></i><b class="sg">${n}</b><span class="mono k">${y}</span></li>`).join('')}</ol></div>
+  <div class="boxes" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:64px">
+    ${t.tStats.map(([v, l]) => `<div style="padding:26px 24px"><p class="sg" style="margin:0;font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1">${v}</p><p class="mut" style="margin:10px 0 0;font-size:14px;line-height:1.45">${l}</p></div>`).join('')}
+  </div>
+  <div class="tours">
+    ${t.tours.map(([k, c, n, s, alt]) => `<figure class="zoomable"><div class="im">${pic(k, alt, { sizes: '(max-width: 700px) 100vw, 25vw' })}<span class="mono">${c}</span></div><figcaption><b>${n}</b><span>${s}</span></figcaption></figure>`).join('')}
+  </div>
+</section>
+
+<section id="about" class="dk bb">
+  <div class="wrap sec" style="padding-bottom:56px"><p class="eyebrow mono k"><i></i>${t.mEy}</p><h2 class="h2 rv">${t.mH}</h2></div>
+  <div style="border-top:1px solid var(--dk-line)">
+    ${t.mission.map(([w, d], i) => `<div class="wrap mrow"><span class="mono">(${['i', 'ii', 'iii', 'iv'][i]})</span><b>${w}</b><span>${d}</span></div>`).join('')}
+  </div>
+</section>
+
+<section class="split bb">
+  <div class="wrap sec" style="flex:1 1 420px;border-right:2px solid var(--ink)">
+    <p class="eyebrow mono k"><i></i>${t.coEy}</p>
+    <h2 class="h2 rv" style="font-size:clamp(32px,3.6vw,54px)">${t.coH}</h2>
+    <dl class="facts">${t.facts.map(([k, v]) => `<dt class="mono k">${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  </div>
+  <div class="wrap sec main" id="team">
+    <p class="eyebrow mono k"><i></i>${t.tmEy}</p>
+    <h2 class="h2 rv" style="font-size:clamp(32px,3.6vw,54px)">${t.tmH}</h2>
+    <div class="ceo">
+      <figure>${pic('ceo', t.ceoAlt, { sizes: '(max-width: 900px) 320px, 240px' })}<figcaption class="mono">${t.ceoRole}</figcaption></figure>
+      <div class="info">
+        <p class="name">${t.ceoName}</p>
+        <dl>${t.ceo.map(([k, v]) => `<div><dt class="mono k">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+        <blockquote><span class="q sg">“</span>${t.quote}</blockquote>
+      </div>
+    </div>
+    <div class="boxes team">${t.team.map(([b, d], i) => `<div><p class="mono acc" style="margin:0">T${i + 1}</p><b>${b}</b><p>${d}</p></div>`).join('')}</div>
+    <p class="mono k mut" style="margin:16px 0 0">${t.langs}</p>
+  </div>
+</section>
+
+<section class="wrap sec bb media">
+  <div class="head"><div><p class="eyebrow mono k"><i></i>${t.meEy}</p><h2 class="h2 rv">${t.meH}</h2></div><p class="mono k mut" style="margin:0">${t.meNote}</p></div>
+  <div style="margin-top:56px;border-top:2px solid var(--ink)">
+    ${t.media.map(([o, d, ti], i) => `<a class="tr" href="${LINKS.press[i]}" target="_blank" rel="noopener"><span class="m-o sg">${o}</span><span class="m-d mono">${d}</span><span class="m-t">${ti}${t.kr}</span><span class="c-go sg" aria-hidden="true" style="width:auto">↗</span></a>`).join('')}
+  </div>
+</section>
+
+<section id="careers" class="dk sec bb">
+  <div class="wrap">
+    <p class="eyebrow mono k"><i></i>${t.caEy}</p>
+    <h2 class="h2 rv">${t.caH}</h2>
+    <p class="lead rv" style="margin-top:24px;max-width:52ch">${t.caP}</p>
+    <div class="job">
+      <div>
+        <div class="pills mono k">${t.jobPills.map((p, i) => `<span${i === 0 ? ' class="a"' : ''}>${p}</span>`).join('')}</div>
+        <h3>${t.jobT}</h3>
+        <ul>${t.jobL.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div>
+        <p class="mono mut" style="margin:0 0 12px">${t.lookK}</p>
+        ${t.look.map(([b, k, d, a]) => `<div class="crit"><div class="row"><b>${b}</b><span class="mono k" style="color:${a ? 'var(--acc)' : '#9a9a9a'}">${k}</span></div><p>${d}</p></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:32px">
+      <ol class="process mono k">${t.process.map((p, i) => `<li${i === 3 ? ' class="a"' : ''}><i>${i + 1}</i>${p}</li>`).join('')}</ol>
+      <a class="btn inv" href="/careers.html">${t.rolesBtn} <span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="split bb">
+  <div class="wrap sec" style="flex:1 1 460px;border-right:2px solid var(--ink)">
+    <p class="eyebrow mono k"><i></i>${t.prEy}</p>
+    <h2 class="h2 rv">${t.prH}</h2>
+    <p class="lead" style="margin:24px 0 32px;max-width:42ch">${t.prP}</p>
+    <ol class="toc">${t.toc.map((x, i) => `<li><span class="mono">${pad(i + 1)}</span>${x}</li>`).join('')}</ol>
+    <p class="mono k mut" style="margin:18px 0 0">${t.pdfMeta}</p>
+  </div>
+  <form class="pf-form" id="bform" novalidate aria-label="${t.prEy}">
+    <label class="field"><span>${t.bEmail}</span><input class="inp" id="b-email" type="email" placeholder="${t.bEmailPh}" autocomplete="email" required></label>
+    <label class="field"><span>${t.bOrg}</span><input class="inp" id="b-org" type="text" placeholder="${t.bOrgPh}" autocomplete="organization"></label>
+    <input class="hp" id="b-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="cb"><input type="checkbox" id="b-agree" required><span>${t.bAgree}</span></label>
+    <label class="cb"><input type="checkbox" id="b-mkt"><span>${t.bMkt}</span></label>
+    <button class="btn pri wide" id="b-btn" type="submit" style="font-size:18px;padding:22px 28px">${t.bBtn} <span class="ar">↓</span></button>
+    <p class="msg" id="b-msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section id="contact" class="dk">
+  <div class="wrap sec" style="padding-bottom:64px">
+    <p class="eyebrow mono k"><i></i>${t.ctEy}</p>
+    <h2 style="margin:24px 0 0;font-weight:900;font-size:${en ? 'clamp(56px,9vw,150px);letter-spacing:-.07em;line-height:.88' : 'clamp(40px,6vw,96px);letter-spacing:-.05em;line-height:1.05'}">${t.ctH}</h2>
+  </div>
+  <div class="aud">${t.aud.map(([b, p], i) => `<div class="wrap"><p class="mono acc" style="margin:0">${pad(i + 1)}</p><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+  <div class="ct">
+    <div class="wrap ct-l">
+      <div><p class="mono">${t.email}</p><p style="margin-top:8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a class="ul" href="mailto:girr.official@gmail.com" style="font-size:24px;font-weight:700;letter-spacing:-.02em">girr.official@gmail.com</a><button class="copy" type="button" data-copy="girr.official@gmail.com">${t.copy}</button></p></div>
+      <div><p class="mono">${t.address}</p><p style="margin-top:8px;font-size:18px;line-height:1.55">${t.addr}</p></div>
+      <div><p class="mono">Instagram</p><p style="margin-top:8px;font-size:18px"><a class="ul" href="${LINKS.instagram}" target="_blank" rel="noopener">@girr_official_ ↗</a></p></div>
+    </div>
+    <div class="wrap ct-r">
+      <form class="cf" id="cform" novalidate aria-label="${t.formH}">
+        <fieldset class="full"><legend class="field"><span>${t.typeL}</span></legend>
+          <div class="chips" role="radiogroup" aria-label="${t.typeL}">${t.types.map((x, i) => `<label class="chip"><input type="radio" name="type" value="${x.replace(/&amp;/g, '&')}"${i === 0 ? ' checked' : ''}>${x}</label>`).join('')}</div>
+        </fieldset>
+        <label class="field"><span>${t.f.name}</span><input class="inp" id="f-name" autocomplete="name" required></label>
+        <label class="field"><span>${t.f.org}</span><input class="inp" id="f-org" autocomplete="organization" required></label>
+        <label class="field"><span>${t.f.email}</span><input class="inp" id="f-email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>${t.f.tel}</span><input class="inp" id="f-tel" type="tel" autocomplete="tel"></label>
+        <label class="field"><span>${t.f.date}</span><input class="inp" id="f-date" placeholder="${t.f.datePh}"></label>
+        <label class="field"><span>${t.f.size}</span><select class="inp" id="f-size">${t.f.sizeOpts.map((o, i) => `<option${i === 0 ? ' value=""' : ''}>${o}</option>`).join('')}</select></label>
+        <label class="field full"><span>${t.f.msg}</span><textarea class="inp" id="f-msg" rows="4" placeholder="${t.f.msgPh}" required></textarea></label>
+        <label class="cb full" style="color:#ccc"><input type="checkbox" id="f-agree" required><span>${t.cAgree}</span></label>
+        <div class="full"><button class="btn pri wide" type="submit" style="font-size:19px;padding:24px 30px">${t.cBtn} <span class="ar">→</span></button><p class="mono k mut" style="margin:12px 0 0;text-transform:none;letter-spacing:.02em">${t.cNote}</p><p class="msg" id="c-msg" role="status" aria-live="polite" style="margin-top:8px"></p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ft-big mq sg" aria-hidden="true"><div class="l slow"><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span></div></div>
+  <div class="wrap ft-grid">
+    <div><p style="font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px">GIRR Inc. · 주식회사 기르</p><p class="mut" style="max-width:30ch">${t.ftTag}</p></div>
+    <nav aria-label="Footer"><p class="mono mut" style="margin-bottom:12px">${t.ftMenu}</p><div class="ft-menu">${t.nav.map(([h, l]) => `<a class="ul" href="${h}">${l}</a>`).join('')}<a class="ul" href="#contact">${t.contactL}</a><a class="ul" href="${t.other.href}" lang="${en ? 'ko' : 'en'}">${t.other.label}</a></div></nav>
+    <div><p class="mono mut" style="margin-bottom:12px">${t.ftCh}</p><a class="ul" href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram ↗</a><br><a class="ul" href="${LINKS.kogemcon}" target="_blank" rel="noopener">KOGEMCON ↗</a><br><a class="ul" href="/insights/">${en ? 'Insights (KR)' : '인사이트'}</a></div>
+    <div class="mut"><p class="mono" style="margin-bottom:12px">${t.ftCo}</p><p>${t.co}<br><a class="ul" href="mailto:girr.official@gmail.com" style="color:var(--ink)">girr.official@gmail.com</a></p></div>
+  </div>
+  <div class="wrap ft-bot mono k"><span>© 2026 GIRR Inc. All rights reserved. · <a class="ul" href="/privacy.html">${t.privacy}</a></span><span>${t.biz}</span><a class="ul" href="#top" style="color:var(--ink)">${t.toTop}</a></div>
+</footer>
+
+<script src="/config.js"></script>
+<script src="/home.js?v=${IMG.__v}" defer></script>
+</body>
+</html>
+`;
+}
+
+module.exports = { render };
