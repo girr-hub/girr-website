@@ -215,7 +215,11 @@ pages.push(`<section class="pg back">
         <div><dt>인스타그램</dt><dd>@girr_official_</dd></div>
         <div><dt>주소</dt><dd>${t.addr}</dd></div>
       </dl>
-      <div class="aud">${t.aud.map(([h, d]) => `<div><b>${h}</b><span>${d}</span></div>`).join('')}</div>
+      <div class="aud">${[
+        ['행사 운영 용역', '공공기관·지자체의 기념행사, 포럼, 박람회 부스를 기획부터 의전·현장 운영, 결과 보고까지 용역으로 수행합니다.'],
+        ['기업 · 창업 행사', '투자사·기업 매칭, IR, 네트워킹처럼 참가 기업에 실질적인 성과가 남는 행사를 설계하고 운영합니다.'],
+        ['호텔 · 베뉴 · 브랜드', t.aud[1][1]],
+      ].map(([h, d]) => `<div><b>${h}</b><span>${d}</span></div>`).join('')}</div>
     </div>
     <p class="cv-co">주식회사 기르 (GIRR Inc.) · 대표이사 이미현 · 사업자등록번호 406-81-07423</p>
   </div>
