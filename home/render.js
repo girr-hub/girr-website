@@ -33,7 +33,7 @@ const LINKS = {
 const EVENTS = [
   { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
   { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
-  { cat: 'public', date: '2026.11.30', img: '', scale: '' },
+  { cat: 'public', date: '2026.11.30', img: '', scale: '200' },
   { cat: 'tour', date: '2026.11–12', img: 'cheorwon', scale: '200' },
   { cat: 'public', date: '2026.11.18', img: 'forum', scale: '200' },
   { cat: 'global', date: '2026.11.17', img: '', scale: '50' },
