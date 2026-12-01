@@ -31,7 +31,12 @@ const LINKS = {
 
 // 행사 실적 (공통 데이터)
 const EVENTS = [
+  { cat: 'global', date: '2026.11.30', img: '', scale: '' },
+  { cat: 'global', date: '2026.11.30', img: '', scale: '' },
   { cat: 'public', date: '2026.11.18', img: 'forum', scale: '200' },
+  { cat: 'global', date: '2026.11.17', img: '', scale: '50' },
+  { cat: 'public', date: '2026.11.06', img: '', scale: '' },
+  { cat: 'public', date: '2026', img: '', scale: '' },
   { cat: 'meetup', date: '2026.09.16', img: 'group', scale: '80' },
   { cat: 'expo', date: '2026.06.04–07', img: 'booth', scale: '5,300' },
   { cat: 'public', date: '2026.05.05', img: 'kids', scale: '25,000' },
@@ -71,11 +76,16 @@ const T = {
       { k: 'Reach', n: 28, u: '', t: 'Nationalities', s: 'At a single global meetup', h: 76 },
     ],
     workEy: '(01) Track record', workH: 'Different scale.<br>Same standard<span class="dot">.</span>',
-    filters: [['all', 'All'], ['public', 'Public &amp; forums'], ['expo', 'Expo booths'], ['meetup', 'Global meetups']],
+    filters: [['all', 'All'], ['public', 'Public &amp; forums'], ['global', 'Global business'], ['expo', 'Expo booths'], ['meetup', 'Global meetups']],
     filterLabel: 'Filter events',
     cols: ['No.', 'Date', 'Event', 'Client', 'Attendance'], pax: 'pax',
     ev: [
+      ['ALL SET Market Expansion Program (Vietnam)', 'Pai Chai University Industry-Academic Cooperation Foundation'],
+      ['ALL SET Market Expansion Program', 'Hanbat National University Industry-Academic Cooperation Foundation'],
       ['2026 Yonsei Future INVEST FORUM', 'Yonsei University Mirae Campus'],
+      ['Korea Startup IR Day &amp; KOR-UZ Ignite — Tashkent, Uzbekistan', 'Daejeon Center for Creative Economy &amp; Innovation'],
+      ['Kyung Hee × Amorepacific Global Career Workshop', 'Kyung Hee University'],
+      ['Global Youth Innovation Marketers Competition &amp; International Student Info Session', 'Daeduk University Anchor Project Group'],
       ['WAVE OF GSC Global Meetup', 'Global Startup Center (KISED)'],
       ['41st Seoul International Tourism Fair — Incheon Pavilion', 'SITF Organizing Committee'],
       ['104th Children’s Day Celebration', 'Incheon Metropolitan City'],
@@ -100,7 +110,7 @@ const T = {
       ['Public', '10', 'Korea Tourism Organization · Incheon Metropolitan City · Danyang · Jecheon · Gimje · KISED · Global Startup Center · Daejeon · Gangwon · Incheon Center for Creative Economy &amp; Innovation ·'],
       ['Hotels', '04', 'Seoul Dragon City · INSPIRE · Paradise · Sky Park Hotel · Seoul Dragon City · INSPIRE · Paradise · Sky Park Hotel ·'],
       ['Brands', '04', 'Amorepacific · Papa Recipe · and more · Amorepacific · Papa Recipe · and more ·'],
-      ['Campus', '08', 'Seoul National · Hanyang · HUFS · Sejong · Dankook · Yonsei · Dongduk Women’s · International Student Council (8 countries) ·'],
+      ['Campus', '12', 'Seoul National · Hanyang · HUFS · Sejong · Dankook · Yonsei · Kyung Hee · Pai Chai · Hanbat National · Daeduk · Dongduk Women’s · International Student Council (8 countries) ·'],
     ],
     sEy: '(03) What we do', sH: 'Three ways<br>we fill a room<span class="dot">.</span>',
     services: [
@@ -196,11 +206,16 @@ const T = {
       { k: 'Reach', n: 28, u: '개국', t: '밋업 참가자 국적', s: '서울드래곤시티 글로벌 밋업 기준', h: 76 },
     ],
     workEy: '(01) 주요 행사 수행 사례', workH: '규모는 달라도<br>기준은 같습니다<span class="dot">.</span>',
-    filters: [['all', '전체'], ['public', '공공 행사·포럼'], ['expo', '박람회 부스'], ['meetup', '글로벌 밋업']],
+    filters: [['all', '전체'], ['public', '공공 행사·포럼'], ['global', '해외 판로·IR'], ['expo', '박람회 부스'], ['meetup', '글로벌 밋업']],
     filterLabel: '행사 분류',
     cols: ['No.', '일시', '행사명', '주최·발주', '규모'], pax: '명',
     ev: [
+      ['2026 맞춤형 기업지원(ALL SET) 판로개척(베트남) 대행', '배재대학교 산학협력단'],
+      ['2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '한밭대학교 산학협력단'],
       ['2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스'],
+      ['Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터'],
+      ['경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교'],
+      ['2026 글로벌 청년 이노베이션 마케터스 경진대회 & 지역 정주 유학생 유치설명회', '대덕대학교 앵커사업단'],
       ['WAVE OF GSC 글로벌 밋업', '창업진흥원 산하 GSC'],
       ['제41회 서울국제관광전 인천관', '서울국제관광전조직위'],
       ['제104회 어린이날 기념행사', '인천광역시'],
@@ -225,7 +240,7 @@ const T = {
       ['공공·지자체', '10', '한국관광공사 · 인천광역시 · 단양군 · 제천시 · 김제시 · 창업진흥원 · 글로벌스타트업센터 · 대전창조경제혁신센터 · 강원창조경제혁신센터 · 인천창조경제혁신센터 ·'],
       ['호텔·베뉴', '04', '서울드래곤시티 · 인스파이어 · 파라다이스 · 스카이파크 호텔 · 서울드래곤시티 · 인스파이어 · 파라다이스 · 스카이파크 호텔 ·'],
       ['뷰티·브랜드', '04', '아모레퍼시픽 · 파파레시피 · 에가톳 · 이엘뷰티엔바이오 · 아모레퍼시픽 · 파파레시피 · 에가톳 · 이엘뷰티엔바이오 ·'],
-      ['대학', '08', '서울대 · 한양대 · 한국외대 · 세종대 · 단국대 · 연세대 · 동덕여대 · 8개국 국제유학생협의회 ·'],
+      ['대학', '12', '서울대 · 한양대 · 한국외대 · 세종대 · 단국대 · 연세대 · 경희대 · 배재대 · 한밭대 · 대덕대 · 동덕여대 · 8개국 국제유학생협의회 ·'],
     ],
     sEy: '(03) 기르가 하는 일', sH: '행사장을 채우는<br>세 가지 방법<span class="dot">.</span>',
     services: [
@@ -452,8 +467,8 @@ ${chromeTop(lang)}
   <div class="tbl" id="events">
     <div class="th mono" aria-hidden="true"><span class="c-no">${t.cols[0]}</span><span class="c-date">${t.cols[1]}</span><span class="c-name" style="font-size:12px">${t.cols[2]}</span><span class="c-cl">${t.cols[3]}</span><span class="c-sc" style="font-size:12px">${t.cols[4]}</span><span class="c-go" style="opacity:1"></span></div>
     ${EVENTS.map((e, i) => `<div class="tr" data-cat="${e.cat}">
-      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale}<span class="mono">${t.pax}</span></span><span class="c-go sg" aria-hidden="true">→</span>
-      ${pic(e.img, '', { sizes: '220px', cls: 'thumb' })}
+      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale ? `${e.scale}<span class="mono">${t.pax}</span>` : '<span class="mut">—</span>'}</span><span class="c-go sg" aria-hidden="true">→</span>
+      ${e.img ? pic(e.img, '', { sizes: '220px', cls: 'thumb' }) : ''}
     </div>`).join('')}
   </div>
   <div class="head" style="margin-top:96px"><p class="eyebrow mono"><i></i>${t.casesEy}</p><a class="ul sg" href="#contact" style="font-weight:700;font-size:16px">${t.allEvents}</a></div>
