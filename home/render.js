@@ -8,6 +8,18 @@ const IMG = JSON.parse(fs.readFileSync(path.join(__dirname, 'images.json'), 'utf
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // 반응형 사진: /img/home/<key>-<w>.webp
+// 파트너 로고 (static/img/logos/<key>.webp, 면적 기준으로 시각적 크기 맞춤)
+const LOGOS = require('./logos.json');
+function logo(key, name, dup) {
+  const m = LOGOS[key];
+  if (!m) return `<span class="lg lg-t"${dup ? ' aria-hidden="true"' : ''}>${name}</span>`;
+  const ar = m[0] / m[1];
+  let h = Math.sqrt(3800 / ar); let w = ar * h;
+  if (h > 62) { h = 62; w = ar * h; }
+  if (w > 158) { w = 158; h = w / ar; }
+  return `<span class="lg"><img src="/img/logos/${key}.webp" width="${Math.round(w)}" height="${Math.round(h)}" style="width:${Math.round(w)}px;height:${Math.round(h)}px" alt="${dup ? '' : name}" loading="lazy" decoding="async"></span>`;
+}
+
 function pic(key, alt, { sizes = '(max-width: 900px) 100vw, 50vw', cls = '', eager = false, style = '' } = {}) {
   const m = IMG[key];
   if (!m) throw new Error('사진 없음: ' + key);
@@ -111,10 +123,10 @@ const T = {
     ],
     pEy: '(02) Partner network', pH: 'From city halls<br>to <span class="acc">global brands</span>.', pP: 'Public institutions, hotels, brands and universities that trust us with their rooms.',
     partners: [
-      ['Public', '10', 'Korea Tourism Organization · Incheon Metropolitan City · Danyang · Jecheon · Gimje · KISED · Global Startup Center · Daejeon · Gangwon · Incheon Center for Creative Economy &amp; Innovation ·'],
-      ['Hotels', '04', 'Seoul Dragon City · INSPIRE · Paradise · Sky Park Hotel · Seoul Dragon City · INSPIRE · Paradise · Sky Park Hotel ·'],
-      ['Brands', '04', 'Amorepacific · Papa Recipe · and more · Amorepacific · Papa Recipe · and more ·'],
-      ['Campus', '12', 'Seoul National · Hanyang · HUFS · Sejong · Dankook · Yonsei · Kyung Hee · Pai Chai · Hanbat National · Daeduk · Dongduk Women’s · International Student Council (8 countries) ·'],
+      ['Public', '10', [['kto','Korea Tourism Organization'],['incheon','Incheon Metropolitan City'],['danyang','Danyang County'],['jecheon','Jecheon City'],['gimje','Gimje City'],['kised','KISED'],['gsc','Global Startup Center'],['ccei-daejeon','Daejeon Center for Creative Economy &amp; Innovation'],['ccei-gangwon','Gangwon Center for Creative Economy &amp; Innovation'],['ccei-incheon','Incheon Center for Creative Economy &amp; Innovation']]],
+      ['Hotels', '04', [['dragoncity','Seoul Dragon City'],['inspire','INSPIRE'],['paradise','Paradise'],['skypark','Hotel Skypark']]],
+      ['Brands', '04', [['amorepacific','Amorepacific'],['paparecipe','Papa Recipe'],['egattoc','egattoc'],['elbeauty','EL Beauty &amp; Bio']]],
+      ['Campus', '12', [['snu','Seoul National University'],['hanyang','Hanyang University'],['hufs','Hankuk University of Foreign Studies'],['sejong','Sejong University'],['dku','Dankook University'],['yonsei','Yonsei University'],['khu','Kyung Hee University'],['paichai','Pai Chai University'],['hanbat','Hanbat National University'],['daeduk','Daeduk University'],['dongduk','Dongduk Women’s University'],['','International Student Council · 8 countries']]],
     ],
     sEy: '(03) What we do', sH: 'Three ways<br>we fill a room<span class="dot">.</span>',
     services: [
@@ -243,10 +255,10 @@ const T = {
     ],
     pEy: '(02) 파트너', pH: '공공기관부터<br><span class="acc">글로벌 브랜드</span>까지.', pP: '행사장을 맡겨 주신 공공기관, 호텔, 브랜드, 대학입니다.',
     partners: [
-      ['공공·지자체', '10', '한국관광공사 · 인천광역시 · 단양군 · 제천시 · 김제시 · 창업진흥원 · 글로벌스타트업센터 · 대전창조경제혁신센터 · 강원창조경제혁신센터 · 인천창조경제혁신센터 ·'],
-      ['호텔·베뉴', '04', '서울드래곤시티 · 인스파이어 · 파라다이스 · 스카이파크 호텔 · 서울드래곤시티 · 인스파이어 · 파라다이스 · 스카이파크 호텔 ·'],
-      ['뷰티·브랜드', '04', '아모레퍼시픽 · 파파레시피 · 에가톳 · 이엘뷰티엔바이오 · 아모레퍼시픽 · 파파레시피 · 에가톳 · 이엘뷰티엔바이오 ·'],
-      ['대학', '12', '서울대 · 한양대 · 한국외대 · 세종대 · 단국대 · 연세대 · 경희대 · 배재대 · 한밭대 · 대덕대 · 동덕여대 · 8개국 국제유학생협의회 ·'],
+      ['공공·지자체', '10', [['kto','한국관광공사'],['incheon','인천광역시'],['danyang','단양군'],['jecheon','제천시'],['gimje','김제시'],['kised','창업진흥원'],['gsc','글로벌스타트업센터'],['ccei-daejeon','대전창조경제혁신센터'],['ccei-gangwon','강원창조경제혁신센터'],['ccei-incheon','인천창조경제혁신센터']]],
+      ['호텔·베뉴', '04', [['dragoncity','서울드래곤시티'],['inspire','인스파이어'],['paradise','파라다이스'],['skypark','스카이파크 호텔']]],
+      ['뷰티·브랜드', '04', [['amorepacific','아모레퍼시픽'],['paparecipe','파파레시피'],['egattoc','에가톳'],['elbeauty','이엘뷰티엔바이오']]],
+      ['대학', '12', [['snu','서울대학교'],['hanyang','한양대학교'],['hufs','한국외국어대학교'],['sejong','세종대학교'],['dku','단국대학교'],['yonsei','연세대학교'],['khu','경희대학교'],['paichai','배재대학교'],['hanbat','한밭대학교'],['daeduk','대덕대학교'],['dongduk','동덕여자대학교'],['','8개국 국제유학생협의회']]],
     ],
     sEy: '(03) 기르가 하는 일', sH: '행사장을 채우는<br>세 가지 방법<span class="dot">.</span>',
     services: [
@@ -492,7 +504,7 @@ ${chromeTop(lang)}
     <p class="lead rv">${t.pP}</p>
   </div>
   <div style="margin-top:64px;border-top:1px solid var(--dk-line)">
-    ${t.partners.map(([g, n, names], i) => `<div class="prow mq"><div class="wrap lab mono k"><span>${g}</span><b>${n}</b></div><div class="belt"><div class="${i % 2 ? 'r' : 'l'}"><span>${names}</span><span aria-hidden="true">${names}</span></div></div></div>`).join('')}
+    ${t.partners.map(([g, n, list], i) => { const set = []; while (set.length < 10) set.push(...list); const run = (hide) => `<span class="lg-run"${hide ? ' aria-hidden="true"' : ''}>${set.map(([k, name], j) => logo(k, name, hide || j >= list.length)).join('')}</span>`; return `<div class="prow mq"><div class="wrap lab mono k"><span>${g}</span><b>${n}</b></div><div class="belt"><div class="${i % 2 ? 'r' : 'l'}">${run(false)}${run(true)}</div></div></div>`; }).join('')}
   </div>
 </section>
 
