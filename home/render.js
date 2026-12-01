@@ -14,9 +14,9 @@ function logo(key, name, dup) {
   const m = LOGOS[key];
   if (!m) return `<span class="lg lg-t"${dup ? ' aria-hidden="true"' : ''}>${name}</span>`;
   const ar = m[0] / m[1];
-  let h = Math.sqrt(4400 / ar); let w = ar * h;
+  let h = Math.sqrt(3800 / ar); let w = ar * h;
   if (h > 62) { h = 62; w = ar * h; }
-  if (w > 168) { w = 168; h = w / ar; }
+  if (w > 158) { w = 158; h = w / ar; }
   return `<span class="lg"><img src="/img/logos/${key}.webp" width="${Math.round(w)}" height="${Math.round(h)}" style="width:${Math.round(w)}px;height:${Math.round(h)}px" alt="${dup ? '' : name}" loading="lazy" decoding="async"></span>`;
 }
 
