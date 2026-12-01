@@ -31,13 +31,13 @@ const LINKS = {
 
 // 행사 실적 (공통 데이터)
 const EVENTS = [
-  { cat: 'global', date: '2026.11.30', img: '', scale: '' },
-  { cat: 'global', date: '2026.11.30', img: '', scale: '' },
-  { cat: 'tour', date: '2026.11–12', img: 'cheorwon', scale: '' },
+  { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
+  { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
+  { cat: 'public', date: '2026.11.30', img: '', scale: '' },
+  { cat: 'tour', date: '2026.11–12', img: 'cheorwon', scale: '200' },
   { cat: 'public', date: '2026.11.18', img: 'forum', scale: '200' },
   { cat: 'global', date: '2026.11.17', img: '', scale: '50' },
   { cat: 'public', date: '2026.11.06', img: '', scale: '' },
-  { cat: 'public', date: '2026', img: '', scale: '' },
   { cat: 'tour', date: '2026.09–10', img: '', scale: '' },
   { cat: 'meetup', date: '2026.09.16', img: 'group', scale: '80' },
   { cat: 'expo', date: '2026.06.04–07', img: 'booth', scale: '5,300' },
@@ -80,15 +80,15 @@ const T = {
     workEy: '(01) Track record', workH: 'Different scale.<br>Same standard<span class="dot">.</span>',
     filters: [['all', 'All'], ['public', 'Public &amp; forums'], ['global', 'Global business'], ['tour', 'Local tours'], ['expo', 'Expo booths'], ['meetup', 'Global meetups']],
     filterLabel: 'Filter events',
-    cols: ['No.', 'Date', 'Event', 'Client', 'Attendance'], pax: 'pax',
+    cols: ['No.', 'Date', 'Event', 'Client', 'Attendance'], pax: 'pax', coUnit: 'companies',
     ev: [
       ['ALL SET Market Expansion Program (Vietnam)', 'Pai Chai University Industry-Academic Cooperation Foundation'],
       ['ALL SET Market Expansion Program', 'Hanbat National University Industry-Academic Cooperation Foundation'],
+      ['Global Youth Innovation Marketers Competition &amp; International Student Info Session (co-hosted Korea–Vietnam)', 'Daeduk University Anchor Project Group'],
       ['2026 Inbound Local Tourism Pilot, Cheorwon (6 tours)', 'Cheorwon County Office'],
       ['2026 Yonsei Future INVEST FORUM', 'Yonsei University Mirae Campus'],
       ['Korea Startup IR Day &amp; KOR-UZ Ignite — Tashkent, Uzbekistan', 'Daejeon Center for Creative Economy &amp; Innovation'],
       ['Kyung Hee × Amorepacific Global Career Workshop', 'Kyung Hee University'],
-      ['Global Youth Innovation Marketers Competition &amp; International Student Info Session', 'Daeduk University Anchor Project Group'],
       ['Night Tourism Pilot, Cheorwon', 'Gangwon Center for Creative Economy &amp; Innovation'],
       ['WAVE OF GSC Global Meetup', 'Global Startup Center (KISED)'],
       ['41st Seoul International Tourism Fair — Incheon Pavilion', 'SITF Organizing Committee'],
@@ -212,15 +212,15 @@ const T = {
     workEy: '(01) 주요 행사 수행 사례', workH: '규모는 달라도<br>기준은 같습니다<span class="dot">.</span>',
     filters: [['all', '전체'], ['public', '공공 행사·포럼'], ['global', '해외 판로·IR'], ['tour', '로컬 투어'], ['expo', '박람회 부스'], ['meetup', '글로벌 밋업']],
     filterLabel: '행사 분류',
-    cols: ['No.', '일시', '행사명', '주최·발주', '규모'], pax: '명',
+    cols: ['No.', '일시', '행사명', '주최·발주', '규모'], pax: '명', coUnit: '개사',
     ev: [
       ['2026 맞춤형 기업지원(ALL SET) 판로개척(베트남) 대행', '배재대학교 산학협력단'],
       ['2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '한밭대학교 산학협력단'],
+      ['2026 글로벌 청년 이노베이션 마케터스 경진대회 & 지역 정주 유학생 유치설명회 (한-베트남 공동 진행)', '대덕대학교 앵커사업단'],
       ['2026 인바운드 로컬 관광 실증 사업 운영 (6회)', '철원군청'],
       ['2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스'],
       ['Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터'],
       ['경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교'],
-      ['2026 글로벌 청년 이노베이션 마케터스 경진대회 & 지역 정주 유학생 유치설명회', '대덕대학교 앵커사업단'],
       ['철원군 야간관광 실증 사업 운영', '강원창조경제혁신센터'],
       ['WAVE OF GSC 글로벌 밋업', '창업진흥원 산하 GSC'],
       ['제41회 서울국제관광전 인천관', '서울국제관광전조직위'],
@@ -473,7 +473,7 @@ ${chromeTop(lang)}
   <div class="tbl" id="events">
     <div class="th mono" aria-hidden="true"><span class="c-no">${t.cols[0]}</span><span class="c-date">${t.cols[1]}</span><span class="c-name" style="font-size:12px">${t.cols[2]}</span><span class="c-cl">${t.cols[3]}</span><span class="c-sc" style="font-size:12px">${t.cols[4]}</span><span class="c-go" style="opacity:1"></span></div>
     ${EVENTS.map((e, i) => `<div class="tr" data-cat="${e.cat}">
-      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale ? `${e.scale}<span class="mono">${t.pax}</span>` : '<span class="mut">—</span>'}</span><span class="c-go sg" aria-hidden="true">→</span>
+      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale ? `${e.scale}<span class="mono">${e.unit === 'co' ? t.coUnit : t.pax}</span>` : '<span class="mut">—</span>'}</span><span class="c-go sg" aria-hidden="true">→</span>
       ${e.img ? pic(e.img, '', { sizes: '220px', cls: 'thumb' }) : ''}
     </div>`).join('')}
   </div>
