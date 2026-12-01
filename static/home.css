@@ -199,7 +199,8 @@ button{font:inherit;color:inherit}
 .prow .lab b{color:var(--acc);font-weight:500}
 .prow .belt{flex:1 1 600px;min-width:0;overflow:hidden;white-space:nowrap;border-left:1px solid var(--dk-line);padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .prow .belt .lg-run{display:flex;gap:12px;padding-right:12px}
-.prow .lg{flex:none;display:grid;place-items:center;width:208px;height:96px;padding:0 20px;background:#fff;color:#111;text-align:center}
+.prow .lg{flex:none;display:grid;place-items:center;width:208px;height:96px;padding:0 20px;color:#fff;text-align:center}
+.prow .lg img{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 3px rgba(255,255,255,.55))}
 .prow .lg img{display:block;max-width:none;object-fit:contain}
 .prow .lg-t{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.35;white-space:normal}
 @media (max-width:900px){.prow .lg{width:164px;height:76px;padding:0 14px}.prow .lg img{transform:scale(.8)}}
