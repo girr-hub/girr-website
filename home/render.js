@@ -175,9 +175,9 @@ const T = {
     lookK: 'What we look for',
     look: [['Project planning', 'Top priority', 'You have aligned stakeholders and budget to deliver an event end to end.', true], ['Program design', 'Plus', 'An eye for raising one program’s quality and creating moments people react to.'], ['Business thinking', 'Growth signal', 'You want to design structures that repeat and scale.']],
     process: ['Application', 'Assignment', 'Interview', 'Join'], rolesBtn: 'View open roles',
-    prEy: '(14) Company profile', prH: 'The GIRR<br>profile, <span class="out">in 12 pages.</span>', prP: 'Leave your email and download the PDF instantly — ready for proposal reviews and internal reports.',
-    toc: ['Company overview &amp; GIRR in numbers', 'Services and how we deliver MICE', '10 selected events', 'Regional local tour results', 'Audience channels and safety', 'Partners, team and press'],
-    pdfMeta: 'PDF · 12 pages · Korean · Nov 2026',
+    prEy: '(14) Company profile', prH: 'The GIRR<br>profile, <span class="out">in 13 pages.</span>', prP: 'Leave your email and download the PDF instantly — ready for proposal reviews and internal reports.',
+    toc: ['Company overview &amp; GIRR in numbers', 'Services and how we deliver MICE', '17 selected events', 'Regional local tour results', 'Audience channels and safety', 'Partners, team and press'],
+    pdfMeta: 'PDF · 13 pages · Korean · Dec 2026',
     bEmail: 'Work email *', bOrg: 'Organization', bEmailPh: 'name@organization.com', bOrgPh: 'Organization or company',
     bAgree: '<b>[Required]</b> I agree to the collection and use of my email and organization name to receive the company profile and respond to business inquiries. Kept for one year from collection, then deleted. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">Privacy policy</a>)',
     bMkt: '<b>[Optional]</b> Send me GIRR event and service news by email.', bBtn: 'Download PDF',
@@ -307,9 +307,9 @@ const T = {
     lookK: 'What we look for',
     look: [['프로젝트 기획', '최우선', '여러 이해관계자와 예산을 조율해 하나의 행사를 끝까지 완결해 본 경험', true], ['프로그램 기획', '가점', '단일 콘텐츠의 완성도를 끌어올리는 감각, 참가자가 반응하는 장면을 만드는 힘'], ['사업 기획', '성장 시그널', '반복되고 확장되는 구조를 설계하려는 사고']],
     process: ['서류 접수', '실무 과제', '인터뷰', '합류'], rolesBtn: '진행 중인 공고 보기',
-    prEy: '(14) 회사소개서', prH: '기르 회사소개서,<br><span class="out">12쪽으로.</span>', prP: '이메일을 남기면 바로 PDF를 내려받을 수 있습니다. 제안 검토나 내부 보고에 그대로 쓰실 수 있도록 정리했습니다.',
-    toc: ['회사 개요와 숫자로 보는 기르', '사업 영역과 MICE 수행 방식', '주요 행사 수행 실적 10건', '지역 연계 로컬 투어 성과', '외국인 모객 채널과 안전 관리', '파트너·팀·언론 보도'],
-    pdfMeta: 'PDF · 12쪽 · 2026년 11월 기준',
+    prEy: '(14) 회사소개서', prH: '기르 회사소개서,<br><span class="out">13쪽으로.</span>', prP: '이메일을 남기면 바로 PDF를 내려받을 수 있습니다. 제안 검토나 내부 보고에 그대로 쓰실 수 있도록 정리했습니다.',
+    toc: ['회사 개요와 숫자로 보는 기르', '사업 영역과 MICE 수행 방식', '주요 행사 수행 실적 17건', '지역 연계 로컬 투어 성과', '외국인 모객 채널과 안전 관리', '파트너·팀·언론 보도'],
+    pdfMeta: 'PDF · 13쪽 · 2026년 12월 기준',
     bEmail: '이메일 *', bOrg: '기관·회사명', bEmailPh: 'name@organization.com', bOrgPh: '기관 또는 회사명',
     bAgree: '<b>[필수]</b> 회사소개서 제공과 사업 문의 응대를 위한 이메일, 기관·회사명 수집·이용에 동의합니다. 수집일로부터 1년간 보관 후 파기합니다. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">개인정보처리방침</a>)',
     bMkt: '<b>[선택]</b> 기르의 행사·서비스 소식을 이메일로 받겠습니다.', bBtn: 'PDF 다운로드',
@@ -715,4 +715,4 @@ ${chromeFoot(lang)}
 `;
 }
 
-module.exports = { render, chromeTop, chromeFoot, T, IMG };
+module.exports = { render, chromeTop, chromeFoot, T, IMG, EVENTS };
