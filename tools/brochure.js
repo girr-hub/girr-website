@@ -1,6 +1,7 @@
-// 회사소개서 PDF 생성기 — 홈페이지(home/render.js)와 같은 데이터·디자인 문법을 씁니다.
+// 회사소개서 PDF 생성기 — 홈페이지(home/render.js)의 데이터와 색·서체를 씁니다.
+// 방향: 장식 없는 읽기 쉬운 글자, 사진은 크게. 행사 기획·운영을 산업별로 보여 줍니다.
 // 사용: FONT_DIR=<node_modules 경로> node tools/brochure.js
-//   (fonts: npm i pretendard@1.3.9 @fontsource-variable/inter-tight @fontsource/space-grotesk @fontsource/jetbrains-mono)
+//   (fonts: npm i pretendard@1.3.9 @fontsource/space-grotesk)
 // 결과: static/files/girr-company-profile-2026.pdf (A4 가로)
 'use strict';
 const fs = require('fs');
@@ -12,35 +13,19 @@ const FONT_DIR = process.env.FONT_DIR || '/home/claude/brochure/node_modules';
 const OUT = path.join(ROOT, 'static/files/girr-company-profile-2026.pdf');
 const LOGOS = JSON.parse(fs.readFileSync(path.join(ROOT, 'home/logos.json'), 'utf8'));
 const t = T.ko;
-
 const f = p => 'file://' + path.join(FONT_DIR, p);
-// PDF 용량을 줄이려고 사진은 JPEG로 바꿔서 넣는다 (Chromium은 JPEG를 재인코딩 없이 그대로 넣음)
-const JPG_DIR = path.join(require('os').tmpdir(), 'girr-brochure-img');
+const pad = n => String(n).padStart(2, '0');
+
+// 사진은 JPEG로 바꿔 넣는다 (Chromium은 JPEG를 재인코딩 없이 넣어 PDF가 가벼움)
+const JPG_DIR = path.join(require('os').tmpdir(), 'girr-brochure-img2');
 fs.mkdirSync(JPG_DIR, { recursive: true });
 const img = key => {
-  const w = IMG[key].w; const pick = w.filter(x => x <= 1200).pop() || w[0];
+  const w = IMG[key].w; const pick = w.filter(x => x <= 1600).pop() || w[0];
   const src = path.join(ROOT, `static/img/home/${key}-${pick}.webp`), out = path.join(JPG_DIR, `${key}.jpg`);
-  if (!fs.existsSync(out)) require('child_process').execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=82,optimize=True,progressive=True)', src, out]);
+  if (!fs.existsSync(out)) require('child_process').execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=84,optimize=True,progressive=True)', src, out]);
   return 'file://' + out;
 };
-const strip3 = keys => `<div class="strip">${keys.map(k => `<div><img src="${img(k)}" alt=""></div>`).join('')}</div>`;
 const logoSrc = key => 'file://' + path.join(ROOT, `static/img/logos/${key}.webp`);
-const pad = n => String(n).padStart(2, '0');
-const strip = s => String(s).replace(/<br>/g, ' ');
-
-const CAT = Object.fromEntries(t.filters);
-const TOTAL = 13;
-
-// ── 공통 프레임 ────────────────────────────────────────────────
-function page(no, sec, body, { dark = false, cls = '' } = {}) {
-  return `<section class="pg${dark ? ' dk' : ''} ${cls}">
-  <div class="pg-top mono"><span class="brand">GIRR<span class="dot">/</span> <span class="k">글로벌 행사 파트너</span></span><span>${sec}</span></div>
-  <div class="pg-body">${body}</div>
-  <div class="pg-foot mono"><span>주식회사 기르 (GIRR Inc.) 회사소개서 2026</span><span class="sg">${pad(no)} <span class="mut">/ ${pad(TOTAL)}</span></span></div>
-</section>`;
-}
-const eyebrow = s => `<p class="eyebrow mono k"><i></i>${s}</p>`;
-
 function logoTile(key, name) {
   const m = LOGOS[key];
   if (!m) return `<span class="lg lg-t">${name}</span>`;
@@ -51,448 +36,309 @@ function logoTile(key, name) {
   return `<span class="lg"><img src="${logoSrc(key)}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" alt="${name}"></span>`;
 }
 
-// ── 페이지 ─────────────────────────────────────────────────────
+const TOTAL = 12;
+function page(no, label, body, cls = '') {
+  return `<section class="pg ${cls}">
+  <header class="pg-top"><span class="brand">GIRR<span class="acc">/</span></span><span class="lab">${label}</span></header>
+  <div class="pg-body">${body}</div>
+  <footer class="pg-foot"><span>주식회사 기르 회사소개서 2026</span><span>${pad(no)} / ${pad(TOTAL)}</span></footer>
+</section>`;
+}
+const head = (no, title, lead = '') => `<div class="hd"><div><p class="kick"><b>${no}</b></p><h2>${title}</h2></div>${lead ? `<p class="lead">${lead}</p>` : ''}</div>`;
+
+// ── 산업별 수행 사례 (홈페이지·기존 회사소개서에 있던 사실만 사용) ──
+const SECTORS = [
+  {
+    no: '01', name: '공공·지자체 기념행사', photos: ['kids', 'gender', 'social'],
+    caps: ['제104회 어린이날 기념행사 · 인천광역시', '인천광역시 양성평등의 날 기념행사', '지역사회보장협의체 10주년 기념행사'],
+    lead: '수천에서 수만 명이 모이는 지자체 기념행사를 기획하고, 의전·동선·안전까지 현장을 책임집니다.',
+    cases: [
+      ['제104회 어린이날 기념행사', '인천광역시 · 2026.05.05', '2.5만 명', '예상 1만 명 대비 · 안전사고 0건 · 운영 인력 60+'],
+      ['인천광역시 양성평등의 날 기념행사', '인천광역시 · 2025.09.03', '500명', '기르 단독 기획·운영 · 체험 부스 10개 · 국악×무용 오프닝'],
+      ['지역사회보장협의체 10주년 기념행사', '인천광역시 · 2025.06.10', '600명', '시장급 VIP 의전 · 동선·현장 총괄'],
+    ],
+  },
+  {
+    no: '02', name: 'MICE · 포럼 · 투자 IR', photos: ['forum', 'jobs', 'group'],
+    caps: ['2026 연세 미래 INVEST FORUM', '2025 제2회 대한민국 일자리 포럼', 'WAVE OF GSC 글로벌 밋업'],
+    lead: '포럼과 컨퍼런스, 투자 IR 행사를 기획부터 설치·운영까지 맡습니다. 해외 현장 행사도 운영합니다.',
+    cases: [
+      ['2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스 · 2026.11.18', '200명', '투자사 6개사 참여 · 기업별 IR·투자사 매칭 · 기획·운영·설치'],
+      ['Korea Startup IR Day · KOR-UZ Ignite', '대전창조경제혁신센터 · 2026.11.17 · 우즈베키스탄 타슈켄트', '50명', '해외 현지 IR 행사 운영'],
+      ['2025 제2회 대한민국 일자리 포럼', '인천광역시 · 2025.09.11–12', '200명', '2일간 · 17개 시·도 · 유학생 취업박람회 연계'],
+      ['WAVE OF GSC 글로벌 밋업', '창업진흥원 산하 GSC · 2026.09.16', '80명', '기르 단독 수행 · 타일러 라쉬 특강 · 기획·모객·운영'],
+    ],
+  },
+  {
+    no: '03', name: '박람회 · 전시 부스', photos: ['booth', 'expo', 'naenara'],
+    caps: ['제41회 서울국제관광전 인천관', '제6회 대한민국 대표 축제박람회 인천관', '제23회 내나라 여행박람회 인천관'],
+    lead: '지자체관 부스를 기획하고, 관람객이 머물고 참여하는 프로그램으로 운영합니다.',
+    cases: [
+      ['제41회 서울국제관광전 인천관', '서울국제관광전조직위 · 2026.06.04–07', '최우수 부스운영상', '방문 5,300명 · 평균 체류 2분'],
+      ['제6회 대한민국 대표 축제박람회 인천관', '한국지방신문협회 · 2026.04.17–19', '2,100명', '참여율 87% · 일 평균 이벤트 8회'],
+      ['제23회 내나라 여행박람회 인천관', '문화체육관광부 · 2026.03.19–22', '특별상', '방문 3,500명 · 참여율 91%'],
+    ],
+  },
+  {
+    no: '04', name: '호텔 · 브랜드 · 대학 글로벌 프로그램', photos: ['dragon', 'hero'],
+    caps: ['기르 × 서울드래곤시티 글로벌 밋업', 'WAVE OF GSC 글로벌 밋업 · 외국인 참가자'],
+    lead: '호텔과 브랜드, 대학이 외국인 고객·학생을 만나는 행사를 만들고, 판로개척 사업을 대행합니다.',
+    cases: [
+      ['기르 × 서울드래곤시티 글로벌 밋업', '서울드래곤시티호텔 · 2025.09.18', '28개국', '100명+ · 당일 매출 500만 원+ · SNS 콘텐츠 60건+'],
+      ['경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교 · 2026.11.06', '', ''],
+      ['2026 글로벌 청년 이노베이션 마케터스 경진대회 & 유학생 유치설명회', '대덕대학교 앵커사업단 · 2026.11.30', '200명', '한-베트남 공동 진행'],
+      ['2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '배재대학교(베트남) · 한밭대학교 산학협력단 · 2026.11.30', '각 50개사', ''],
+    ],
+  },
+  {
+    no: '05', name: '관광 · 지역 실증 사업', photos: ['danyang', 'cheorwon', 'buyeo'],
+    caps: ['단양 · 한국관광공사 Better里', '철원 · 2026 인바운드 실증', '부여 · 대전충남관광공사 실증'],
+    lead: '한국관광공사 Better里를 3년 연속 수행했습니다. 지역 자원으로 외국인 대상 투어를 만들고 지자체 실증 사업을 운영합니다.',
+    cases: [
+      ['한국관광공사 Better里 (단양·제천·김제)', '한국관광공사 · 2024–2026, 3년 연속', '480명', '누적 참가 28개국 · 평균 만족도 92.2% · 재참여율 최대 35%'],
+      ['2026 인바운드 로컬 관광 실증 사업 (6회)', '철원군청 · 2026.11–12', '200명', '6회 누적'],
+      ['철원군 야간관광 실증 사업', '강원창조경제혁신센터 · 2026.09–10', '', ''],
+      ['인바운드 관광활성화 실증 사업 · 부여', '대전충남관광공사 · 2026', '', ''],
+    ],
+  },
+];
+
 const pages = [];
 
-// 01 표지
+// 01 표지 — 사진 크게
 pages.push(`<section class="pg cover">
-  <div class="cv-l">
-    <div class="pg-top mono"><span class="brand">GIRR<span class="dot">/</span> <span class="k">글로벌 행사 파트너</span></span></div>
-    <div class="cv-main">
-      ${eyebrow(t.eyebrow)}
-      <h1><span>${t.h1[0]}</span><br><span class="out">${t.h1[1]}</span><br><span class="acc">${t.h1[2]}</span><span class="caret"></span></h1>
-      <p class="cv-p">${t.heroP}</p>
-    </div>
-    <div class="cv-meta">${t.meta.map(([k, v]) => `<div><p class="mono k mut">${k}</p><p class="v">${v}</p></div>`).join('')}</div>
+  <img class="cv-img" src="${img('forum')}" alt="">
+  <div class="cv-shade"></div>
+  <div class="cv-top"><span class="brand">GIRR<span class="acc">/</span></span><span>COMPANY PROFILE 2026</span></div>
+  <div class="cv-text">
+    <p class="cv-k">MICE · 공공행사 · 글로벌 행사 기획·운영</p>
+    <h1>함성과 박수가 가득한<br>울림있는 글로벌 행사 파트너</h1>
+    <p class="cv-p">공공기관·지자체·호텔·브랜드·대학의 행사를 기획부터 현장 운영, 결과 리포트까지 한 팀으로 수행합니다.</p>
+    <p class="cv-co">주식회사 기르 (GIRR Inc.) · www.girr.co.kr</p>
   </div>
-  <div class="cv-r">
-    <img src="${img('hero')}" alt="">
-    <span class="tag mono"><b>Featured</b> ${t.featuredT}</span>
-    <div class="cv-title"><p class="mono">Company Profile</p><p class="sg yr">2026</p><p class="mono">www.girr.co.kr</p></div>
-  </div>
-  <div class="cv-band sg"><span>MICE</span><i>■</i><span class="out">Global meetup</span><i>■</i><span>Expo booth</span><i>■</i><span class="out">Public event</span><i>■</i><span>Local tour</span></div>
 </section>`);
 
-// 02 숫자 + 회사 개요
-pages.push(page(2, '(00) 숫자로 보는 기르', `
-  <div class="head">
-    <div>${eyebrow('(00) 숫자로 보는 기르')}<h2 class="h2">${t.numH}</h2></div>
-    <p class="lead">${t.numP}</p>
-  </div>
-  <div class="stats">${t.stats.map((s, i) => `<div class="stat${s.a ? ' a' : ''}">
-    <div class="st-top mono"><span>(${pad(i + 1)})</span><span>${s.k}</span></div>
-    <p class="st-n sg">${s.n}<small>${s.u}</small></p>
-    <p class="st-t">${s.t}</p><p class="st-s">${s.s}</p>
-  </div>`).join('')}</div>
-  <div class="facts">
-    <p class="mono k mut fh">(10) 회사 개요</p>
-    <dl>${t.facts.map(([k, v]) => `<div><dt class="mono k">${k}</dt><dd>${k === '예약 플랫폼' ? '코잼컨 KOGEMCON · kojaemcon.vercel.app' : v}</dd></div>`).join('')}</dl>
-  </div>
-  ${strip3(['forum', 'kids', 'booth', 'dragon'])}
-`));
-
-// 03 사업 + 미션
-pages.push(page(3, '(03) 기르가 하는 일', `
-  <div class="head">
-    <div>${eyebrow(t.sEy)}<h2 class="h2">${t.sH}</h2></div>
-    <p class="lead">행사 운영, 외국인 모객, 지역 투어가 한 회사 안에서 맞물려 돌아가기 때문에 외국인이 오는 행사를 처음부터 끝까지 책임질 수 있습니다.</p>
-  </div>
-  <div class="svc">${t.services.map((s, i) => `<div>
-    <div class="st-top mono"><span class="sg big">${pad(i + 1)}</span><span>${s.k}</span></div>
-    <h3>${s.t}</h3><p>${s.d}</p>
-    <div class="tags">${s.tags.map(g => `<span class="mono k">${g}</span>`).join('')}</div>
-  </div>`).join('')}</div>
-  <div class="mission dk">
-    <p class="mono k mut">(09) 미션 · 슬로건 — ${t.ftTag}</p>
-    <div>${t.mission.map(([h, d], i) => `<div><p class="mono mut">(${['I', 'II', 'III', 'IV'][i]})</p><h4>${h}</h4><p>${d}</p></div>`).join('')}</div>
+// 02 회사 개요
+pages.push(page(2, '회사 개요', `
+  ${head('회사 개요', '외국인이 함께하는 행사를<br>처음부터 끝까지 운영합니다.', t.numP)}
+  <div class="nums">${t.stats.map(s => `<div><p class="n">${s.u === 'K' ? '1.9<small>만</small>' : `${s.n}<small>${s.u}</small>`}</p><p class="nt">${s.t}</p><p class="ns">${s.s}</p></div>`).join('')}</div>
+  <div class="two">
+    <dl class="facts">${t.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${k === '예약 플랫폼' ? '코잼컨 (KOGEMCON)' : v}</dd></div>`).join('')}</dl>
+    <div class="svc">${t.services.map((s, i) => `<div><p class="sv-n">${pad(i + 1)}</p><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('')}</div>
   </div>
 `));
 
-// 04 E2E
-pages.push(page(4, '(04) MICE End-to-End', `
-  <div class="head">
-    <div>${eyebrow(t.eEy)}<h2 class="h2">${t.eH}</h2></div>
-    <p class="lead">${t.eP}</p>
+// 03 기획·운영 방식
+pages.push(page(3, '기획·운영 방식', `
+  ${head('기획·운영 방식', '한 번의 계약으로<br>기획부터 결과 리포트까지.', t.eP)}
+  <div class="proc">
+    <div class="steps">${t.steps.map(([h, d], i) => `<div><p class="st-n${i === 3 ? ' acc' : ''}">${pad(i + 1)}</p><h3>${h}</h3><p>${d}</p></div>`).join('')}</div>
+    <div class="proc-ph"><img src="${img('gimje2')}" alt=""><p class="cap">2026 배터리 투어 김제 · 현장 운영</p></div>
   </div>
-  <div class="steps">${t.steps.map(([h, d], i) => `<div class="${i === 3 ? 'a' : ''}">
-    <div class="st-top mono"><span>${t.stepWord} ${pad(i + 1)}</span><span>→</span></div>
-    <p class="sg sn">${pad(i + 1)}</p><h4>${h}</h4><p>${d}</p>
-  </div>`).join('')}</div>
-  <div class="loop"><i></i><p class="k">↻ ${t.loop}</p></div>
-  <div class="ops">${t.ops.map(([h, d], i) => `<div><p class="mono mut">${'ABC'[i]}</p><h4>${h}</h4><p>${d}</p></div>`).join('')}</div>
-  ${strip3(['jobs', 'naenara', 'gender'])}
-  <div class="client"><span class="mono">Client · 발주처</span><b>1회 계약</b><span class="mut">창구는 하나, 책임도 하나입니다.</span></div>
+  <div class="ops">
+    ${t.ops.map(([h, d]) => `<div><h4>${h}</h4><p>${d}</p></div>`).join('')}
+    <div class="safe"><h4>안전 관리 · ${t.safeT}</h4><p>${t.safety.map(([h]) => h).join(' · ')}</p></div>
+  </div>
 `));
 
-// 05 실적 표
-pages.push(page(5, '(01) 주요 행사 수행 실적', `
-  <div class="head tight">
-    <div>${eyebrow(t.workEy)}<h2 class="h2 sm">규모는 달라도 기준은 같습니다<span class="dot">.</span></h2></div>
-    <p class="lead sm">공공 기념행사, 해외 판로·IR, 로컬 투어, 박람회 부스, 글로벌 밋업까지 ${EVENTS.length}건.</p>
-  </div>
-  <table class="ev">
-    <thead><tr><th>No.</th><th>일시</th><th>행사명</th><th>분류</th><th>주최·발주</th><th class="r">규모</th></tr></thead>
-    <tbody>${EVENTS.map((e, i) => `<tr>
-      <td class="mono mut">${pad(i + 1)}</td><td class="sg">${e.date}</td><td class="nm">${t.ev[i][0]}</td>
-      <td><span class="cat mono k">${CAT[e.cat]}</span></td><td class="mut">${t.ev[i][1]}</td>
-      <td class="r sg">${e.scale ? `${e.scale}<small>${e.unit === 'co' ? t.coUnit : t.pax}</small>` : '<span class="mut">—</span>'}</td>
-    </tr>`).join('')}</tbody>
-  </table>
+// 04–08 산업별
+SECTORS.forEach((s, i) => {
+  pages.push(page(4 + i, `산업별 수행 사례 ${s.no}`, `
+  <div class="sec">
+    <div class="sec-t">
+      <p class="kick"><b>산업별 수행 사례 ${s.no}</b></p>
+      <h2>${s.name}</h2>
+      <p class="lead">${s.lead}</p>
+      <ol class="cases">${s.cases.map(([n, m, big, d]) => `<li><h3>${n}</h3><p class="cm">${m}</p>${big || d ? `<p class="cd">${big ? `<b>${big}</b>` : ''}${big && d ? ' · ' : ''}${d}</p>` : ''}</li>`).join('')}</ol>
+    </div>
+    <div class="sec-ph${s.photos.length === 2 ? ' two' : ''}">${s.photos.map((k, j) => `<figure class="ph-${'abc'[j]}"><img src="${img(k)}" alt=""><figcaption>${s.caps[j]}</figcaption></figure>`).join('')}</div>
+  </div>`, 'sector'));
+});
+
+// 09 실적 표
+const GROUP = { public: '공공·포럼', global: '해외 판로·IR', tour: '관광·지역', expo: '박람회', meetup: '글로벌 밋업' };
+pages.push(page(9, '수행 실적', `
+  ${head('수행 실적', `주요 행사 수행 실적 ${EVENTS.length}건`, '2025년 6월부터 2026년 12월까지, 발주처와 규모를 함께 정리했습니다.')}
+  <table class="ev"><thead><tr><th>일시</th><th>행사명</th><th>분야</th><th>주최·발주</th><th class="r">규모</th></tr></thead>
+  <tbody>${EVENTS.map((e, i) => `<tr><td class="d">${e.date}</td><td class="nm">${t.ev[i][0]}</td><td class="g">${GROUP[e.cat]}</td><td class="c">${t.ev[i][1]}</td><td class="r">${e.scale ? `${e.scale}${e.unit === 'co' ? '개사' : '명'}` : '—'}</td></tr>`).join('')}</tbody></table>
 `));
 
-// 06·07 케이스
-const caseCard = (c, i) => `<article class="case">
-  <div class="ph"><img src="${img(c.img)}" alt=""><span class="badge${c.a ? ' a' : ''}">${c.big}</span><span class="no mono">${pad(i + 1)} / ${pad(t.cases.length)}</span></div>
-  <div class="cb"><p class="mono k acc">${c.k}</p><h3>${c.n}</h3><p class="mut">${c.s}</p><p class="cf mono k">${c.f}</p></div>
-</article>`;
-pages.push(page(6, 'Case files ① 포럼 · 공공 · 밋업', `
-  <div class="head tight"><div>${eyebrow('Case files ①')}<h2 class="h2 sm">포럼과 공공행사, <span class="out">글로벌 밋업.</span></h2></div></div>
-  <div class="cases">${[0, 3, 1].map(i => caseCard(t.cases[i], i)).join('')}</div>
-`));
-pages.push(page(7, 'Case files ② 박람회 · 호텔 · MICE', `
-  <div class="head tight"><div>${eyebrow('Case files ②')}<h2 class="h2 sm">박람회 부스, 호텔 밋업, <span class="out">MICE 포럼.</span></h2></div></div>
-  <div class="cases">${[2, 4, 5].map(i => caseCard(t.cases[i], i)).join('')}</div>
+// 10 파트너
+pages.push(page(10, '파트너', `
+  ${head('파트너', '행사를 맡겨 주신 기관과 기업', '공공기관·지자체, 호텔, 브랜드, 대학과 함께 일했습니다.')}
+  <div class="prt">${t.partners.map(([g, n, list]) => `<div class="prow"><p class="pl"><b>${g}</b><span>${Number(n)}곳</span></p><div class="tiles">${list.map(([k, name]) => logoTile(k, name)).join('')}</div></div>`).join('')}</div>
 `));
 
-// 08 로컬 투어
-pages.push(page(8, '(08) 로컬 투어', `
-  <div class="head tight">
-    <div>${eyebrow(t.tEy)}<h2 class="h2 sm">${t.tH}</h2></div>
-    <p class="lead sm">${t.tP}</p>
-  </div>
-  <div class="rail">${t.regions.map(([n, s, c]) => `<div class="${c}"><i></i><b>${n}</b><span class="mono k mut">${s}</span></div>`).join('')}</div>
-  <div class="tstats">${t.tStats.map(([n, s]) => `<div><p class="sg">${n}</p><p class="mono k mut">${s}</p></div>`).join('')}</div>
-  <div class="tours">${t.tours.map(([k, c, n, s]) => `<figure><div class="ph"><img src="${img(k)}" alt=""><span class="no mono">${c}</span></div><figcaption><b>${n}</b><span class="mut">${s}</span></figcaption></figure>`).join('')}</div>
-  <p class="note mono k mut">${t.rNote}</p>
-`));
-
-// 09 자체 채널 + 관계형 관광 지표 (다크)
-pages.push(page(9, '(07) 자체 채널', `
-  <div class="head tight">
-    <div>${eyebrow(t.cEy)}<h2 class="h2 sm">${t.cH}</h2></div>
-    <p class="lead sm">${t.cP}</p>
-  </div>
-  <div class="chs">
-    <div class="ch"><div class="ch-top mono"><span>${t.ig.k}</span><span>${t.ig.h}</span></div>
-      <div class="ch-in"><img class="shot" src="${img('instagram')}" alt=""><div>
-        <div class="figs">${t.ig.figs.map(([n, s]) => `<div><p class="sg">${n}</p><p class="mono k mut">${s}</p></div>`).join('')}</div>
-        <p class="mut">${t.ig.d}</p></div></div></div>
-    <div class="ch"><div class="ch-top mono"><span>${t.kg.k}</span><span>${t.kg.h}</span></div>
-      <div class="ch-in"><img class="shot" src="${img('kogemcon')}" alt=""><div>
-        <div class="tags dk">${t.kg.tags.map((g, i) => `<span class="mono${i === 5 ? ' a' : ''}">${g}</span>`).join('')}</div>
-        <p class="mut">${t.kg.d}</p></div></div></div>
-  </div>
-  <div class="rel">${t.rel.map(([k, n, s, a]) => `<div><p class="mono k mut">${k}</p><p class="sg${a ? ' acc' : ''}">${n}</p><p class="k">${s}</p></div>`).join('')}</div>
-`, { dark: true }));
-
-// 10 차별성·안전
-pages.push(page(10, '(06) 차별성 · 안전', `
-  <div class="head tight">
-    <div>${eyebrow(t.dEy)}<h2 class="h2 sm">${t.dH}</h2></div>
-    <p class="lead sm">외국인을 모으는 회사와 행사를 안전하게 끝내는 회사가 따로 있지 않습니다. 기르는 두 가지를 한 팀으로 책임집니다.</p>
-  </div>
-  <div class="dif">
-    <table class="cmp"><thead><tr>${t.cmpCols.map((c, i) => `<th class="${i ? 'c' : ''}${i === 2 ? ' g' : ''}">${c}</th>`).join('')}</tr></thead>
-      <tbody>${t.cmp.map(([k, v]) => `<tr><td>${k}</td><td class="c mut">${v}</td><td class="c g"><span class="chk">✓</span> ${t.yes}</td></tr>`).join('')}</tbody></table>
-    <div class="safe">
-      <div class="sf-top"><p class="mono">${t.safeK}</p><p class="sg sf-n">100<span class="acc">%</span></p><p class="k">${t.safeT}</p></div>
-      <ol>${t.safety.map(([h, d], i) => `<li><span class="mono acc">${pad(i + 1)}</span><div><b>${h}</b><span class="mut">${d}</span></div></li>`).join('')}</ol>
+// 11 대표·팀·언론
+pages.push(page(11, '대표 · 팀 · 언론 보도', `
+  <div class="tm">
+    <div class="ceo"><img src="${img('ceo')}" alt=""></div>
+    <div class="tm-t">
+      <p class="kick"><b>대표 · 팀</b></p>
+      <h2>이미현 <span>대표이사 · Founder &amp; CEO</span></h2>
+      <dl class="facts sm">${t.ceo.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <p class="quote">“${t.quote}”</p>
+      <div class="team">${t.team.map(([h, d]) => `<div><h4>${h}</h4><p>${d}</p></div>`).join('')}</div>
+      <p class="langs">${t.langs}</p>
+    </div>
+    <div class="md">
+      <p class="kick"><b>언론 보도</b></p>
+      <ol>${t.media.map(([o, d, h]) => `<li><p class="cm">${o} · ${d}</p><p>${h}</p></li>`).join('')}</ol>
     </div>
   </div>
 `));
 
-// 11 파트너 (다크)
-pages.push(page(11, '(02) 파트너', `
-  <div class="head tight">
-    <div>${eyebrow(t.pEy)}<h2 class="h2 sm">${t.pH}</h2></div>
-    <p class="lead sm">${t.pP}</p>
-  </div>
-  <div class="prt">${t.partners.map(([g, n, list]) => `<div class="prow"><div class="lab mono k"><span>${g}</span><b>${n}</b></div><div class="tiles">${list.map(([k, name]) => logoTile(k, name)).join('')}</div></div>`).join('')}</div>
-`, { dark: true }));
-
-// 12 리더십·팀
-pages.push(page(12, '(11) 리더십 · 팀', `
-  <div class="head tight"><div>${eyebrow(t.tmEy)}<h2 class="h2 sm">${t.tmH}</h2></div></div>
-  <div class="lead-blk">
-    <div class="ceo"><img src="${img('ceo')}" alt=""><span class="mono">${t.ceoRole}</span></div>
-    <div class="ceo-t">
-      <h3>${t.ceoName} <span class="mono mut">Lee Mihyun</span></h3>
-      <dl>${t.ceo.map(([k, v]) => `<div><dt class="mono k mut">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-      <blockquote><span class="acc">“</span>${t.quote}</blockquote>
-    </div>
-  </div>
-  <div class="team">${t.team.map(([h, d], i) => `<div><p class="mono mut">T${i + 1}</p><h4>${h}</h4><p class="mut">${d}</p></div>`).join('')}</div>
-  <p class="mono k mut langs">${t.langs}</p>
-`));
-
-// 13 언론 + 문의
-pages.push(page(13, '(12) 언론 보도 · (15) 문의', `
-  <div class="last">
-    <div>
-      ${eyebrow(t.meEy)}<h2 class="h2 sm">${t.meH}</h2>
-      <ol class="media">${t.media.map(([o, d, h]) => `<li><span class="mono k mut">${o} · ${d}</span><b>${h}</b></li>`).join('')}</ol>
-      ${strip3(['social', 'group'])}
-    </div>
-    <div class="ct dk">
-      <p class="eyebrow mono k"><i></i>${t.ctEy}</p>
-      <h2 class="h2 sm">${t.ctH}</h2>
-      <div class="aud">${t.aud.map(([h, d]) => `<div><b>${h}</b><span>${d}</span></div>`).join('')}</div>
-      <dl class="cinfo">
-        <div><dt class="mono">Email</dt><dd>girr.official@gmail.com</dd></div>
-        <div><dt class="mono">Web</dt><dd>www.girr.co.kr</dd></div>
-        <div><dt class="mono">Instagram</dt><dd>@girr_official_</dd></div>
-        <div><dt class="mono">Address</dt><dd>${t.addr}</dd></div>
+// 12 문의 (뒤표지, 사진 크게)
+pages.push(`<section class="pg back">
+  <img class="cv-img" src="${img('dragon')}" alt="" style="object-position:center 30%">
+  <div class="cv-shade"></div>
+  <div class="cv-top"><span class="brand">GIRR<span class="acc">/</span></span><span>${pad(TOTAL)} / ${pad(TOTAL)}</span></div>
+  <div class="bk">
+    <h2>함성과 박수가 가득한 현장,<br>기르가 함께 만들겠습니다.</h2>
+    <div class="bk-g">
+      <dl>
+        <div><dt>이메일</dt><dd>girr.official@gmail.com</dd></div>
+        <div><dt>홈페이지</dt><dd>www.girr.co.kr</dd></div>
+        <div><dt>인스타그램</dt><dd>@girr_official_</dd></div>
+        <div><dt>주소</dt><dd>${t.addr}</dd></div>
       </dl>
-      <p class="ct-big sg">GIRR<span class="dot">/</span> <span class="out">Global event partner</span></p>
-      <p class="mono k mut co">주식회사 기르 (GIRR Inc.) · 대표이사 이미현 · 사업자등록번호 406-81-07423</p>
+      <div class="aud">${t.aud.map(([h, d]) => `<div><b>${h}</b><span>${d}</span></div>`).join('')}</div>
     </div>
+    <p class="cv-co">주식회사 기르 (GIRR Inc.) · 대표이사 이미현 · 사업자등록번호 406-81-07423</p>
   </div>
-`));
+</section>`);
 
-// ── 스타일 (home.css 문법: 잉크/페이퍼, 포인트 블루, 2px 룰, 모노 라벨, 아웃라인 타이포) ──
 const css = `
 @font-face{font-family:'Pretendard Variable';src:url('${f('pretendard/dist/public/variable/PretendardVariable.ttf')}') format('truetype');font-weight:45 920}
-@font-face{font-family:'Inter Tight';src:url('${f('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')}') format('woff2');font-weight:100 900}
-@font-face{font-family:'Space Grotesk';src:url('${f('@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2')}');font-weight:500}
 @font-face{font-family:'Space Grotesk';src:url('${f('@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2')}');font-weight:700}
-@font-face{font-family:'JetBrains Mono';src:url('${f('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2')}');font-weight:400}
-@font-face{font-family:'JetBrains Mono';src:url('${f('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')}');font-weight:500}
 @page{size:297mm 210mm;margin:0}
-:root{--ink:#0a0a0a;--paper:#fff;--mute:#5b5b5b;--soft:#f4f4f2;--line:#d9d9d6;--acc:#2F5BFF;--dk-line:#2a2a2a;--P:40px}
+:root{--ink:#0a0a0a;--mute:#555;--soft:#f4f4f2;--line:#dcdcd8;--acc:#2F5BFF;--P:44px}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#888}
-body{font-family:'Pretendard Variable','Inter Tight',sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-img{display:block;max-width:100%}
-.pg{width:1123px;height:794px;overflow:hidden;position:relative;background:var(--paper);display:flex;flex-direction:column;page-break-after:always;break-after:page}
-.pg:last-child{page-break-after:auto;break-after:auto}
-.dk{background:var(--ink);color:#fff}
-.mono{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
-.mono.k{font-family:'Pretendard Variable',sans-serif;letter-spacing:.02em;font-size:11px;font-weight:600;text-transform:none}
-.sg{font-family:'Space Grotesk',sans-serif;font-feature-settings:'tnum'}
-.mut{color:var(--mute)}.dk .mut{color:#9a9a9a}
-.acc{color:var(--acc)}.dot{color:var(--acc)}
-.out{color:transparent;-webkit-text-stroke:1.3px var(--ink)}.dk .out{-webkit-text-stroke-color:#fff}
-.eyebrow{display:flex;align-items:center;gap:10px}
-.eyebrow i{width:24px;height:2px;background:var(--acc);flex:none}
-.h2{margin-top:14px;font-weight:800;font-size:46px;letter-spacing:-.045em;line-height:1.08}
-.h2.sm{font-size:36px}
-.lead{font-size:14px;line-height:1.65;color:var(--mute);max-width:44ch}
-.lead.sm{font-size:13px;max-width:52ch}
-.dk .lead{color:#aaa}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px}
-.head.tight{margin-bottom:22px}
+body{font-family:'Pretendard Variable',sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#888}
+img{display:block}
+.acc{color:var(--acc)}
+.pg{width:1123px;height:794px;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column;break-after:page}
+.pg:last-child{break-after:auto}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.03em}
+.pg-top{display:flex;justify-content:space-between;align-items:center;height:50px;margin:0 var(--P);border-bottom:2px solid var(--ink);font-size:12px;font-weight:600}
+.pg-top .lab{color:var(--mute)}
+.pg-body{flex:1;min-height:0;padding:28px var(--P) 0;display:flex;flex-direction:column}
+.pg-foot{display:flex;justify-content:space-between;align-items:center;height:40px;margin:0 var(--P);border-top:1px solid var(--line);font-size:11px;color:var(--mute)}
+.kick{font-size:13px;color:var(--acc)}.kick b{font-weight:700}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:26px}
+h2{margin-top:8px;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.lead{font-size:14px;line-height:1.7;color:var(--mute);max-width:46ch}
 
-.pg-top{display:flex;justify-content:space-between;align-items:center;height:46px;padding:0 var(--P);border-bottom:2px solid var(--ink)}
-.dk .pg-top{border-color:#fff}
-.brand{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:900;letter-spacing:-.04em;text-transform:none}
-.brand .k{font-family:'Pretendard Variable';font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--mute);margin-left:4px}
-.dk .brand .k{color:#9a9a9a}
-.pg-body{flex:1;padding:26px var(--P) 0;display:flex;flex-direction:column;min-height:0}
-.pg-foot{display:flex;justify-content:space-between;align-items:center;height:38px;margin:0 var(--P);border-top:1px solid var(--line)}
-.dk .pg-foot{border-color:var(--dk-line)}
-.pg-foot .sg{font-size:12px;letter-spacing:0}
+/* 표지·뒤표지 */
+.cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.82) 62%,rgba(0,0,0,.9) 100%)}
+.cv-top{position:absolute;left:var(--P);right:var(--P);top:26px;display:flex;justify-content:space-between;color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
+.cv-top .brand{font-size:22px;letter-spacing:-.03em}
+.cv-text{position:absolute;left:var(--P);right:var(--P);bottom:40px;color:#fff}
+.cv-k{font-size:15px;font-weight:600;opacity:.9}
+.cover h1{margin-top:12px;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.18}
+.cv-p{margin-top:16px;font-size:17px;line-height:1.6;max-width:46ch;opacity:.92}
+.cv-co{margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,.5);font-size:12px;opacity:.85}
 
-/* 표지 */
-.cover{display:grid;grid-template-columns:1fr 470px;grid-template-rows:1fr 78px}
-.cv-l{display:flex;flex-direction:column;border-right:2px solid var(--ink)}
-.cv-l .pg-top{border-bottom:2px solid var(--ink)}
-.cv-main{flex:1;padding:40px var(--P) 0}
-.cover h1{margin-top:22px;font-weight:800;font-size:92px;letter-spacing:-.05em;line-height:1.02}
-.caret{display:inline-block;width:.08em;height:.74em;background:var(--acc);margin-left:.06em;vertical-align:-.02em}
-.cv-p{margin-top:26px;font-size:15px;line-height:1.7;max-width:46ch}
-.cv-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0 var(--P) 26px}
-.cv-meta>div{border-top:1px solid var(--ink);padding-top:10px}
-.cv-meta .v{margin-top:6px;font-size:18px;font-weight:800;letter-spacing:-.02em}
-.cv-r{position:relative;overflow:hidden}
-.cv-r>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv-r .tag{position:absolute;left:0;top:0;background:#fff;color:var(--ink);padding:9px 12px}
-.cv-r .tag b{background:var(--acc);color:#fff;padding:3px 6px;margin-right:8px;font-weight:500}
-.cv-title{position:absolute;right:0;bottom:0;background:var(--acc);color:#fff;padding:18px 22px 16px;text-align:right}
-.cv-title .yr{font-size:64px;font-weight:700;line-height:.95;letter-spacing:-.04em;margin:4px 0}
-.cv-band{grid-column:1/-1;background:var(--ink);color:#fff;display:flex;align-items:center;gap:22px;padding:0 var(--P);font-size:50px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;overflow:hidden}
-.cv-band i{font-style:normal;color:var(--acc);font-size:26px}
-.cv-band .out{-webkit-text-stroke:1.3px #fff}
-
-/* 숫자 */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-top:30px}
-.stat{padding:16px 18px 18px;border-right:1px solid var(--ink)}
-.stat:last-child{border-right:0}
-.st-top{display:flex;justify-content:space-between;color:var(--mute)}
-.st-n{margin-top:18px;font-size:64px;font-weight:700;letter-spacing:-.05em;line-height:1}
-.st-n small{font-family:'Pretendard Variable';font-size:24px;font-weight:700;margin-left:2px;letter-spacing:-.02em}
-.stat.a .st-n{color:var(--acc)}
-.st-t{margin-top:14px;font-weight:800;font-size:14px}
-.st-s{margin-top:3px;font-size:11px;color:var(--mute)}
-.facts{margin-top:26px;display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:2px solid var(--ink);padding-top:14px}
-.facts dl{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
-.facts dl>div{display:grid;grid-template-columns:90px 1fr;padding:9px 0;border-bottom:1px solid var(--line)}
+/* 개요 */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.nums>div{padding:26px 18px 28px 0}
+.nums .n{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.nums>div:first-child .n{color:var(--acc)}
+.nums small{font-family:'Pretendard Variable';font-size:22px;font-weight:700;margin-left:3px}
+.nt{margin-top:8px;font-size:15px;font-weight:700}
+.ns{font-size:12px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;margin-top:34px}
+.facts>div:last-child,.svc>div:last-child{border-bottom:0}
+.facts>div{display:grid;grid-template-columns:96px 1fr;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .facts dt{color:var(--mute)}.facts dd{font-weight:600}
+.facts.sm>div{grid-template-columns:80px 1fr;font-size:13px;padding:8px 0}
+.svc>div{display:grid;grid-template-columns:44px 1fr;padding:16px 0;border-bottom:1px solid var(--line)}
+.svc>div:first-child{padding-top:4px}
+.sv-n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:var(--acc)}
+.svc h3{font-size:17px;font-weight:800}
+.svc p{margin-top:3px;color:var(--mute);font-size:13px}
 
-/* 사업 */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);margin-top:24px}
-.svc>div{padding:16px 20px 20px;border-right:1px solid var(--ink)}
-.svc>div:last-child{border-right:0}
-.svc .big{font-size:40px;font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1}
-.svc .st-top{align-items:start}
-.svc h3{margin-top:18px;font-size:21px;font-weight:800;letter-spacing:-.03em}
-.svc p{margin-top:8px;color:var(--mute);font-size:12.5px;line-height:1.65}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
-.tags span{border:1px solid var(--ink);padding:3px 7px;font-size:10px}
-.tags.dk{background:none}
-.tags.dk span{border-color:#fff}
-.tags span.a{background:var(--acc);border-color:var(--acc);color:#fff}
-.mission{margin:22px calc(var(--P) * -1) 0;padding:16px var(--P) 20px;flex:1}
-.mission>div{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:12px}
-.mission h4{margin-top:4px;font-size:26px;font-weight:800;letter-spacing:-.04em}
-.mission p:not(.mono){margin-top:6px;color:#aaa;font-size:12px;line-height:1.6}
+/* 프로세스 */
+.proc{display:grid;grid-template-columns:1fr 470px;gap:30px;flex:1;min-height:0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-content:start}
+.steps>div{padding:14px 0 16px;border-top:2px solid var(--ink)}
+.st-n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1}
+.steps h3{margin-top:8px;font-size:18px;font-weight:800}
+.steps p{color:var(--mute);font-size:13px}
+.proc-ph{display:flex;flex-direction:column;min-height:0}
+.proc-ph img{flex:1;min-height:0;width:100%;object-fit:cover}
+.cap,figcaption{margin-top:6px;font-size:11.5px;color:var(--mute)}
+.ops{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:22px;margin:20px 0 20px;padding-top:14px;border-top:1px solid var(--line)}
+.ops h4{font-size:14.5px;font-weight:800}
+.ops p{font-size:12.5px;color:var(--mute);margin-top:2px}
+.safe h4{color:var(--acc)}
 
-/* E2E */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-top:28px}
-.steps>div{padding:14px 18px 18px;border-right:1px solid var(--ink)}
-.steps>div:last-child{border-right:0}
-.steps .sn{margin-top:12px;font-size:48px;font-weight:700;letter-spacing:-.05em;line-height:1}
-.steps .a .sn{color:var(--acc)}
-.steps h4{margin-top:10px;font-size:17px;font-weight:800}
-.steps p:not(.sn){margin-top:4px;color:var(--mute);font-size:12px}
-.loop i{display:block;height:6px;background:var(--acc)}
-.loop p{margin-top:10px;font-weight:700;font-size:12px}
-.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
-.ops>div{border-top:2px solid var(--ink);padding-top:10px}
-.ops h4{margin-top:8px;font-size:16px;font-weight:800}
-.ops p:not(.mono){margin-top:4px;color:var(--mute);font-size:12px}
-.client{margin-top:14px;margin-bottom:18px;display:flex;align-items:center;gap:16px;border:2px solid var(--ink);padding:12px 18px}
-.client b{font-size:18px;font-weight:800}
+/* 산업별 */
+.sector .pg-body{padding-top:24px}
+.sec{display:grid;grid-template-columns:360px 1fr;gap:32px;flex:1;min-height:0;padding-bottom:20px}
+.sec-t h2{font-size:31px}
+.sec-t .lead{margin-top:10px;font-size:13.5px}
+.cases{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}
+.cases li{padding:11px 0 12px;border-bottom:1px solid var(--line)}
+.cases h3{font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.cm{font-size:12px;color:var(--mute);margin-top:2px}
+.cd{font-size:12.5px;margin-top:4px}
+.cd b{color:var(--acc);font-weight:800;font-size:14px}
+.sec-ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.55fr 1fr;gap:12px 12px;min-height:0}
+.sec-ph figure{display:flex;flex-direction:column;min-height:0}
+.sec-ph img{flex:1;min-height:0;width:100%;object-fit:cover}
+.ph-a{grid-column:1/-1}
+.sec-ph.two{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.sec-ph.two .ph-a{grid-column:auto}
+.wide{flex:1;min-height:0;display:flex;flex-direction:column;margin:22px 0 18px}
+.wide img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:center 40%}
 
 /* 실적 표 */
-.ev{width:100%;border-collapse:collapse;font-size:11.5px}
-.ev th{text-align:left;font-family:'Pretendard Variable';font-size:10px;font-weight:600;color:var(--mute);padding:0 10px 6px 0;border-bottom:2px solid var(--ink)}
-.ev td{padding:0 10px 0 0;height:31px;border-bottom:1px solid var(--line);vertical-align:middle}
-.ev tr:last-child td{border-bottom:2px solid var(--ink)}
-.ev td.sg{font-size:11px;white-space:nowrap}
-.ev .nm{font-weight:700;font-size:12px;letter-spacing:-.02em;max-width:400px}
-.ev .r{text-align:right;padding-right:0;white-space:nowrap}
-.ev td.r{font-weight:700;font-size:13px}
-.ev small{font-family:'Pretendard Variable';font-size:10px;color:var(--mute);margin-left:2px;font-weight:600}
-.cat{border:1px solid var(--ink);padding:2px 6px;font-size:9.5px;white-space:nowrap}
+.ev{width:100%;border-collapse:collapse;font-size:12.5px}
+.ev th{text-align:left;font-weight:600;color:var(--mute);font-size:11.5px;padding:0 12px 7px 0;border-bottom:2px solid var(--ink)}
+.ev td{padding:0 12px 0 0;height:29px;border-bottom:1px solid var(--line)}
+.ev .d{white-space:nowrap;color:var(--mute);width:96px}
+.ev .nm{font-weight:700}
+.ev .g{white-space:nowrap;color:var(--mute);width:90px}
+.ev .c{color:var(--mute);width:200px}
+.ev .r{text-align:right;padding-right:0;font-weight:800;white-space:nowrap;width:70px}
 
-/* 케이스 */
-.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);flex:1;margin-bottom:18px}
-.case{display:flex;flex-direction:column;border-right:1px solid var(--ink)}
-.case:last-child{border-right:0}
-.case .ph{position:relative;flex:1;min-height:0;overflow:hidden;border-bottom:1px solid var(--ink)}
-.case .ph img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;left:0;top:0;background:var(--ink);color:#fff;padding:7px 11px;font-weight:800;font-size:15px;letter-spacing:-.02em}
-.badge.a{background:var(--acc)}
-.ph .no{position:absolute;right:0;top:0;background:#fff;padding:6px 8px}
-.cb{padding:16px 18px 16px;display:flex;flex-direction:column;height:178px}
-.cb h3{margin-top:8px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
-.cb .mut{margin-top:6px;font-size:12px}
-.cf{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-
-/* 투어 */
-.rail{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink);margin-top:4px}
-.rail>div{position:relative;padding-top:14px}
-.rail i{position:absolute;top:-7px;left:0;width:12px;height:12px;background:#fff;border:2px solid var(--ink)}
-.rail .k i{background:var(--ink)}.rail .a i{background:var(--acc);border-color:var(--acc)}
-.rail b{display:block;font-size:17px;font-weight:800}
-.tstats{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--ink);margin-top:16px}
-.tstats>div{padding:10px 14px;border-right:1px solid var(--ink)}
-.tstats>div:last-child{border-right:0}
-.tstats .sg{font-size:28px;font-weight:700;letter-spacing:-.04em}
-.tours{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px;flex:1;min-height:0}
-.tours figure{display:flex;flex-direction:column;min-height:0}
-.tours .ph{position:relative;flex:1;min-height:0;border:2px solid var(--ink);overflow:hidden}
-.tours img{width:100%;height:100%;object-fit:cover}
-.tours .no{position:absolute;left:0;top:0;right:auto;background:var(--ink);color:#fff;padding:5px 8px}
-.tours figcaption{padding-top:8px}
-.tours b{display:block;font-size:13.5px;font-weight:800}
-.tours figcaption span{font-size:11px}
-.note{margin:10px 0 12px}
-
-/* 채널 (다크) */
-.chs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ch{border:2px solid #fff}
-.ch-top{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #fff}
-.ch-in{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px}
-.ch .shot{width:150px;height:280px;object-fit:cover;object-position:top;border:2px solid #fff;border-radius:16px}
-.figs{display:flex;gap:26px}
-.figs .sg{font-size:32px;font-weight:700;letter-spacing:-.04em}
-.ch-in p.mut{margin-top:16px;font-size:12px;line-height:1.7}
-.rel{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid #fff;margin-top:18px}
-.rel>div{padding:12px 16px 14px;border-right:1px solid #fff}
-.rel>div:last-child{border-right:0}
-.rel .sg{margin-top:6px;font-size:40px;font-weight:700;letter-spacing:-.05em;line-height:1.05}
-.rel p.k{margin-top:4px;font-size:12px;font-weight:600}
-
-/* 차별성 */
-.dif{display:grid;grid-template-columns:1fr 330px;gap:28px;flex:1;margin-bottom:18px}
-.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
-.cmp th{text-align:left;font-size:11px;font-weight:600;color:var(--mute);padding:10px 12px;border-bottom:2px solid var(--ink)}
-.cmp td{padding:0 12px;height:58px;border-bottom:1px solid var(--line);font-weight:700}
-.cmp .c{text-align:center;width:130px}
-.cmp .g{background:var(--ink);color:#fff}
-.cmp th.g{color:#fff}
-.chk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);font-size:11px;margin-right:4px}
-.safe{border:2px solid var(--ink);display:flex;flex-direction:column}
-.sf-top{background:var(--soft);padding:16px 18px;border-bottom:2px solid var(--ink)}
-.sf-n{font-size:76px;font-weight:700;letter-spacing:-.06em;line-height:1}
-.sf-top p.k{font-weight:800;font-size:14px}
-.safe ol{list-style:none}
-.safe li{display:flex;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line)}
-.safe li:last-child{border-bottom:0}
-.safe li b{display:block;font-size:13px}
-.safe li span.mut{font-size:11.5px}
-
-/* 파트너 (다크) */
-.prt{border-top:1px solid var(--dk-line)}
-.prow{display:flex;border-bottom:1px solid var(--dk-line);padding:12px 0}
-.prow .lab{width:150px;flex:none;display:flex;justify-content:space-between;padding:6px 18px 0 0;color:#9a9a9a}
-.prow .lab b{color:var(--acc);font-weight:500}
-.tiles{display:flex;flex-wrap:wrap;gap:7px;flex:1}
-.lg{display:grid;place-items:center;width:140px;height:66px;padding:0 10px;background:#fff;color:var(--ink);text-align:center}
-.lg img{max-width:none;object-fit:contain}
-.lg-t{font-size:11px;font-weight:800;line-height:1.35}
+/* 파트너 */
+.prt{border-top:2px solid var(--ink)}
+.prow{display:flex;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl{width:150px;flex:none;padding-top:6px}
+.pl b{display:block;font-size:15px}.pl span{font-size:12px;color:var(--mute)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.lg{display:grid;place-items:center;width:140px;height:64px;padding:0 10px;border:1px solid var(--line);background:#fff;text-align:center}
+.lg img{object-fit:contain}
+.lg-t{font-size:12px;font-weight:700;line-height:1.35}
 
 /* 팀 */
-.lead-blk{display:grid;grid-template-columns:230px 1fr;gap:30px}
-.ceo{position:relative;border:2px solid var(--ink);height:330px;overflow:hidden}
+.tm{display:grid;grid-template-columns:250px 1fr 270px;gap:30px;flex:1;min-height:0;padding-bottom:22px}
 .ceo img{width:100%;height:100%;object-fit:cover;object-position:top}
-.ceo span{position:absolute;left:0;bottom:0;background:var(--acc);color:#fff;padding:6px 9px}
-.ceo-t h3{font-size:34px;font-weight:800;letter-spacing:-.04em}
-.ceo-t h3 .mono{font-size:11px;margin-left:8px;letter-spacing:.06em}
-.ceo-t dl{margin-top:12px;border-top:2px solid var(--ink)}
-.ceo-t dl>div{display:grid;grid-template-columns:90px 1fr;padding:10px 0;border-bottom:1px solid var(--line)}
-.ceo-t dd{font-weight:600}
-.ceo-t blockquote{margin-top:18px;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.55}
-.ceo-t blockquote .acc{font-size:32px;line-height:0;vertical-align:-.35em;margin-right:4px}
-.team{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid var(--ink);margin-top:22px}
-.team>div{padding:16px 14px 20px;border-right:1px solid var(--ink)}
-.team>div:last-child{border-right:0}
-.team h4{margin-top:6px;font-size:15px;font-weight:800}
-.team p.mut{margin-top:4px;font-size:11px;line-height:1.55}
-.langs{margin-top:10px}
+.ceo{min-height:0}
+.tm-t h2 span{font-size:14px;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
+.tm-t .facts{margin-top:12px;border-top:2px solid var(--ink)}
+.quote{margin-top:14px;font-size:15px;font-weight:700;line-height:1.6}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:14px}
+.team>div{padding:7px 0;border-top:1px solid var(--line)}
+.team h4{font-size:13.5px;font-weight:800}
+.team p{font-size:12px;color:var(--mute)}
+.langs{margin-top:8px;font-size:12px;color:var(--mute)}
+.md ol{list-style:none;margin-top:10px;border-top:2px solid var(--ink)}
+.md li{padding:9px 0;border-bottom:1px solid var(--line)}
+.md li p:last-child{font-size:13px;font-weight:700;line-height:1.45;margin-top:2px}
 
-/* 언론·문의 */
-.last{display:grid;grid-template-columns:1fr 470px;gap:30px;flex:1;margin-bottom:18px}
-.media{list-style:none;margin-top:18px;border-top:2px solid var(--ink)}
-.media li{padding:11px 0;border-bottom:1px solid var(--line)}
-.media b{display:block;margin-top:3px;font-size:14px;letter-spacing:-.02em}
-.ct{padding:20px 22px;display:flex;flex-direction:column;overflow:hidden}
-.ct .h2.sm{font-size:28px}
-.aud{margin-top:16px;border-top:1px solid #444}
-.aud>div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #333;font-size:11.5px}
-.aud span{color:#aaa}
-.cinfo{margin-top:14px}
-.cinfo>div{display:grid;grid-template-columns:90px 1fr;padding:5px 0}
-.cinfo dt{color:#9a9a9a}
-.cinfo dd{font-weight:700}
-.ct-big{margin-top:auto;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1;white-space:nowrap}
-.ct .co{padding-top:12px;font-size:10px}
-.last>div:first-child{display:flex;flex-direction:column}
-.media li{padding:9px 0}
-.strip{display:flex;gap:10px;flex:1;min-height:0;margin:18px 0 18px}
-.strip>div{flex:1;border:2px solid var(--ink);overflow:hidden;min-height:0}
-.strip img{width:100%;height:100%;object-fit:cover}
+/* 뒤표지 */
+.back .cv-shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.1) 25%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.9) 100%)}
+.bk{position:absolute;left:var(--P);right:var(--P);bottom:34px;color:#fff}
+.bk h2{font-size:40px}
+.bk-g{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;margin-top:22px}
+.bk dl>div{display:grid;grid-template-columns:90px 1fr;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:14px}
+.bk dt{opacity:.75}.bk dd{font-weight:700}
+.aud>div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:12.5px}
+.aud span{opacity:.85}
 `;
 
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>주식회사 기르 회사소개서 2026</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
@@ -506,11 +352,8 @@ const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>
   await p.goto('file://' + tmp, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   if (process.env.SHOTS) {
-    const n = await p.$$eval('.pg', els => els.length);
-    for (let i = 0; i < n; i++) {
-      const el = (await p.$$('.pg'))[i];
-      await el.screenshot({ path: path.join(process.env.SHOTS, `p${String(i + 1).padStart(2, '0')}.png`) });
-    }
+    const els = await p.$$('.pg');
+    for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(process.env.SHOTS, `p${pad(i + 1)}.png`) });
   }
   await p.pdf({ path: OUT, width: '297mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
   await b.close();
