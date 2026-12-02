@@ -269,7 +269,7 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 .facts>div:last-child,.svc>div:last-child{border-bottom:0}
 .facts>div{display:grid;grid-template-columns:96px 1fr;padding:9px 0;border-bottom:1px solid var(--line);font-size:16.2px}
 .facts dt{color:var(--mute)}.facts dd{font-weight:600}
-.facts.sm>div{grid-template-columns:80px 1fr;font-size:15.7px;padding:8px 0}
+.facts.sm>div{grid-template-columns:70px 1fr;font-size:14.5px;padding:6px 0;line-height:1.5}
 .svc>div{display:grid;grid-template-columns:44px 1fr;padding:11px 0;border-bottom:1px solid var(--line)}
 .svc>div:first-child{padding-top:4px}
 .sv-n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22.7px;color:var(--acc)}
@@ -335,14 +335,14 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 /* 팀 */
 .tm{display:grid;grid-template-columns:250px 1fr 270px;gap:30px;flex:1;min-height:0;padding-bottom:22px}
 .ceo img{width:100%;height:100%;object-fit:cover;object-position:top}
-.ceo{min-height:0}
+.ceo{min-height:0;overflow:hidden}
 .tm-t h2 span{font-size:16.7px;font-weight:600;color:var(--mute);margin-left:8px;letter-spacing:0}
 .tm-t .facts{margin-top:12px;border-top:2px solid var(--ink)}
-.quote{margin-top:14px;font-size:17.7px;font-weight:700;line-height:1.6}
-.team{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:14px}
-.team>div{padding:7px 0;border-top:1px solid var(--line)}
+.quote{margin-top:10px;font-size:17.7px;font-weight:700;line-height:1.6}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 16px;margin-top:10px}
+.team>div{padding:5px 0;border-top:1px solid var(--line)}
 .team h4{font-size:16.2px;font-weight:800}
-.team p{font-size:14.7px;color:var(--mute)}
+.team p{font-size:13px;line-height:1.45;color:var(--mute)}
 .langs{margin-top:8px;font-size:14.7px;color:var(--mute)}
 .md ol{list-style:none;margin-top:10px;border-top:2px solid var(--ink)}
 .md li{padding:9px 0;border-bottom:1px solid var(--line)}
