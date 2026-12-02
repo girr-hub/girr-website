@@ -192,7 +192,7 @@ pages.push(page(11, '대표 · 언론 보도', `
       <h2>이미현 <span>대표이사 · Founder &amp; CEO</span></h2>
       <dl class="facts sm">${t.ceo.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <p class="quote">“${t.quote}”</p>
-      <p class="langs">영어 · 일본어</p>
+      <p class="langs">${t.langs}</p>
     </div>
     <div class="md">
       <p class="kick"><b>언론 보도</b></p>
@@ -205,8 +205,7 @@ pages.push(page(11, '대표 · 언론 보도', `
 pages.push(page(12, '팀', `
   ${head('팀', '유동적이고 빠른 전문가 집단, 기르', t.tmP)}
   <div class="leads">${t.team.map(([r, c, d], i) => `<div class="ld${i === 2 ? ' wide' : ''}"><p class="kick"><b>${r}</b></p><h3>${c}</h3><p>${d}</p></div>`).join('')}</div>
-  <p class="langs ln2">${t.langs}</p>
-`));
+`, 'teampg'));
 
 // 13 문의 — 로고로 마무리
 pages.push(`<section class="pg back">
@@ -368,11 +367,16 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 
 /* 팀 페이지 */
 .leads{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;border-top:2px solid var(--ink)}
-.ld{padding:10px 0 11px;border-bottom:1px solid var(--line)}
+.ld{padding:8px 0 9px;border-bottom:1px solid var(--line)}
 .ld.wide{grid-column:1/-1;grid-row:1}
+.ld:last-child{grid-column:1/-1}
 .ld h3{margin-top:2px;font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
 .ld p:last-child{margin-top:4px;font-size:14.5px;color:var(--mute);line-height:1.6}
-.ln2{margin-top:12px}
+.teampg .hd{margin-bottom:14px}
+.teampg .hd h2{font-size:32px}
+.teampg .lead{font-size:14.5px;line-height:1.6;max-width:52ch}
+.teampg .pg-body{padding-top:20px}
+.teampg .ld p:last-child{font-size:14px;line-height:1.55}
 `;
 
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>주식회사 기르 회사소개서 2026</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
