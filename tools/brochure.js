@@ -368,7 +368,7 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 
 /* 팀 페이지 */
 .leads{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;border-top:2px solid var(--ink)}
-.ld{padding:13px 0 14px;border-bottom:1px solid var(--line)}
+.ld{padding:10px 0 11px;border-bottom:1px solid var(--line)}
 .ld.wide{grid-column:1/-1;grid-row:1}
 .ld h3{margin-top:2px;font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
 .ld p:last-child{margin-top:4px;font-size:14.5px;color:var(--mute);line-height:1.6}
