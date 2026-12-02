@@ -318,7 +318,7 @@ button{font:inherit;color:inherit}
 :lang(ko) .ceo blockquote{font-style:normal;font-size:19px}
 .ceo blockquote .q{color:var(--acc);font-size:40px;line-height:0;vertical-align:-.35em;font-style:normal}
 .team{grid-template-columns:1fr 1fr;margin-top:48px}
-.team>div:nth-child(3){grid-column:1/-1}
+.team>div:nth-child(3),.team>div:nth-child(6){grid-column:1/-1}
 @media (max-width:900px){.team{grid-template-columns:1fr}}
 .team>div{padding:22px}
 .team b{display:block;margin-top:10px;font-size:18px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
