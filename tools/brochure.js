@@ -36,7 +36,7 @@ function logoTile(key, name) {
   return `<span class="lg"><img src="${logoSrc(key)}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" alt="${name}"></span>`;
 }
 
-const TOTAL = 12;
+const TOTAL = 13;
 function page(no, label, body, cls = '') {
   return `<section class="pg ${cls}">
   <header class="pg-top"><span class="brand">GIRR<span class="acc">/</span></span><span class="lab">${label}</span></header>
@@ -183,17 +183,16 @@ pages.push(page(10, '파트너', `
   <div class="prt">${t.partners.map(([g, n, list]) => `<div class="prow"><p class="pl"><b>${g}</b><span>${Number(n)}곳</span></p><div class="tiles">${list.map(([k, name]) => logoTile(k, name)).join('')}</div></div>`).join('')}</div>
 `));
 
-// 11 대표·팀·언론
-pages.push(page(11, '대표 · 팀 · 언론 보도', `
+// 11 대표·언론
+pages.push(page(11, '대표 · 언론 보도', `
   <div class="tm">
     <div class="ceo"><img src="${img('ceo')}" alt=""></div>
     <div class="tm-t">
-      <p class="kick"><b>대표 · 팀</b></p>
+      <p class="kick"><b>대표</b></p>
       <h2>이미현 <span>대표이사 · Founder &amp; CEO</span></h2>
       <dl class="facts sm">${t.ceo.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <p class="quote">“${t.quote}”</p>
-      <div class="team">${t.team.map(([h, d]) => `<div><h4>${h}</h4><p>${d}</p></div>`).join('')}</div>
-      <p class="langs">${t.langs}</p>
+      <p class="langs">영어 · 일본어</p>
     </div>
     <div class="md">
       <p class="kick"><b>언론 보도</b></p>
@@ -202,7 +201,14 @@ pages.push(page(11, '대표 · 팀 · 언론 보도', `
   </div>
 `));
 
-// 12 문의 — 로고로 마무리
+// 12 팀
+pages.push(page(12, '팀', `
+  ${head('팀', '유동적이고 빠른 전문가 집단, 기르', t.tmP)}
+  <div class="leads">${t.team.map(([r, c, d], i) => `<div class="ld${i === 2 ? ' wide' : ''}"><p class="kick"><b>${r}</b></p><h3>${c}</h3><p>${d}</p></div>`).join('')}</div>
+  <p class="langs ln2">${t.langs}</p>
+`));
+
+// 13 문의 — 로고로 마무리
 pages.push(`<section class="pg back">
   <div class="bk-logo" aria-hidden="true">GIRR<span class="acc">/</span></div>
   <div class="cv-top"><span>COMPANY PROFILE 2026</span><span>${pad(TOTAL)} / ${pad(TOTAL)}</span></div>
@@ -359,6 +365,14 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 .bk dt{opacity:.75}.bk dd{font-weight:700}
 .aud>div{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:15.2px}
 .aud span{opacity:.85}
+
+/* 팀 페이지 */
+.leads{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;border-top:2px solid var(--ink)}
+.ld{padding:13px 0 14px;border-bottom:1px solid var(--line)}
+.ld.wide{grid-column:1/-1;grid-row:1}
+.ld h3{margin-top:2px;font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.ld p:last-child{margin-top:4px;font-size:14.5px;color:var(--mute);line-height:1.6}
+.ln2{margin-top:12px}
 `;
 
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>주식회사 기르 회사소개서 2026</title><style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
