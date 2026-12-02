@@ -317,10 +317,13 @@ button{font:inherit;color:inherit}
 .ceo blockquote{margin:auto 0 0;padding:24px 0 0;font-size:21px;font-weight:500;font-style:italic;letter-spacing:-.02em;line-height:1.45}
 :lang(ko) .ceo blockquote{font-style:normal;font-size:19px}
 .ceo blockquote .q{color:var(--acc);font-size:40px;line-height:0;vertical-align:-.35em;font-style:normal}
-.team{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:48px}
+.team{grid-template-columns:1fr 1fr;margin-top:48px}
+.team>div:nth-child(3){grid-column:1/-1}
+@media (max-width:900px){.team{grid-template-columns:1fr}}
 .team>div{padding:22px}
-.team b{display:block;margin-top:10px;font-size:18px;font-weight:800;letter-spacing:-.02em}
-.team p{margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.55}
+.team b{display:block;margin-top:10px;font-size:18px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+.team p{margin:8px 0 0;font-size:14.5px;color:var(--mute);line-height:1.65}
+.team p.mono{color:var(--acc)}
 
 /* media */
 .media .tr{flex-wrap:wrap}

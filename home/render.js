@@ -160,12 +160,19 @@ const T = {
     mission: [['Cheers &amp; applause', 'We plan flow, stage and participation around the moment people clap and react.'], ['Resonance', 'On-site data and reviews confirm results — and shape the next event.'], ['Global', 'Multilingual staff and our community bring Koreans and foreigners into one room.'], ['Event partner', 'One team owns planning, audience, operations and the final report.']],
     coEy: '(10) Company', coH: 'A data-driven<br>global event company.',
     facts: [['Company', 'GIRR Inc. (주식회사 기르)'], ['Founded', 'August 5, 2025'], ['CEO', 'Lee Mihyun'], ['HQ', '6F, 20 Teheran-ro 114-gil, Gangnam-gu, Seoul'], ['Business', 'Exhibition, convention &amp; event agency / Domestic travel agency'], ['Platform', '<a class="ul" href="https://kojaemcon.vercel.app" target="_blank" rel="noopener">KOGEMCON ↗</a>']],
-    tmEy: '(11) Leadership &amp; team', tmH: 'We plan the event<br><span class="out">and design the visuals.</span>',
+    tmEy: '(11) Leadership &amp; team', tmH: 'A fast, flexible<br><span class="out">team of specialists.</span>',
+    tmP: 'Each lead owns one discipline — event planning, visual design, MICE, development and on-site operations — and we recombine them quickly for every project. Every team member works in English, and our CEO works directly with overseas partners in English and Japanese.',
     ceoRole: 'Founder &amp; CEO', ceoName: 'Lee Mihyun', ceoAlt: 'Lee Mihyun, Founder and CEO of GIRR',
     ceo: [['Education', 'Political Science &amp; Diplomacy, Dankook University'], ['Protocol &amp; planning', 'Former National Assembly secretary; event flow and VIP protocol'], ['Global', 'Former sales director for global beauty and F&amp;B brands'], ['Teaching', 'Former lecturer, “How to Cross the Age of Pirates” (liberal arts), Dankook University Startup Support Foundation<br>Former lecturer, AI marketing professional course, Yongsan Women’s Resources Development Center<br>Former lecturer, content marketing professional course, Nowon Women’s Resources Development Center']],
     quote: 'Different nationalities, cheering at the same moment. We design global events for that one scene.',
-    team: [['Planning', 'Concepts, programs, budgets, SOPs, proposals and bids'], ['Design', 'Key visuals, space and signage, posters, photo and short-form'], ['Operations', 'Five languages on site; protocol, safety, flow and staffing'], ['Sales', 'Public sector, hotels and brands; partner management'], ['Management', 'Contracts, settlement, insurance, KPI reports']],
-    langs: 'Languages on site — KO · EN · ZH · JA · MS',
+    team: [
+      ['Event planning lead', 'Delivered ₩500M-scale projects for Korea Tourism Organization and other public bodies', 'An event specialist who has run public-sector projects at the ₩500-million scale. Designs large projects around the procedures, paperwork and schedules public clients require, while holding budget and quality together.'],
+      ['Visual design lead', 'MA in Visual Design, Hongik University', 'Designs event identities, key visuals, posters, signage and spatial graphics in-house — with the commercial sense brand events need and the public-design standards government events demand (clarity, legibility, institutional identity rules).'],
+      ['MICE planning lead', 'Ran the Yonsei–Korea University joint hackathon', 'Ran the joint hackathon of Yonsei and Korea University — recruiting student participants, forming teams and carrying them through to final pitches and judging. Knows the university audience better than anyone on the team, and excels at programs that keep participants engaged to the end and at aligning schools, institutions and companies. Plans MICE events — forums, conferences, IR and networking — where participants must leave with real outcomes, and leads student recruitment and operations for university and industry-academia projects.'],
+      ['Development lead · full-stack', 'Event software and community app development', 'A full-stack developer across front end and back end. Builds event registration and booking software and our community app for foreign residents, and ships fixes fast around event schedules.'],
+      ['On-site operations lead', '200+ events on the ground', 'Draws on more than 200 events managed on site to direct the whole floor — staffing, flow, protocol, safety and incident response.'],
+    ],
+    langs: 'Every team member works in English · CEO speaks English and Japanese · On-site languages KO · EN · ZH · JA · MS',
     meEy: '(12) Media', meH: 'In the press<span class="dot">.</span>', meNote: '6 articles · 2025 — 2026',
     media: [['Edaily', '2025.09.17', 'GIRR and Encowithus complete a foreigner-only local tour in Jecheon'], ['Edaily', '2025.10.28', 'GIRR and Encowithus complete the foreigner-only “Danyang Running Tour”'], ['Hankyung', '2025.10.30', 'GIRR offers travel, social networking and living info for international students'], ['Newsis', '2026.04.29', 'Reviving regions through tourism: KTO runs “Better里” in Gimje and Gangjin'], ['MTN', '2026.08.24', 'Gimje completes mystery tour “Arirang, the Unfinished Song”'], ['Venture Square', '2026.09', 'GSC and Tyler Rasch introduce the K-startup ecosystem to foreign founders']],
     kr: ' <span class="mono" style="opacity:.6">(KR)</span>',
@@ -175,9 +182,9 @@ const T = {
     lookK: 'What we look for',
     look: [['Project planning', 'Top priority', 'You have aligned stakeholders and budget to deliver an event end to end.', true], ['Program design', 'Plus', 'An eye for raising one program’s quality and creating moments people react to.'], ['Business thinking', 'Growth signal', 'You want to design structures that repeat and scale.']],
     process: ['Application', 'Assignment', 'Interview', 'Join'], rolesBtn: 'View open roles',
-    prEy: '(14) Company profile', prH: 'The GIRR<br>profile, <span class="out">in 12 pages.</span>', prP: 'Leave your email and download the PDF instantly — ready for proposal reviews and internal reports.',
+    prEy: '(14) Company profile', prH: 'The GIRR<br>profile, <span class="out">in 13 pages.</span>', prP: 'Leave your email and download the PDF instantly — ready for proposal reviews and internal reports.',
     toc: ['Company overview &amp; how we run events', '17 selected events', 'MICE, forums &amp; investor IR', 'Public ceremonies &amp; expo booths', 'Hotels, brands &amp; universities; tourism pilots', 'Partners, team and press'],
-    pdfMeta: 'PDF · 12 pages · Korean · Dec 2026',
+    pdfMeta: 'PDF · 13 pages · Korean · Dec 2026',
     bEmail: 'Work email *', bOrg: 'Organization', bEmailPh: 'name@organization.com', bOrgPh: 'Organization or company',
     bAgree: '<b>[Required]</b> I agree to the collection and use of my email and organization name to receive the company profile and respond to business inquiries. Kept for one year from collection, then deleted. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">Privacy policy</a>)',
     bMkt: '<b>[Optional]</b> Send me GIRR event and service news by email.', bBtn: 'Download PDF',
@@ -292,12 +299,19 @@ const T = {
     mission: [['함성과 박수', '관객이 반응하고 손뼉 치는 장면을 기준으로 동선, 무대, 참여 프로그램을 짭니다.'], ['울림', '현장 데이터와 후기 콘텐츠로 성과를 확인하고, 다음 행사 기획에 반영합니다.'], ['글로벌', '영·중·일 운영 인력과 재한 외국인 커뮤니티로 한국인과 외국인이 한자리에서 어울리게 합니다.'], ['행사 파트너', '기획, 모객, 운영, 결과 리포트를 한 팀이 끝까지 책임집니다.']],
     coEy: '(10) 회사 개요', coH: '데이터로 설계하는<br>글로벌 행사 전문 기업.',
     facts: [['회사명', '주식회사 기르 (GIRR Inc.)'], ['설립일', '2025년 8월 5일 (전 여행의목적 포괄 양수도)'], ['대표이사', '이미현 (Lee Mihyun)'], ['본사', '서울특별시 강남구 테헤란로114길 20, 6층'], ['업종', '전시·컨벤션 및 행사 대행 / 국내여행업'], ['예약 플랫폼', '<a class="ul" href="https://kojaemcon.vercel.app" target="_blank" rel="noopener">코잼컨 ↗</a>']],
-    tmEy: '(11) 리더십 · 팀', tmH: '행사 기획과 시각 디자인을<br><span class="out">직접 하는 전문가 집단.</span>',
+    tmEy: '(11) 리더십 · 팀', tmH: '유동적이고 빠른<br><span class="out">전문가 집단, 기르.</span>',
+    tmP: '분야별 팀장이 행사 기획, 시각 디자인, MICE, 개발, 현장 운영을 각자 책임지고, 프로젝트마다 필요한 조합으로 빠르게 움직입니다. 전 직원이 영어로 소통하고, 대표는 영어·일본어로 해외 파트너와 직접 일합니다.',
     ceoRole: 'Founder &amp; CEO', ceoName: '이미현', ceoAlt: '주식회사 기르 이미현 대표',
     ceo: [['학력', '단국대학교 정치외교학 전공'], ['의전·기획', '국회 비서 출신의 의전·행사 기획 전문가. 행사 동선과 의전 운영에 강점'], ['글로벌', '글로벌 브랜드(뷰티·F&amp;B) 세일즈 디렉터 출신'], ['강의', '전) 단국대학교 창업지원단 교양 강의 ‘해적의 시대를 건너는 방법’ 강사<br>전) 용산여성인력개발센터 AI 마케팅 전문교육과정 강사<br>전) 노원여성인력개발센터 콘텐츠 마케팅 전문교육과정 강사']],
     quote: '국적이 달라도 같은 순간 함께 환호하는 현장. 그 한 장면을 위해 글로벌 행사를 설계합니다.',
-    team: [['기획', '컨셉·프로그램 설계, 예산·운영 계획, SOP, 제안서·입찰 대응'], ['디자인', '아이덴티티·키비주얼, 공간·사이니지, 포스터, 촬영·숏폼'], ['현장운영', '한·영·중·일·말레이어 운영, 의전, 안전, 동선·인력'], ['영업', '공공·지자체·호텔·브랜드 제안, 파트너 관리'], ['경영지원', '계약·정산, 보험·안전 서류, KPI·결과 리포트']],
-    langs: '현장 운영 언어 — 한 · 영 · 중 · 일 · 말레이',
+    team: [
+      ['행사 기획 팀장', '한국관광공사 등 공공기관 5억 원대 행사 프로젝트 수행', '5억 원대 규모의 공공 행사를 수행한 행사 전문 기획자입니다. 기관이 요구하는 절차와 서류, 일정 기준에 맞춰 큰 프로젝트를 설계하고, 예산과 품질을 함께 지킵니다.'],
+      ['시각디자인 팀장', '홍익대학교 시각디자인 석사', '행사 아이덴티티, 키비주얼, 포스터, 사이니지와 공간 그래픽을 직접 디자인합니다. 브랜드 행사에 필요한 상업 디자인의 감각과, 공공기관 행사에 필요한 공공 디자인의 기준(정보 전달, 가독성, 기관 표기 규정)을 모두 충족합니다.'],
+      ['MICE 기획 팀장', '연세대·고려대 연합 해커톤 운영', '연세대·고려대 연합 해커톤을 운영하며, 대학생 참가자를 모으고 팀을 꾸려 마지막 발표와 심사까지 끌고 가는 프로그램을 만들었습니다. 대학생 타깃을 가장 잘 아는 기획자로서, 참가자가 끝까지 몰입하는 프로그램 구성과 학교·기관·기업 사이의 조율에 강합니다. 포럼, 컨퍼런스, IR, 네트워킹처럼 참가자에게 실질적인 성과가 남아야 하는 MICE 행사를 기획하고, 대학·산학협력단 사업의 학생 모집과 운영을 책임집니다.'],
+      ['개발 팀장 · 풀스택', '행사 소프트웨어 · 커뮤니티 앱 개발', '프론트엔드와 백엔드를 모두 다루는 풀스택 개발자입니다. 행사 신청·예약에 필요한 소프트웨어와 외국인 커뮤니티 앱을 직접 개발하고, 행사 일정에 맞춰 빠르게 고치고 배포합니다.'],
+      ['현장 운영 팀장', '현장 경험 200회 이상', '200회가 넘는 현장을 관리한 경험으로 인력 배치, 동선, 의전, 안전, 돌발 상황 대응까지 현장 전체를 지휘합니다.'],
+    ],
+    langs: '전 직원 영어 소통 가능 · 대표 영어·일본어 · 현장 운영 언어 한·영·중·일·말레이',
     meEy: '(12) 언론 보도', meH: '언론에 소개된 기르<span class="dot">.</span>', meNote: '기사 6건 · 2025 — 2026',
     media: [['이데일리', '2025.09.17', '기르·엔코위더스, 외국인 전용 제천 로컬 관광 성료'], ['이데일리', '2025.10.28', '기르, 엔코위더스와 외국인 전용 ‘단양 러닝 투어’ 성료'], ['한경', '2025.10.30', '외국인 유학생 여행·소셜 네트워킹·생활정보 서비스를 제공하는 기르'], ['뉴시스', '2026.04.29', '관광으로 지역 살린다, 관광공사 김제·강진서 ‘배터리’ 추진'], ['MTN', '2026.08.24', '김제시, 미스터리 투어 ‘아리랑, 끝나지 않은 노래’ 성료'], ['벤처스퀘어', '2026.09', 'GSC, 타일러 라쉬와 함께 외국인 창업가에게 K-스타트업 생태계 소개']],
     kr: '',
@@ -307,9 +321,9 @@ const T = {
     lookK: 'What we look for',
     look: [['프로젝트 기획', '최우선', '여러 이해관계자와 예산을 조율해 하나의 행사를 끝까지 완결해 본 경험', true], ['프로그램 기획', '가점', '단일 콘텐츠의 완성도를 끌어올리는 감각, 참가자가 반응하는 장면을 만드는 힘'], ['사업 기획', '성장 시그널', '반복되고 확장되는 구조를 설계하려는 사고']],
     process: ['서류 접수', '실무 과제', '인터뷰', '합류'], rolesBtn: '진행 중인 공고 보기',
-    prEy: '(14) 회사소개서', prH: '기르 회사소개서,<br><span class="out">12쪽으로.</span>', prP: '이메일을 남기면 바로 PDF를 내려받을 수 있습니다. 제안 검토나 내부 보고에 그대로 쓰실 수 있도록 정리했습니다.',
+    prEy: '(14) 회사소개서', prH: '기르 회사소개서,<br><span class="out">13쪽으로.</span>', prP: '이메일을 남기면 바로 PDF를 내려받을 수 있습니다. 제안 검토나 내부 보고에 그대로 쓰실 수 있도록 정리했습니다.',
     toc: ['회사 개요와 기획·운영 방식', '주요 행사 수행 실적 17건', 'MICE·포럼·투자 IR', '공공 기념행사·박람회 부스', '호텔·브랜드·대학, 관광·지역 실증', '파트너·팀·언론 보도'],
-    pdfMeta: 'PDF · 12쪽 · 2026년 12월 기준',
+    pdfMeta: 'PDF · 13쪽 · 2026년 12월 기준',
     bEmail: '이메일 *', bOrg: '기관·회사명', bEmailPh: 'name@organization.com', bOrgPh: '기관 또는 회사명',
     bAgree: '<b>[필수]</b> 회사소개서 제공과 사업 문의 응대를 위한 이메일, 기관·회사명 수집·이용에 동의합니다. 수집일로부터 1년간 보관 후 파기합니다. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">개인정보처리방침</a>)',
     bMkt: '<b>[선택]</b> 기르의 행사·서비스 소식을 이메일로 받겠습니다.', bBtn: 'PDF 다운로드',
@@ -612,6 +626,7 @@ ${chromeTop(lang)}
   <div class="wrap sec main" id="team">
     <p class="eyebrow mono k"><i></i>${t.tmEy}</p>
     <h2 class="h2 rv" style="font-size:clamp(32px,3.6vw,54px)">${t.tmH}</h2>
+    <p class="lead rv" style="margin-top:20px;max-width:60ch">${t.tmP}</p>
     <div class="ceo">
       <figure>${pic('ceo', t.ceoAlt, { sizes: '(max-width: 900px) 320px, 240px' })}<figcaption class="mono">${t.ceoRole}</figcaption></figure>
       <div class="info">
@@ -620,7 +635,7 @@ ${chromeTop(lang)}
         <blockquote><span class="q sg">“</span>${t.quote}</blockquote>
       </div>
     </div>
-    <div class="boxes team">${t.team.map(([b, d], i) => `<div><p class="mono acc" style="margin:0">T${i + 1}</p><b>${b}</b><p>${d}</p></div>`).join('')}</div>
+    <div class="boxes team">${t.team.map(([r, c, d], i) => `<div><p class="mono acc" style="margin:0">T${i + 1} · ${r}</p><b>${c}</b><p>${d}</p></div>`).join('')}</div>
     <p class="mono k mut" style="margin:16px 0 0">${t.langs}</p>
   </div>
 </section>
