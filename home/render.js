@@ -1,4 +1,4 @@
-// 홈페이지(영문 기본 / 한국어) 생성기. build.js 가 dist/index.html, dist/ko/index.html 로 씁니다.
+// 홈페이지(한국어 기본 / 영문) 생성기. build.js 가 dist/index.html(한국어), dist/en/index.html(영문)로 씁니다.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -64,7 +64,7 @@ const EVENTS = [
 
 const T = {
   en: {
-    lang: 'en', locale: 'en_US', path: '/',
+    lang: 'en', locale: 'en_US', path: '/en/',
     title: 'GIRR | Global Event Partner — MICE, International Audience & Local Tours in Korea',
     desc: 'GIRR is a Seoul-based global event partner. MICE and public events, international audience recruitment from a 19K foreign-resident community, multilingual operations and regional local tours — with one team.',
     skip: 'Skip to content',
@@ -201,10 +201,10 @@ const T = {
     ftMenu: 'Menu', ftCh: 'Channels', ftCo: 'Company', contactL: 'Contact',
     co: 'CEO Lee Mihyun<br>Business reg. 406-81-07423<br>6F, 20 Teheran-ro 114-gil, Gangnam-gu, Seoul',
     privacy: 'Privacy policy', biz: 'Exhibition, convention &amp; event agency / Domestic travel agency', toTop: 'Back to top ↑',
-    other: { code: 'KR', href: '/ko/', label: '한국어' },
+    other: { code: 'KR', href: '/', label: '한국어' },
   },
   ko: {
-    lang: 'ko', locale: 'ko_KR', path: '/ko/',
+    lang: 'ko', locale: 'ko_KR', path: '/',
     title: '기르 GIRR | 글로벌 행사·MICE 전문 기업 — 외국인 모객·로컬 투어',
     desc: '기르(GIRR)는 외국인 행사·투어·MICE 전문 기업입니다. 함성과 박수가 가득한 울림있는 글로벌 행사 파트너. MICE·공공행사 운영, 1.9만 외국인 커뮤니티 기반 모객, 다국어 운영, 지역 연계 로컬 투어.',
     skip: '본문 바로가기',
@@ -341,14 +341,14 @@ const T = {
     ftMenu: 'Menu', ftCh: 'Channels', ftCo: 'Company', contactL: '문의하기',
     co: '주식회사 기르 (GIRR Inc.)<br>대표이사 이미현<br>사업자등록번호 406-81-07423<br>서울특별시 강남구 테헤란로114길 20, 6층',
     privacy: '개인정보처리방침', biz: '전시·컨벤션 및 행사 대행 / 국내여행업', toTop: '맨 위로 ↑',
-    other: { code: 'EN', href: '/', label: 'English' },
+    other: { code: 'EN', href: '/en/', label: 'English' },
   },
 };
 
 const pad = n => String(n).padStart(2, '0');
 
 // 공통 상단(탑바·헤더)과 하단(푸터). 인사이트 페이지도 같이 쓴다.
-// opts.base: 같은 페이지 앵커 대신 붙일 경로 (예: '/ko/'), opts.current: 현재 메뉴 href
+// opts.base: 같은 페이지 앵커 대신 붙일 경로 (예: '/'), opts.current: 현재 메뉴 href
 function chromeTop(lang, opts = {}) {
   const t = T[lang];
   const en = lang === 'en';
@@ -365,7 +365,7 @@ function chromeTop(lang, opts = {}) {
     <a class="logo" href="${t.path}" aria-label="GIRR ${en ? 'home' : '홈'}"><b>GIRR<span class="dot">/</span></b><span class="mono">${t.tagline}</span></a>
     <nav class="nav" id="nav" aria-label="${en ? 'Main' : '주 메뉴'}">${navHtml}<a class="btn sm pri m-cta" href="${fix('#contact')}">${t.cta} <span class="ar">→</span></a></nav>
     <div class="hdr-r">
-      <div class="lang mono" role="group" aria-label="Language"><a href="/" ${en ? 'aria-current="true"' : ''} hreflang="en" lang="en">EN</a><a href="/ko/" ${en ? '' : 'aria-current="true"'} hreflang="ko" lang="ko">KR</a></div>
+      <div class="lang mono" role="group" aria-label="Language"><a href="/en/" ${en ? 'aria-current="true"' : ''} hreflang="en" lang="en">EN</a><a href="/" ${en ? '' : 'aria-current="true"'} hreflang="ko" lang="ko">KR</a></div>
       <a class="btn sm pri" href="${fix('#contact')}">${t.cta} <span class="ar">→</span></a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${t.menu}"><i></i><i></i><i></i></button>
     </div>
@@ -418,8 +418,8 @@ function render(lang) {
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${SITE}/">
-<link rel="alternate" hreflang="ko" href="${SITE}/ko/">
+<link rel="alternate" hreflang="en" href="${SITE}/en/">
+<link rel="alternate" hreflang="ko" href="${SITE}/">
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="keywords" content="기르, 주식회사 기르, GIRR, GIRR Inc., global event, MICE Korea, 글로벌 행사, MICE, 행사 대행, 외국인 모객, 외국인 행사, 로컬 투어, 코잼컨, KOGEMCON">
