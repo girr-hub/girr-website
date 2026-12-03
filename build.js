@@ -219,11 +219,11 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</scri
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 ${IS_PREVIEW ? '<div class="preview">미리보기 화면입니다. 승인(병합)하면 실제 사이트에 게시됩니다.</div>' : ''}
-${HOME.chromeTop('ko', { base: '/ko/', current: '/insights/' })}
+${HOME.chromeTop('ko', { base: '/', current: '/insights/' })}
 <main id="main">
 ${body}
 </main>
-${HOME.chromeFoot('ko', { base: '/ko/' })}
+${HOME.chromeFoot('ko', { base: '/' })}
 <script src="/home.js?v=${HOME.IMG.__v}" defer></script>
 </body>
 </html>`;
@@ -240,11 +240,11 @@ function row(p, lead = false) {
 rmrf(OUT);
 copyDir(path.join(ROOT, 'static'), OUT);
 
-// 홈페이지: 영문 기본(/) + 한국어(/ko/)
+// 홈페이지: 한국어 기본(/) + 영문(/en/)
 const HOME = require('./home/render.js');
 const renderHome = HOME.render;
-write('index.html', renderHome('en'));
-write('ko/index.html', renderHome('ko'));
+write('index.html', renderHome('ko'));
+write('en/index.html', renderHome('en'));
 
 const files = fs.existsSync(CONTENT) ? fs.readdirSync(CONTENT).filter(f => f.endsWith('.md')) : [];
 const posts = files.map(f => {
@@ -268,7 +268,7 @@ for (const p of posts) {
   const body = `
 <article>
 <header class="wrap art-head grid-bg">
-  <nav class="crumb mono k" aria-label="경로"><a href="/ko/">홈</a><span>/</span><a href="/insights/">인사이트</a><span>/</span><a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
+  <nav class="crumb mono k" aria-label="경로"><a href="/">홈</a><span>/</span><a href="/insights/">인사이트</a><span>/</span><a href="/insights/category/${c.slug}/">${esc(c.name)}</a></nav>
   <h1>${esc(p.meta.title)}</h1>
   <p class="dek">${esc(p.meta.description)}</p>
   <div class="byline">${p.meta.category === 'essay' ? '<img class="av ph" src="/img/sophia-112.webp" srcset="/img/sophia-112.webp 1x, /img/sophia-224.webp 2x" width="44" height="44" alt="소피아(이미현) 대표 사진">' : '<span class="av" aria-hidden="true">G</span>'}<div><b>${p.meta.category === 'essay' ? '글 · 소피아 (이미현, 기르 대표)' : '기르 GIRR 인사이트'}</b><span class="mono k"><time datetime="${p.meta.date}">${p.meta.date.replace(/-/g, '.')}</time>${p.meta.updated ? ` · 수정 ${p.meta.updated.replace(/-/g, '.')}` : ''} · ${p.readMin}분 읽기 · ${esc(c.name)}</span></div></div>
@@ -283,7 +283,7 @@ for (const p of posts) {
   </div>
 </div>
 </article>
-<section class="dk bb"><div class="wrap icta"><div><p class="eyebrow mono k"><i></i>Contact</p><h2 style="margin-top:18px">외국인 대상 행사·모객·투어,<br><span class="acc">기르와 함께 만들까요?</span></h2></div><a class="btn pri" href="/ko/#contact">행사 문의하기 <span class="ar">→</span></a></div></section>
+<section class="dk bb"><div class="wrap icta"><div><p class="eyebrow mono k"><i></i>Contact</p><h2 style="margin-top:18px">외국인 대상 행사·모객·투어,<br><span class="acc">기르와 함께 만들까요?</span></h2></div><a class="btn pri" href="/#contact">행사 문의하기 <span class="ar">→</span></a></div></section>
 ${(related.length + more.length) ? `<section class="wrap irel"><div class="head"><div><p class="eyebrow mono k"><i></i>Read next</p><h2 class="h2" style="font-size:clamp(30px,3.6vw,52px)">함께 읽으면 좋은 글</h2></div><a class="ul sg" href="/insights/" style="font-weight:700">전체 인사이트 →</a></div><div class="ilist">${[...related, ...more].map(r => row(r)).join('')}</div></section>` : ''}`;
   write(`insights/${p.meta.slug}/index.html`, page({
     title: `${p.meta.title} | 기르 인사이트`, description: p.meta.description, canonical: url, body, ogType: 'article',
@@ -332,7 +332,7 @@ ${posts.slice(0, 30).map(p => `<item><title>${esc(p.meta.title)}</title><link>${
 
 // 사이트맵
 const urls = [
-  { loc: SITE + '/', pri: '1.0' }, { loc: SITE + '/ko/', pri: '1.0' }, { loc: SITE + '/insights/', pri: '0.9', mod: posts[0] && posts[0].meta.date },
+  { loc: SITE + '/', pri: '1.0' }, { loc: SITE + '/en/', pri: '0.9' }, { loc: SITE + '/insights/', pri: '0.9', mod: posts[0] && posts[0].meta.date },
   ...CATEGORIES.map(c => ({ loc: `${SITE}/insights/category/${c.slug}/`, pri: '0.6' })),
   ...posts.map(p => ({ loc: `${SITE}/insights/${p.meta.slug}/`, pri: '0.8', mod: p.meta.updated || p.meta.date })),
   { loc: SITE + '/careers.html', pri: '0.5' }, { loc: SITE + '/privacy.html', pri: '0.2' },

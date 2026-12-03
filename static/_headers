@@ -21,3 +21,5 @@
 /files/*
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=3600
+/en/
+  Cache-Control: no-cache
