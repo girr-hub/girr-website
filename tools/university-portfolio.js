@@ -92,7 +92,7 @@ const UNIV = [
   ['2026.11.30–12.04', '2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회 (호치민)', '대산협 주최 · 대덕대 앵커사업단 주관', '200명', '한국 10개교 + 호치민경제대'],
   ['2026.11.30', '2026 맞춤형 기업지원(ALL SET) 판로개척(베트남) 대행', '배재대학교 산학협력단', '50개사', ''],
   ['2026.11.30', '2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '한밭대학교 산학협력단', '50개사', ''],
-  ['2026.11.27–28', '외국인 유학생 정주지원 프로그램 (강릉 1박 2일)', '서울과학기술대학교', '—', '취업·비자 특강'],
+  ['2026.11.27–28', '2026년 11월 ANCHOR 취업 및 정주 캠프 (강릉 1박 2일)', '서울과학기술대학교', '—', '취업·비자 특강'],
   ['2026.11.18', '2026 연세 미래 INVEST FORUM', '연세대 미래기술지주 · 앵커사업단', '200명', '스타트업 6개사 · 투자사 8곳'],
   ['2026.11.17', 'Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터', '50명', '해외 현지 IR'],
   ['2026.11.06', '경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교', '—', '유학생 직무·기업 연계'],
@@ -159,15 +159,15 @@ pages.push(page(8, '대표 사례 04 유학생 로컬 정주 프로그램', `
     <div class="sec-t">
       <p class="kick"><b>대표 사례 04 지역 정주</b></p>
       <h2>외국인 유학생,<br>지역을 '내 동네'로 만나다</h2>
-      <p class="lead">유학생이 졸업 뒤에도 한국에 머물 이유를 현장에서 만듭니다. 한국관광공사 Better里 로컬 프로그램과 서울과학기술대학교 정주지원 프로그램을 운영했습니다.</p>
+      <p class="lead">유학생이 졸업 뒤에도 한국에 머물 이유를 현장에서 만듭니다. 한국관광공사 Better里 로컬 프로그램과 서울과학기술대학교 ANCHOR 취업 및 정주 캠프를 운영했습니다.</p>
       <ol class="cases">
         <li><h3>한국관광공사 Better里 · 3년 연속 수행</h3><p class="cd"><b>480명</b> · 누적 참가 28개국 · MBC 「오늘N」 방영(김제)</p></li>
-        <li><h3>서울과학기술대학교 정주지원 프로그램 · 강릉 1박 2일</h3><p class="cm">2026.11.27–28 · 국내 취업 특강(대표 직접 강연)과 비자 특강, 숙소·버스·보험·식사·체험, 전 일정 인솔까지 기르가 맡았습니다.</p></li>
+        <li><h3>서울과학기술대학교 ANCHOR 취업 및 정주 캠프 · 강릉 1박 2일</h3><p class="cm">2026.11.27–28 · 국내 취업 특강(대표 직접 강연)과 비자 특강, 숙소·버스·보험·식사·체험, 전 일정 인솔까지 기르가 맡았습니다.</p></li>
         <li><h3>참여자 반응 (Better里)</h3><p class="cd"><b>92.2%</b> 평균 만족도 · 재참여율 최대 35%</p></li>
         <li><h3>대학 연계 포인트</h3><p class="cm">유학생의 지역 정주 경험을 만들고, 지역 기업·지자체와 연결하는 앵커사업단 정주 과제와 바로 이어집니다.</p></li>
       </ol>
     </div>
-    <div class="sec-ph"><figure class="ph-a"><img src="${uimg('gangneung')}" alt="" style="object-position:center 62%"><figcaption>서울과학기술대학교 유학생 정주지원 프로그램 · 강릉</figcaption></figure><figure class="ph-b"><img src="${uimg('mbc-1')}" alt=""><figcaption>MBC 「오늘N」 · 김제</figcaption></figure><figure class="ph-c"><img src="${uimg('mbc-2')}" alt=""><figcaption>MBC 「오늘N」 · 김제</figcaption></figure></div>
+    <div class="sec-ph four"><figure class="ph-a"><img src="${uimg('anchor-camp')}" alt="" style="object-position:center 60%"><figcaption>ANCHOR 취업 및 정주 캠프 · 강릉 선교장</figcaption></figure><figure class="ph-d"><img src="${uimg('gangneung')}" alt="" style="object-position:center 62%"><figcaption>ANCHOR 취업 및 정주 캠프 · 강릉</figcaption></figure><figure class="ph-b"><img src="${uimg('mbc-1')}" alt=""><figcaption>MBC 「오늘N」 · 김제</figcaption></figure><figure class="ph-c"><img src="${uimg('mbc-2')}" alt=""><figcaption>MBC 「오늘N」 · 김제</figcaption></figure></div>
   </div>
 `, 'sector'));
 
@@ -177,7 +177,7 @@ const PROGRAMS = [
   ['B', '유학생·대학생 창업 경진대회 · 해커톤 · IR 데이', '팀 빌딩부터 멘토링, 발표·심사, 투자사·기업 매칭까지. OASIS 등 창업 비자 제도 안내 세션 결합 가능', 'WAVE OF GSC · 연세 INVEST FORUM · 연세대·고려대 연합 해커톤(팀장 경력)'],
   ['C', '해외 판로개척 · Born Global 프로그램', '대학 지원 기업의 해외 바이어 매칭, 현지 IR·쇼케이스, 해외 진출 대행', 'ALL SET 판로개척(배재대·한밭대) · 타슈켄트 IR'],
   ['D', '기업탐방 · 직무역량 워크숍', '유학생 대상 국내 기업 현장 방문, 직무 특강, 채용 연계 네트워킹', '경희대 × 아모레퍼시픽 · 부산외대 유학생 채용박람회'],
-  ['E', '지역 정주 체험 · 로컬 프로그램', '유학생이 지역을 직접 경험하는 1일·1박 프로그램, 지역 기업·지자체 연계', 'Better里 유학생 로컬 프로그램(MBC 「오늘N」 방영) · 서울과기대 강릉 정주지원 · 철원군 실증 6회'],
+  ['E', '지역 정주 체험 · 로컬 프로그램', '유학생이 지역을 직접 경험하는 1일·1박 프로그램, 지역 기업·지자체 연계', 'Better里 유학생 로컬 프로그램(MBC 「오늘N」 방영) · 서울과기대 ANCHOR 취업 및 정주 캠프 · 철원군 실증 6회'],
   ['F', '글로벌 밋업 · 유학생 네트워킹', '유학생·창업가·기업 실무자가 만나는 밋업, 동문·선후배 연결', 'WAVE OF GSC · 서울드래곤시티 글로벌 밋업'],
 ];
 pages.push(page(9, '제안 가능한 프로그램', `
@@ -192,7 +192,7 @@ const FORMATS = [
     ['실습', '이력서 초안, 사업 아이디어 시트 작성'],
     ['상담', '1:1 개별 상담, 다음 단계 안내']],
     '이력서 초안 · 아이디어 시트 · 만족도 조사',
-    '서울과기대 강릉 프로그램 취업 특강(대표 직접 강연) · 단국대 창업지원단 교양 강의'],
+    '서울과기대 ANCHOR 취업 및 정주 캠프 취업 특강(대표 직접 강연) · 단국대 창업지원단 교양 강의'],
   ['1 WEEK', '5일 부트캠프', '취업 트랙 · 창업 트랙', [
     ['1일차', '역량 진단, 팀 빌딩'],
     ['2~3일차', '취업: 한국형 이력서·면접 / 창업: 고객 검증·비즈니스 모델'],
@@ -308,6 +308,7 @@ const extra = `
 .gc .big{font-family:'Space Grotesk','Pretendard Variable',sans-serif;font-size:34px;font-weight:700;color:var(--acc);margin:8px 0 2px}
 .sec-ph.poster{grid-template-columns:.72fr 1fr}
 .sec-ph.poster .ph-a img{object-fit:contain;background:#1b2a55}
+.sec-ph.four{grid-template-rows:1fr 1fr}.sec-ph.four .ph-a{grid-column:auto}
 .sec-ph.vert{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
 .flow{margin-top:8px;padding:16px 20px;background:var(--soft);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .flow b{display:block;color:var(--acc);font-size:15px}.flow span{font-size:14.5px;color:var(--mute)}
