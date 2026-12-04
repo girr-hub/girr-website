@@ -89,16 +89,17 @@ pages.push(page(3, '정책 배경 02 유학생·대학생 창업', `
 
 // 04 대학·창업 수행 실적
 const UNIV = [
-  ['2026.11.30–12.04', '2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회 (베트남 호치민, 4박 5일)', '대전권대학 산학협의체 주최 · 대덕대학교 앵커사업단 주관', '200명', '한국 10개교 + 호치민경제대(UEH)'],
+  ['2026.11.30–12.04', '2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회 (호치민)', '대산협 주최 · 대덕대 앵커사업단 주관', '200명', '한국 10개교 + 호치민경제대'],
   ['2026.11.30', '2026 맞춤형 기업지원(ALL SET) 판로개척(베트남) 대행', '배재대학교 산학협력단', '50개사', ''],
   ['2026.11.30', '2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '한밭대학교 산학협력단', '50개사', ''],
-  ['2026.11.18', '2026 연세 미래 INVEST FORUM (2026 WAVE STARTUP FESTA)', '연세대학교 미래기술지주회사 · 미래캠퍼스 앵커사업단', '200명', '스타트업 6개사 IR · 투자사 8곳'],
+  ['2026.11.27–28', '외국인 유학생 정주지원 프로그램 (강릉 1박 2일)', '서울과학기술대학교', '—', '취업·비자 특강'],
+  ['2026.11.18', '2026 연세 미래 INVEST FORUM', '연세대 미래기술지주 · 앵커사업단', '200명', '스타트업 6개사 · 투자사 8곳'],
   ['2026.11.17', 'Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터', '50명', '해외 현지 IR'],
   ['2026.11.06', '경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교', '—', '유학생 직무·기업 연계'],
   ['2026.09.16', 'WAVE OF GSC (인바운드 창업활성화 포럼)', '창업진흥원 글로벌스타트업센터', '80명', '외국인 유학생·창업가'],
-  ['2025.11.28', '외국인 유학생 채용박람회', '부산외국어대학교 · 경성대학교 (중소벤처기업부 주최)', '—', '유학생 채용 연계'],
+  ['2025.11.28', '외국인 유학생 채용박람회', '부산외대 · 경성대 (중기부 주최)', '—', '유학생 채용 연계'],
   ['2025.09.11–12', '2025 제2회 대한민국 일자리 포럼', '인천광역시', '200명', '유학생 취업박람회 연계'],
-  ['2024–2026', '한국관광공사 Better里 외국인 유학생 로컬 정주 프로그램', '한국관광공사', '480명', '한양대·경희대·고려대 등 유학생, MBC 「오늘N」 방영'],
+  ['2024–2026', '한국관광공사 Better里 외국인 유학생 로컬 정주 프로그램', '한국관광공사', '480명', 'MBC 「오늘N」 방영'],
 ];
 const campus = t.partners.find(p => p[0] === '대학');
 pages.push(page(4, '대학·창업 수행 실적', `
@@ -158,14 +159,15 @@ pages.push(page(8, '대표 사례 04 유학생 로컬 정주 프로그램', `
     <div class="sec-t">
       <p class="kick"><b>대표 사례 04 지역 정주</b></p>
       <h2>외국인 유학생,<br>지역을 '내 동네'로 만나다</h2>
-      <p class="lead">한국관광공사 Better里 사업의 하나로, 한양대·경희대·고려대 등 외국인 유학생이 인구감소지역을 직접 경험하는 로컬 프로그램을 운영했습니다. 김제 프로그램은 MBC 「오늘N」에 방영됐습니다.</p>
+      <p class="lead">유학생이 졸업 뒤에도 한국에 머물 이유를 현장에서 만듭니다. 한국관광공사 Better里 로컬 프로그램과 서울과학기술대학교 정주지원 프로그램을 운영했습니다.</p>
       <ol class="cases">
-        <li><h3>한국관광공사 Better里 · 3년 연속 수행</h3><p class="cd"><b>480명</b> · 누적 참가 28개국</p></li>
-        <li><h3>참여자 반응</h3><p class="cd"><b>92.2%</b> 평균 만족도 · 재참여율 최대 35%</p></li>
+        <li><h3>한국관광공사 Better里 · 3년 연속 수행</h3><p class="cd"><b>480명</b> · 누적 참가 28개국 · MBC 「오늘N」 방영(김제)</p></li>
+        <li><h3>서울과학기술대학교 정주지원 프로그램 · 강릉 1박 2일</h3><p class="cm">2026.11.27–28 · 국내 취업 특강(대표 직접 강연)과 비자 특강, 숙소·버스·보험·식사·체험, 전 일정 인솔까지 기르가 맡았습니다.</p></li>
+        <li><h3>참여자 반응 (Better里)</h3><p class="cd"><b>92.2%</b> 평균 만족도 · 재참여율 최대 35%</p></li>
         <li><h3>대학 연계 포인트</h3><p class="cm">유학생의 지역 정주 경험을 만들고, 지역 기업·지자체와 연결하는 앵커사업단 정주 과제와 바로 이어집니다.</p></li>
       </ol>
     </div>
-    <div class="sec-ph two vert"><figure class="ph-a"><img src="${uimg('mbc-1')}" alt=""><figcaption>MBC 「오늘N」 방영 장면 · 김제</figcaption></figure><figure class="ph-b"><img src="${uimg('mbc-2')}" alt=""><figcaption>MBC 「오늘N」 방영 장면 · 김제</figcaption></figure></div>
+    <div class="sec-ph"><figure class="ph-a"><img src="${uimg('gangneung')}" alt="" style="object-position:center 62%"><figcaption>서울과학기술대학교 유학생 정주지원 프로그램 · 강릉</figcaption></figure><figure class="ph-b"><img src="${uimg('mbc-1')}" alt=""><figcaption>MBC 「오늘N」 · 김제</figcaption></figure><figure class="ph-c"><img src="${uimg('mbc-2')}" alt=""><figcaption>MBC 「오늘N」 · 김제</figcaption></figure></div>
   </div>
 `, 'sector'));
 
@@ -175,7 +177,7 @@ const PROGRAMS = [
   ['B', '유학생·대학생 창업 경진대회 · 해커톤 · IR 데이', '팀 빌딩부터 멘토링, 발표·심사, 투자사·기업 매칭까지. OASIS 등 창업 비자 제도 안내 세션 결합 가능', 'WAVE OF GSC · 연세 INVEST FORUM · 연세대·고려대 연합 해커톤(팀장 경력)'],
   ['C', '해외 판로개척 · Born Global 프로그램', '대학 지원 기업의 해외 바이어 매칭, 현지 IR·쇼케이스, 해외 진출 대행', 'ALL SET 판로개척(배재대·한밭대) · 타슈켄트 IR'],
   ['D', '기업탐방 · 직무역량 워크숍', '유학생 대상 국내 기업 현장 방문, 직무 특강, 채용 연계 네트워킹', '경희대 × 아모레퍼시픽 · 부산외대 유학생 채용박람회'],
-  ['E', '지역 정주 체험 · 로컬 프로그램', '유학생이 지역을 직접 경험하는 1일·1박 프로그램, 지역 기업·지자체 연계', 'Better里 유학생 로컬 프로그램(MBC 「오늘N」 방영) · 철원군 실증 6회'],
+  ['E', '지역 정주 체험 · 로컬 프로그램', '유학생이 지역을 직접 경험하는 1일·1박 프로그램, 지역 기업·지자체 연계', 'Better里 유학생 로컬 프로그램(MBC 「오늘N」 방영) · 서울과기대 강릉 정주지원 · 철원군 실증 6회'],
   ['F', '글로벌 밋업 · 유학생 네트워킹', '유학생·창업가·기업 실무자가 만나는 밋업, 동문·선후배 연결', 'WAVE OF GSC · 서울드래곤시티 글로벌 밋업'],
 ];
 pages.push(page(9, '제안 가능한 프로그램', `
@@ -189,7 +191,7 @@ pages.push(page(10, '기르의 운영 역량', `
   <div class="caps">
     <div><p class="n">1.9<small>만</small></p><p class="nt">외국인 커뮤니티</p><p class="ns">자체 채널 기반 타깃 모객</p></div>
     <div><p class="n">18.3<small>%</small></p><p class="nt">유학생회 협력 전환율</p><p class="ns">자체 채널 8.2% 대비 2배 이상</p></div>
-    <div><p class="n">12<small>곳</small></p><p class="nt">함께한 대학</p><p class="ns">국제처·유학생회 네트워크</p></div>
+    <div><p class="n">${Number(campus[1])}<small>곳</small></p><p class="nt">함께한 대학</p><p class="ns">국제처·유학생회 네트워크</p></div>
     <div><p class="n">5<small>개 언어</small></p><p class="nt">현장 운영</p><p class="ns">한·영·중·일·말레이</p></div>
   </div>
   <div class="leads">${t.team.filter((_, i) => [0, 2, 3, 5].includes(i)).map(([r, c, d]) => `<div class="ld"><p class="kick"><b>${r}</b></p><h3>${c}</h3><p>${d}</p></div>`).join('')}</div>
@@ -234,11 +236,11 @@ const extra = `
 .nums3>div:first-child .n,.caps>div:first-child .n{color:var(--acc)}
 .nums3 small,.caps small{font-family:'Pretendard Variable';font-size:20px;font-weight:700;margin-left:3px}
 .univ4 .hd{margin-bottom:16px}
-.ev.uv .x{color:var(--mute);font-size:14px;width:170px}
-.ev.uv td{height:33px}
-.ev.uv .c{width:220px}
-.campus{display:flex;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.campus .lg{width:118px;height:52px}
+.ev.uv .x{color:var(--mute);font-size:14px;width:200px}
+.ev.uv td{height:30px;padding-top:4px;padding-bottom:4px}
+.ev.uv .c{width:250px}
+.campus{display:flex;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.campus .lg{width:118px;height:46px}
 .campus .tiles{gap:6px}
 .sub{font-size:22px;font-weight:700;color:var(--mute);letter-spacing:-.02em}
 .note2{margin-top:14px;font-size:15px;font-weight:700}
