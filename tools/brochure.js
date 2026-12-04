@@ -203,7 +203,7 @@ pages.push(page(11, '대표 · 언론 보도', `
     </div>
     <div class="md">
       <p class="kick"><b>언론 보도</b></p>
-      <ol>${t.media.map(([o, d, h]) => `<li><p class="cm">${o} · ${d}</p><p>${h}</p></li>`).join('')}</ol>
+      <ol>${[['아주경제 · 아시아경제 외 6개 매체', '2026.11', '한국관광공사 관광벤처 데모데이·Better里 성과공유회, 기르 김제 실증 성과 소개'], ...t.media.slice(0, 6).slice(1).reverse()].map(([o, d, h]) => `<li><p class="cm">${o} · ${d}</p><p>${h}</p></li>`).join('')}</ol>
     </div>
   </div>
 `));
