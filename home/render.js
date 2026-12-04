@@ -90,7 +90,7 @@ const T = {
     profileBtn: 'Company profile',
     meta: [['Est.', 'Aug 2025'], ['Delivered', '120 events'], ['In one room', '28 nationalities']],
     scroll: 'Scroll',
-    featured: 'Featured', featuredT: 'WAVE OF GSC Global Meetup · 2026.09.16',
+    featured: 'Highlights', featuredT: 'Event highlights · 2025–2026', reelAlt: 'Montage of GIRR forums, public festivals, expo booths, global meetups and university programs',
     heroAlt: 'International participants at the WAVE OF GSC Global Meetup with Tyler Rasch',
     marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
     numEy: '(00) GIRR in numbers', numH: 'Fifteen months.<br><span class="out">No pause.</span>',
@@ -234,7 +234,7 @@ const T = {
     profileBtn: '회사소개서 받기',
     meta: [['설립', '2025년 8월'], ['누적 수행', '행사 120회'], ['한 자리에', '28개국']],
     scroll: 'Scroll',
-    featured: 'Featured', featuredT: 'WAVE OF GSC 글로벌 밋업 · 2026.09.16',
+    featured: 'Highlights', featuredT: '주요 행사 하이라이트 · 2025–2026', reelAlt: '기르가 운영한 포럼, 공공 축제, 박람회 부스, 글로벌 밋업, 대학 프로그램 현장 사진 모음',
     heroAlt: '타일러 라쉬와 함께한 WAVE OF GSC 글로벌 밋업의 외국인 참가자들',
     marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
     numEy: '(00) 숫자로 보는 기르', numH: '15개월,<br><span class="out">쉬지 않았습니다.</span>',
@@ -484,7 +484,7 @@ ${chromeTop(lang)}
     </div>
   </div>
   <div class="hero-r">
-    <figure class="wipe">${pic('hero', t.heroAlt, { sizes: '(max-width: 900px) 100vw, 40vw', eager: true })}</figure>
+    <figure class="wipe">${pic('hero', t.heroAlt, { sizes: '(max-width: 900px) 100vw, 40vw', eager: true })}<video class="reel" src="/media/hero-reel-${t.lang}.mp4" poster="/img/home/hero-800.webp" autoplay muted loop playsinline preload="auto" aria-label="${t.reelAlt}"></video></figure>
     <div class="tag"><span class="mono">${t.featured}</span><b>${t.featuredT}</b></div>
     <div class="badge" aria-hidden="true">
       <svg class="spin" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#2F5BFF"/><text><textPath href="#circ">GLOBAL EVENT PARTNER • SINCE 2025 • SEOUL •</textPath></text></svg>
