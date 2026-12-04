@@ -33,7 +33,8 @@ function logoTile(key, name) {
   return `<span class="lg"><img src="${logoSrc(key)}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" alt="${name}"></span>`;
 }
 
-const TOTAL = 10;
+const TOTAL = 11;
+const uimg = k => 'file://' + path.join(ROOT, `static/img/univ/${k}.jpg`);
 const page = (no, label, body, cls = '') => `<section class="pg ${cls}">
   <header class="pg-top"><span class="brand">GIRR<span class="acc">/</span></span><span class="lab">${label}</span></header>
   <div class="pg-body">${body}</div>
@@ -88,14 +89,16 @@ pages.push(page(3, '정책 배경 02 유학생·대학생 창업', `
 
 // 04 대학·창업 수행 실적
 const UNIV = [
-  ['2026.11.30', '2026 글로벌 청년 이노베이션 마케터스 경진대회 & 지역 정주 유학생 유치설명회', '대덕대학교 앵커사업단', '200명', '한-베트남 공동 진행'],
+  ['2026.11.30–12.04', '2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회 (베트남 호치민, 4박 5일)', '대전권대학 산학협의체 주최 · 대덕대학교 앵커사업단 주관', '200명', '한국 10개교 + 호치민경제대(UEH)'],
   ['2026.11.30', '2026 맞춤형 기업지원(ALL SET) 판로개척(베트남) 대행', '배재대학교 산학협력단', '50개사', ''],
   ['2026.11.30', '2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '한밭대학교 산학협력단', '50개사', ''],
-  ['2026.11.18', '2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스', '200명', '투자사 6개사 · IR·매칭'],
+  ['2026.11.18', '2026 연세 미래 INVEST FORUM (2026 WAVE STARTUP FESTA)', '연세대학교 미래기술지주회사 · 미래캠퍼스 앵커사업단', '200명', '스타트업 6개사 IR · 투자사 8곳'],
   ['2026.11.17', 'Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터', '50명', '해외 현지 IR'],
   ['2026.11.06', '경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교', '—', '유학생 직무·기업 연계'],
   ['2026.09.16', 'WAVE OF GSC (인바운드 창업활성화 포럼)', '창업진흥원 글로벌스타트업센터', '80명', '외국인 유학생·창업가'],
+  ['2025.11.28', '외국인 유학생 채용박람회', '부산외국어대학교 · 경성대학교 (중소벤처기업부 주최)', '—', '유학생 채용 연계'],
   ['2025.09.11–12', '2025 제2회 대한민국 일자리 포럼', '인천광역시', '200명', '유학생 취업박람회 연계'],
+  ['2024–2026', '한국관광공사 Better里 외국인 유학생 로컬 정주 프로그램', '한국관광공사', '480명', '한양대·경희대·고려대 등 유학생, MBC 「오늘N」 방영'],
 ];
 const campus = t.partners.find(p => p[0] === '대학');
 pages.push(page(4, '대학·창업 수행 실적', `
@@ -123,54 +126,65 @@ pages.push(page(5, '대표 사례 01 WAVE OF GSC', `
   </div>
 `, 'sector'));
 
-// 06 연세 INVEST FORUM + 대덕대
-pages.push(page(6, '대표 사례 02 대학 창업·유학생 행사', `
+// 06 연세 INVEST FORUM + 대덕대 한-베 경진대회
+pages.push(page(6, '대표 사례 02 대학 창업·글로벌 인재', `
   <div class="sec">
     <div class="sec-t">
-      <p class="kick"><b>대표 사례 02 대학 창업 · 유학생 유치</b></p>
-      <h2>투자 포럼부터<br>유학생 유치설명회까지</h2>
+      <p class="kick"><b>대표 사례 02 앵커사업단 연계</b></p>
+      <h2>투자 포럼부터<br>해외 현지 경진대회까지</h2>
       <ol class="cases">
-        <li><h3>2026 연세 미래 INVEST FORUM</h3><p class="cm">연세대학교 미래캠퍼스 · 2026.11.18</p><p class="cd"><b>200명</b> · 투자사 6개사 참여 · 기업별 IR·투자사 매칭 · 기획·운영·설치</p></li>
-        <li><h3>글로벌 청년 이노베이션 마케터스 경진대회 & 지역 정주 유학생 유치설명회</h3><p class="cm">대덕대학교 앵커사업단 · 2026.11.30</p><p class="cd"><b>200명</b> · 한-베트남 공동 진행 · 경진대회와 유치설명회를 하루에 연결</p></li>
+        <li><h3>2026 연세 미래 INVEST FORUM</h3><p class="cm">2026.11.18 · 연세대학교 미래캠퍼스 컨버전스홀 · 2026 WAVE STARTUP FESTA</p><p class="cm">교육부 · 연세대 미래기술지주회사 · 미래산학협력단 · 미래캠퍼스 앵커사업단</p><p class="cd"><b>200명</b> · 1부 기술지주 설명회, 2부 IR데이(스타트업 6개사 · 투자사 8곳) · 투자상담</p></li>
+        <li><h3>2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회</h3><p class="cm">2026.11.30–12.04 (4박 5일) · 베트남 호치민 · 대전권대학 산학협의체 주최 · 대덕대학교 앵커사업단 주관</p><p class="cd"><b>한국 10개교 + 호치민경제대(UEH)</b> · 대전 기업의 베트남 현지 마케팅 전략 도출, 한-베 학생 팀 활동·기업 멘토링, 현지 기업 탐방, 산학협력 MOU</p><p class="cm">참여: 건양대 · 국립한밭대 · 대덕대 · 대전과학기술대 · 대전대 · 대전보건대 · 목원대 · 배재대 · 우송대 · 한남대</p></li>
       </ol>
-      <p class="note2">앵커사업단의 핵심 지표인 창업과 유학생 정주를 한 행사 안에서 함께 다뤘습니다.</p>
     </div>
-    <div class="sec-ph two"><figure class="ph-a"><img src="${img('forum')}" alt=""><figcaption>2026 연세 미래 INVEST FORUM</figcaption></figure><figure class="ph-b"><img src="${img('jobs')}" alt=""><figcaption>2025 대한민국 일자리 포럼 · 유학생 취업박람회 연계</figcaption></figure></div>
+    <div class="sec-ph two poster"><figure class="ph-a"><img src="${uimg('yonsei-poster')}" alt=""><figcaption>2026 미래 INVEST FORUM 포스터</figcaption></figure><figure class="ph-b"><img src="${img('forum')}" alt=""><figcaption>IR데이 현장</figcaption></figure></div>
   </div>
 `, 'sector'));
 
-// 07 판로개척·해외 IR·기업 연계
+// 07 판로개척·해외 IR·기업 연계·채용
 pages.push(page(7, '대표 사례 03 글로벌 진출·기업 연계', `
-  ${head('대표 사례 03', '학생과 기업을 해외 시장·현장 기업과 잇습니다', '앵커 체계가 강조하는 Born Global 창업과 취업 연계를, 대학 산학협력단·창업 지원기관과 함께 운영했습니다.')}
-  <div class="cards3">
-    <div><p class="kick"><b>해외 판로개척</b></p><h3>맞춤형 기업지원 ALL SET 판로개척 대행</h3><p class="cm">배재대학교 산학협력단(베트남) · 한밭대학교 산학협력단 · 2026.11.30</p><p class="big">각 50개사</p><p>대학이 지원하는 기업의 해외 판로개척을 대행했습니다.</p></div>
-    <div><p class="kick"><b>해외 현지 IR</b></p><h3>Korea Startup IR Day · KOR-UZ Ignite</h3><p class="cm">대전창조경제혁신센터 · 2026.11.17 · 우즈베키스탄 타슈켄트</p><p class="big">50명</p><p>한국 스타트업의 현지 IR 행사를 해외 현장에서 운영했습니다.</p></div>
-    <div><p class="kick"><b>기업 연계 · 직무역량</b></p><h3>경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍</h3><p class="cm">경희대학교 · 2026.11.06</p><p class="big">기업 × 대학</p><p>유학생이 글로벌 기업의 현장과 직무를 직접 만나는 프로그램을 운영했습니다.</p></div>
-  </div>
-  <div class="flow">
-    <div><b>01 기획</b><span>사업단 성과지표에 맞춘 프로그램 구성</span></div>
-    <div><b>02 모집</b><span>1.9만 외국인 커뮤니티·대학 유학생회 연계</span></div>
-    <div><b>03 운영</b><span>다국어 현장 운영, 의전·안전 관리</span></div>
-    <div><b>04 보고</b><span>결과 보고서·KPI 리포트, 정산 서류</span></div>
+  ${head('대표 사례 03', '학생과 기업을 해외 시장·기업 현장과 잇습니다', '앵커 체계가 강조하는 Born Global 창업과 취업 연계를 대학·창업 지원기관과 함께 운영했습니다.')}
+  <div class="grid4">
+    <div class="gc"><img src="${uimg('tashkent')}" alt=""><div><p class="kick"><b>해외 현지 IR</b></p><h3>Korea Startup IR Day · KOR-UZ Ignite</h3><p class="cm">대전창조경제혁신센터 · 2026.11.17 · 우즈베키스탄 타슈켄트 · 50명</p></div></div>
+    <div class="gc"><img src="${uimg('amore')}" alt="" style="object-position:center 70%"><div><p class="kick"><b>기업 연계 · 직무역량</b></p><h3>경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍</h3><p class="cm">경희대학교 · 2026.11.06 · 아모레퍼시픽 본사 탐방</p></div></div>
+    <div class="gc"><img src="${uimg('bufs')}" alt=""><div><p class="kick"><b>유학생 채용</b></p><h3>외국인 유학생 채용박람회</h3><p class="cm">2025.11.28 · 부산외국어대학교 · 중소벤처기업부 주최, 중소벤처기업진흥공단·부산외대·경성대 주관</p></div></div>
+    <div class="gc txt"><div><p class="kick"><b>해외 판로개척</b></p><h3>맞춤형 기업지원 ALL SET 판로개척 대행</h3><p class="cm">배재대학교 산학협력단(베트남) · 한밭대학교 산학협력단 · 2026.11.30</p><p class="big">각 50개사</p><p class="cm">대학이 지원하는 기업의 해외 판로개척을 대행했습니다.</p></div></div>
   </div>
 `));
 
+// 08 유학생 로컬 정주 프로그램 (Better里, MBC 방영)
+pages.push(page(8, '대표 사례 04 유학생 로컬 정주 프로그램', `
+  <div class="sec">
+    <div class="sec-t">
+      <p class="kick"><b>대표 사례 04 지역 정주</b></p>
+      <h2>외국인 유학생,<br>지역을 '내 동네'로 만나다</h2>
+      <p class="lead">한국관광공사 Better里 사업의 하나로, 한양대·경희대·고려대 등 외국인 유학생이 인구감소지역을 직접 경험하는 로컬 프로그램을 운영했습니다. 김제 프로그램은 MBC 「오늘N」에 방영됐습니다.</p>
+      <ol class="cases">
+        <li><h3>한국관광공사 Better里 · 3년 연속 수행</h3><p class="cd"><b>480명</b> · 누적 참가 28개국</p></li>
+        <li><h3>참여자 반응</h3><p class="cd"><b>92.2%</b> 평균 만족도 · 재참여율 최대 35%</p></li>
+        <li><h3>대학 연계 포인트</h3><p class="cm">유학생의 지역 정주 경험을 만들고, 지역 기업·지자체와 연결하는 앵커사업단 정주 과제와 바로 이어집니다.</p></li>
+      </ol>
+    </div>
+    <div class="sec-ph two vert"><figure class="ph-a"><img src="${uimg('mbc-1')}" alt=""><figcaption>MBC 「오늘N」 방영 장면 · 김제</figcaption></figure><figure class="ph-b"><img src="${uimg('mbc-2')}" alt=""><figcaption>MBC 「오늘N」 방영 장면 · 김제</figcaption></figure></div>
+  </div>
+`, 'sector'));
+
 // 08 제안 가능한 프로그램
 const PROGRAMS = [
-  ['A', '유학생 유치설명회 · 입학 설명회', '해외 현지·국내·온라인 설명회, 재학생 유학생 연사, 지역 정주 정보 연계', '대덕대 유학생 유치설명회'],
+  ['A', '해외 현지 경진대회 · 유학생 유치설명회', '해외 대학과 공동 운영하는 경진대회·설명회, 재학생 유학생 연사, 지역 정주 정보 연계', '한-베 글로벌 청년 이노베이션 마케터즈(호치민)'],
   ['B', '유학생·대학생 창업 경진대회 · 해커톤 · IR 데이', '팀 빌딩부터 멘토링, 발표·심사, 투자사·기업 매칭까지. OASIS 등 창업 비자 제도 안내 세션 결합 가능', 'WAVE OF GSC · 연세 INVEST FORUM · 연세대·고려대 연합 해커톤(팀장 경력)'],
   ['C', '해외 판로개척 · Born Global 프로그램', '대학 지원 기업의 해외 바이어 매칭, 현지 IR·쇼케이스, 해외 진출 대행', 'ALL SET 판로개척(배재대·한밭대) · 타슈켄트 IR'],
-  ['D', '기업탐방 · 직무역량 워크숍', '유학생 대상 국내 기업 현장 방문, 직무 특강, 채용 연계 네트워킹', '경희대 × 아모레퍼시픽 · 일자리 포럼 취업박람회'],
-  ['E', '지역 정주 체험 · 로컬 프로그램', '유학생이 지역을 직접 경험하는 1일·1박 프로그램, 지역 기업·지자체 연계', '한국관광공사 Better里 3년 · 철원군 실증 6회'],
+  ['D', '기업탐방 · 직무역량 워크숍', '유학생 대상 국내 기업 현장 방문, 직무 특강, 채용 연계 네트워킹', '경희대 × 아모레퍼시픽 · 부산외대 유학생 채용박람회'],
+  ['E', '지역 정주 체험 · 로컬 프로그램', '유학생이 지역을 직접 경험하는 1일·1박 프로그램, 지역 기업·지자체 연계', 'Better里 유학생 로컬 프로그램(MBC 「오늘N」 방영) · 철원군 실증 6회'],
   ['F', '글로벌 밋업 · 유학생 네트워킹', '유학생·창업가·기업 실무자가 만나는 밋업, 동문·선후배 연결', 'WAVE OF GSC · 서울드래곤시티 글로벌 밋업'],
 ];
-pages.push(page(8, '제안 가능한 프로그램', `
+pages.push(page(9, '제안 가능한 프로그램', `
   ${head('제안 가능한 프로그램', '사업단 과제에 맞춰 제안하는<br>여섯 가지 프로그램', '단독 행사로도, 연간 프로그램으로도 운영할 수 있습니다. 모든 프로그램은 기획·모객·다국어 운영·결과 보고와 정산까지 포함합니다.')}
   <div class="progs">${PROGRAMS.map(([k, n, d, r]) => `<div><p class="pk">${k}</p><div><h3>${n}</h3><p>${d}</p><p class="ref">수행 경험 · ${r}</p></div></div>`).join('')}</div>
 `, 'progpg'));
 
 // 09 운영 역량
-pages.push(page(9, '기르의 운영 역량', `
+pages.push(page(10, '기르의 운영 역량', `
   ${head('운영 역량', '외국인 학생을 모으고,<br>끝까지 몰입하게 만듭니다', t.tmP)}
   <div class="caps">
     <div><p class="n">1.9<small>만</small></p><p class="nt">외국인 커뮤니티</p><p class="ns">자체 채널 기반 타깃 모객</p></div>
@@ -233,6 +247,15 @@ const extra = `
 .cards3 h3{margin-top:4px;font-size:19px;font-weight:800;line-height:1.4}
 .cards3 .big{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-family:'Space Grotesk','Pretendard Variable',sans-serif;font-size:40px;font-weight:700;color:var(--acc);letter-spacing:-.03em}
 .cards3 p:last-child{font-size:15.5px;color:var(--mute);margin-top:6px;line-height:1.6}
+.grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px 24px;flex:1;min-height:0;margin-bottom:20px}
+.gc{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0;border-top:2px solid var(--ink);padding-top:10px}
+.gc img{width:100%;height:100%;object-fit:cover;min-height:0}
+.gc h3{font-size:17px;font-weight:800;line-height:1.4;margin-top:2px}
+.gc.txt{grid-template-columns:1fr}
+.gc .big{font-family:'Space Grotesk','Pretendard Variable',sans-serif;font-size:34px;font-weight:700;color:var(--acc);margin:8px 0 2px}
+.sec-ph.poster{grid-template-columns:.72fr 1fr}
+.sec-ph.poster .ph-a img{object-fit:contain;background:#1b2a55}
+.sec-ph.vert{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
 .flow{margin-top:8px;padding:16px 20px;background:var(--soft);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .flow b{display:block;color:var(--acc);font-size:15px}.flow span{font-size:14.5px;color:var(--mute)}
 .progpg .hd{margin-bottom:16px}

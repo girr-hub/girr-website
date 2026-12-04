@@ -45,7 +45,7 @@ const LINKS = {
 const EVENTS = [
   { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
   { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
-  { cat: 'public', date: '2026.11.30', img: '', scale: '200' },
+  { cat: 'global', date: '2026.11.30–12.04', img: '', scale: '200' },
   { cat: 'tour', date: '2026.11–12', img: 'cheorwon', scale: '200' },
   { cat: 'public', date: '2026.11.18', img: 'forum', scale: '200' },
   { cat: 'global', date: '2026.11.17', img: '', scale: '50' },
@@ -96,7 +96,7 @@ const T = {
     ev: [
       ['ALL SET Market Expansion Program (Vietnam)', 'Pai Chai University Industry-Academic Cooperation Foundation'],
       ['ALL SET Market Expansion Program', 'Hanbat National University Industry-Academic Cooperation Foundation'],
-      ['Global Youth Innovation Marketers Competition &amp; International Student Info Session (co-hosted Korea–Vietnam)', 'Daeduk University Anchor Project Group'],
+      ['2026 Korea–Vietnam Global Youth Innovation Marketers Competition (Ho Chi Minh City, 5 days)', 'Daejeon University-Industry Council · run by Daeduk University Anchor Project Group'],
       ['2026 Inbound Local Tourism Pilot, Cheorwon (6 tours)', 'Cheorwon County Office'],
       ['2026 Yonsei Future INVEST FORUM', 'Yonsei University Mirae Campus'],
       ['Korea Startup IR Day &amp; KOR-UZ Ignite — Tashkent, Uzbekistan', 'Daejeon Center for Creative Economy &amp; Innovation'],
@@ -236,7 +236,7 @@ const T = {
     ev: [
       ['2026 맞춤형 기업지원(ALL SET) 판로개척(베트남) 대행', '배재대학교 산학협력단'],
       ['2026 맞춤형 기업지원(ALL SET) 판로개척 대행', '한밭대학교 산학협력단'],
-      ['2026 글로벌 청년 이노베이션 마케터스 경진대회 & 지역 정주 유학생 유치설명회 (한-베트남 공동 진행)', '대덕대학교 앵커사업단'],
+      ['2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회 (베트남 호치민, 4박 5일)', '대전권대학 산학협의체 · 대덕대학교 앵커사업단'],
       ['2026 인바운드 로컬 관광 실증 사업 운영 (6회)', '철원군청'],
       ['2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스'],
       ['Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터'],
