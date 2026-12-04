@@ -36,20 +36,21 @@ function logoTile(key, name) {
 const TOTAL = 13;
 const uimg = k => 'file://' + path.join(ROOT, `static/img/univ/${k}.jpg`);
 const page = (no, label, body, cls = '') => `<section class="pg ${cls}">
-  <header class="pg-top"><span class="brand">GIRR<span class="acc">/</span></span><span class="lab">${label}</span></header>
+  <header class="pg-top"><span class="brand">${LOGO()}</span><span class="lab">${label}</span></header>
   <div class="pg-body">${body}</div>
   <footer class="pg-foot"><span>주식회사 기르 대학 협력 포트폴리오 2026</span><span>${pad(no)} / ${pad(TOTAL)}</span></footer>
 </section>`;
 const head = (k, title, lead = '') => `<div class="hd"><div><p class="kick"><b>${k}</b></p><h2>${title}</h2></div>${lead ? `<p class="lead">${lead}</p>` : ''}</div>`;
 const src = s => `<p class="srcl">출처: ${s}</p>`;
 
+const LOGO = require('../home/logo.js');
 const pages = [];
 
 // 01 표지
 pages.push(`<section class="pg cover">
   <img class="cv-img" src="${img('group')}" alt="">
   <div class="cv-shade"></div>
-  <div class="cv-top"><span class="brand">GIRR<span class="acc">/</span></span><span>UNIVERSITY PORTFOLIO 2026</span></div>
+  <div class="cv-top"><span class="brand">${LOGO()}</span><span>UNIVERSITY PORTFOLIO 2026</span></div>
   <div class="cv-text">
     <p class="cv-k">대학 앵커사업단 · 산학협력단 · 국제처 · 창업지원단을 위한 포트폴리오</p>
     <h1>유학생 유치부터 창업·정주까지,<br>대학의 글로벌 행사 파트너</h1>
@@ -250,7 +251,7 @@ pages.push(page(12, '기르의 운영 역량', `
 
 // 10 뒤표지
 pages.push(`<section class="pg back">
-  <div class="bk-logo" aria-hidden="true">GIRR<span class="acc">/</span></div>
+  <div class="bk-logo" aria-hidden="true">${LOGO()}</div>
   <div class="cv-top"><span>UNIVERSITY PORTFOLIO 2026</span><span>${pad(TOTAL)} / ${pad(TOTAL)}</span></div>
   <div class="bk">
     <h2>대학의 다음 성과지표,<br>기르가 현장에서 함께 만들겠습니다.</h2>

@@ -39,7 +39,7 @@ function logoTile(key, name) {
 const TOTAL = 13;
 function page(no, label, body, cls = '') {
   return `<section class="pg ${cls}">
-  <header class="pg-top"><span class="brand">GIRR<span class="acc">/</span></span><span class="lab">${label}</span></header>
+  <header class="pg-top"><span class="brand">${LOGO()}</span><span class="lab">${label}</span></header>
   <div class="pg-body">${body}</div>
   <footer class="pg-foot"><span>주식회사 기르 회사소개서 2026</span><span>${pad(no)} / ${pad(TOTAL)}</span></footer>
 </section>`;
@@ -109,22 +109,29 @@ const SECT = [1, 0, 2, 3, 4].map((k, i) => ({ ...SECTORS[k], no: pad(i + 1) }));
 const KIND = [
   ['MICE·포럼', n => /FORUM|포럼|IR Day|WAVE OF GSC/.test(n)],
   ['공공 기념행사', n => /기념행사/.test(n)],
-  ['박람회', n => /박람회|관광전/.test(n)],
-  ['글로벌 프로그램', n => /드래곤시티|경희대|경진대회|정주 캠프/.test(n)],
+  ['박람회', n => /(?<!채용)박람회|관광전/.test(n)],
+  ['글로벌 프로그램', n => /드래곤시티|경희대|경진대회|정주 캠프|채용박람회/.test(n)],
   ['판로개척', n => /ALL SET/.test(n)],
-  ['관광·지역', n => /관광 실증|야간관광/.test(n)],
+  ['관광·지역', n => /관광 실증|야간관광|Better里/.test(n)],
 ];
 const kindOf = n => { const i = KIND.findIndex(([, re]) => re(n)); return i < 0 ? KIND.length : i; };
-const ROWS = EVENTS.map((e, i) => ({ e, n: t.ev[i][0], c: t.ev[i][1], k: kindOf(t.ev[i][0]), i }))
+const SHORT = s => s
+  .replace('연세대학교 미래기술지주회사 · 미래캠퍼스 앵커사업단', '연세대 미래기술지주 · 앵커사업단')
+  .replace('대전권대학 산학협의체 · 대덕대학교 앵커사업단', '대산협 · 대덕대 앵커사업단')
+  .replace('부산외국어대학교 · 경성대학교 (중소벤처기업부 주최)', '부산외대 · 경성대')
+  .replace(' (베트남 호치민, 4박 5일)', ' (호치민)')
+  .replace(' (제천·단양·김제, MBC 「오늘N」 방영)', ' (MBC 「오늘N」 방영)');
+const ROWS = EVENTS.map((e, i) => ({ e, n: SHORT(t.ev[i][0]), c: SHORT(t.ev[i][1]), k: kindOf(t.ev[i][0]), i }))
   .sort((a, b) => a.k - b.k || a.i - b.i);
 
+const LOGO = require('../home/logo.js');
 const pages = [];
 
 // 01 표지 — 사진 크게
 pages.push(`<section class="pg cover">
   <img class="cv-img" src="${img('forum')}" alt="">
   <div class="cv-shade"></div>
-  <div class="cv-top"><span class="brand">GIRR<span class="acc">/</span></span><span>COMPANY PROFILE 2026</span></div>
+  <div class="cv-top"><span class="brand">${LOGO()}</span><span>COMPANY PROFILE 2026</span></div>
   <div class="cv-text">
     <p class="cv-k">MICE · 공공행사 · 글로벌 행사 기획·운영</p>
     <h1>함성과 박수가 가득한<br>울림있는 글로벌 행사 파트너</h1>
@@ -209,7 +216,7 @@ pages.push(page(12, '팀', `
 
 // 13 문의 — 로고로 마무리
 pages.push(`<section class="pg back">
-  <div class="bk-logo" aria-hidden="true">GIRR<span class="acc">/</span></div>
+  <div class="bk-logo" aria-hidden="true">${LOGO()}</div>
   <div class="cv-top"><span>COMPANY PROFILE 2026</span><span>${pad(TOTAL)} / ${pad(TOTAL)}</span></div>
   <div class="bk">
     <h2>함성과 박수가 가득한 현장,<br>기르가 함께 만들겠습니다.</h2>
