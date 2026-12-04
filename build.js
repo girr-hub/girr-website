@@ -192,6 +192,7 @@ function page({ title, description, canonical, body, jsonld = [], ogType = 'webs
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">

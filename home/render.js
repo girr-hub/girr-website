@@ -10,6 +10,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 // 반응형 사진: /img/home/<key>-<w>.webp
 // 파트너 로고 (static/img/logos/<key>.webp, 면적 기준으로 시각적 크기 맞춤)
 const LOGOS = require('./logos.json');
+const LOGO = require('./logo.js');
 function logo(key, name, dup) {
   const m = LOGOS[key];
   if (!m) return `<span class="lg lg-t"${dup ? ' aria-hidden="true"' : ''}>${name}</span>`;
@@ -43,24 +44,26 @@ const LINKS = {
 
 // 행사 실적 (공통 데이터)
 const EVENTS = [
-  { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
-  { cat: 'global', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
-  { cat: 'global', date: '2026.11.30–12.04', img: '', scale: '200' },
-  { cat: 'tour', date: '2026.11–12', img: 'cheorwon', scale: '200' },
-  { cat: 'global', date: '2026.11.27–28', img: '', scale: '' },
-  { cat: 'public', date: '2026.11.18', img: 'forum', scale: '200' },
-  { cat: 'global', date: '2026.11.17', img: '', scale: '50' },
-  { cat: 'public', date: '2026.11.06', img: '', scale: '' },
-  { cat: 'tour', date: '2026.09–10', img: '', scale: '' },
-  { cat: 'meetup', date: '2026.09.16', img: 'group', scale: '80' },
-  { cat: 'expo', date: '2026.06.04–07', img: 'booth', scale: '5,300' },
-  { cat: 'public', date: '2026.05.05', img: 'kids', scale: '25,000' },
-  { cat: 'expo', date: '2026.04.17–19', img: 'expo', scale: '2,100' },
-  { cat: 'expo', date: '2026.03.19–22', img: 'naenara', scale: '3,500' },
-  { cat: 'meetup', date: '2025.09.18', img: 'dragon', scale: '100+' },
-  { cat: 'public', date: '2025.09.11–12', img: 'jobs', scale: '200' },
-  { cat: 'public', date: '2025.09.03', img: 'gender', scale: '500' },
-  { cat: 'public', date: '2025.06.10', img: 'social', scale: '600' },
+  { cat: 'univ', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
+  { cat: 'univ', date: '2026.11.30', img: '', scale: '50', unit: 'co' },
+  { cat: 'univ', date: '2026.11.30–12.04', img: '', scale: '200' },
+  { cat: 'gov', date: '2026.11–12', img: 'cheorwon', scale: '200' },
+  { cat: 'univ', date: '2026.11.27–28', img: '', scale: '' },
+  { cat: 'univ', date: '2026.11.18', img: 'forum', scale: '200' },
+  { cat: 'startup', date: '2026.11.17', img: '', scale: '50' },
+  { cat: 'univ', date: '2026.11.06', img: '', scale: '' },
+  { cat: 'gov', date: '2026.09–10', img: '', scale: '' },
+  { cat: 'startup', date: '2026.09.16', img: 'group', scale: '80' },
+  { cat: 'gov', date: '2026.06.04–07', img: 'booth', scale: '5,300' },
+  { cat: 'gov', date: '2026.05.05', img: 'kids', scale: '25,000' },
+  { cat: 'gov', date: '2026.04.17–19', img: 'expo', scale: '2,100' },
+  { cat: 'gov', date: '2026.03.19–22', img: 'naenara', scale: '3,500' },
+  { cat: 'univ', date: '2025.11.28', img: '', scale: '' },
+  { cat: 'biz', date: '2025.09.18', img: 'dragon', scale: '100+' },
+  { cat: 'gov', date: '2025.09.11–12', img: 'jobs', scale: '200' },
+  { cat: 'gov', date: '2025.09.03', img: 'gender', scale: '500' },
+  { cat: 'gov', date: '2025.06.10', img: 'social', scale: '600' },
+  { cat: 'gov', date: '2024.10–2026', img: '', scale: '480' },
 ];
 
 const T = {
@@ -91,7 +94,7 @@ const T = {
       { k: 'Reach', n: 28, u: '', t: 'Nationalities', s: 'At a single global meetup', h: 76 },
     ],
     workEy: '(01) Track record', workH: 'Different scale.<br>Same standard<span class="dot">.</span>',
-    filters: [['all', 'All'], ['public', 'Public &amp; forums'], ['global', 'Global business'], ['tour', 'Local tours'], ['expo', 'Expo booths'], ['meetup', 'Global meetups']],
+    filters: [['all', 'All'], ['gov', 'Public sector &amp; local gov'], ['univ', 'Universities &amp; anchor projects'], ['startup', 'Startup &amp; business support'], ['biz', 'Hotels &amp; brands']],
     filterLabel: 'Filter events',
     cols: ['No.', 'Date', 'Event', 'Client', 'Attendance'], pax: 'pax', coUnit: 'companies',
     ev: [
@@ -100,7 +103,7 @@ const T = {
       ['2026 Korea–Vietnam Global Youth Innovation Marketers Competition (Ho Chi Minh City, 5 days)', 'Daejeon University-Industry Council · run by Daeduk University Anchor Project Group'],
       ['2026 Inbound Local Tourism Pilot, Cheorwon (6 tours)', 'Cheorwon County Office'],
       ['ANCHOR Employment &amp; Settlement Camp, Nov 2026 — Gangneung, 2 days', 'Seoul National University of Science and Technology'],
-      ['2026 Yonsei Future INVEST FORUM', 'Yonsei University Mirae Campus'],
+      ['2026 Yonsei Future INVEST FORUM', 'Yonsei Future Technology Holdings · Mirae Campus Anchor Project'],
       ['Korea Startup IR Day &amp; KOR-UZ Ignite — Tashkent, Uzbekistan', 'Daejeon Center for Creative Economy &amp; Innovation'],
       ['Kyung Hee × Amorepacific Global Career Workshop', 'Kyung Hee University'],
       ['Night Tourism Pilot, Cheorwon', 'Gangwon Center for Creative Economy &amp; Innovation'],
@@ -109,14 +112,16 @@ const T = {
       ['104th Children’s Day Celebration', 'Incheon Metropolitan City'],
       ['6th Korea Festival Expo — Incheon Pavilion', 'Korea Local Newspaper Association'],
       ['23rd Naenara Travel Fair — Incheon Pavilion', 'Ministry of Culture, Sports and Tourism'],
+      ['International Student Job Fair', 'Busan Univ. of Foreign Studies · Kyungsung Univ. (Ministry of SMEs and Startups)'],
       ['GIRR × Seoul Dragon City Global Meetup', 'Seoul Dragon City Hotel'],
       ['2nd Korea Jobs Forum 2025', 'Incheon Metropolitan City'],
       ['Incheon Gender Equality Day Ceremony', 'Incheon Metropolitan City'],
       ['10th Anniversary, Community Social Security Council', 'Incheon Metropolitan City'],
+      ['Better里 local program for international students (Jecheon, Danyang, Gimje; aired on MBC)', 'Korea Tourism Organization'],
     ],
     casesEy: 'Case files', allEvents: 'Talk to us about yours →',
     cases: [
-      { img: 'forum', alt: 'Investor presentation at the Future INVEST FORUM, Yonsei University', big: '200 attendees', k: 'MICE · Investment forum · 2026.11', n: '2026 Yonsei Future INVEST FORUM', s: 'Yonsei University Mirae Campus · 6 investors incl. Bluepoint Partners and Y&amp;Archer', f: 'IR × investor matching · Plan, run, install' },
+      { img: 'forum', alt: 'Investor presentation at the Future INVEST FORUM, Yonsei University', big: '200 attendees', k: 'MICE · Investment forum · 2026.11', n: '2026 Yonsei Future INVEST FORUM', s: 'Yonsei Mirae Campus Anchor Project · 6 startups pitched to 8 investors', f: 'IR × investor matching · Plan, run, install' },
       { img: 'group', alt: 'Group photo of WAVE OF GSC Global Meetup participants', big: '80 attendees', k: 'MICE · Global meetup · 2026.09', n: 'WAVE OF GSC Global Meetup', s: 'Hosted by GSC under KISED · Delivered solely by GIRR', f: 'Talk by Tyler Rasch · Plan, audience, run' },
       { img: 'booth', alt: 'Lucky-ball event at the Incheon booth', big: 'Best Booth Award', a: true, k: 'Expo · Booth · 2026.06', n: 'Seoul International Tourism Fair — Incheon', s: '41st edition · SITF Organizing Committee', f: '5,300 visitors · 2-min average dwell' },
       { img: 'kids', alt: 'Families filling the Children’s Day venue', big: '25,000 · 2.5× forecast', k: 'Public · Festival · 2026.05', n: '104th Children’s Day Celebration', s: 'Hosted by Incheon Metropolitan City', f: 'Zero safety incidents · 60+ staff' },
@@ -130,11 +135,12 @@ const T = {
       ['Brands', '04', [['amorepacific','Amorepacific'],['paparecipe','Papa Recipe'],['egattoc','egattoc'],['elbeauty','EL Beauty &amp; Bio']]],
       ['Campus', '13', [['snu','Seoul National University'],['hanyang','Hanyang University'],['hufs','Hankuk University of Foreign Studies'],['sejong','Sejong University'],['dku','Dankook University'],['yonsei','Yonsei University'],['khu','Kyung Hee University'],['paichai','Pai Chai University'],['hanbat','Hanbat National University'],['daeduk','Daeduk University'],['','Seoul National University of Science and Technology'],['dongduk','Dongduk Women’s University'],['','International Student Council · 8 countries']]],
     ],
-    sEy: '(03) What we do', sH: 'Three ways<br>we fill a room<span class="dot">.</span>',
+    sEy: '(03) What we do', sH: 'Whoever commissions it,<br>one team sees it through<span class="dot">.</span>', sP: 'Each kind of client needs a different event. We plan, recruit international participants, run the day in several languages and report back, shaped around the brief of each of four client groups.', sRef: 'Track record',
     services: [
-      { k: 'MICE', t: 'MICE &amp; public events', d: 'Ceremonies, expo booths, forums and conferences — from planning and protocol to on-site operations and the final report.', tags: ['Ceremonies', 'Expo booths', 'Forums', 'Protocol'] },
-      { k: 'Audience', t: 'International audience &amp; global meetups', d: 'We recruit the right international participants through our 19K community and KOGEMCON — then run the room.', tags: ['Recruitment', 'Meetups', 'KOGEMCON'] },
-      { k: 'Local', t: 'Regional local tours', d: 'Regional assets become tours for foreign residents, run as pilots for local governments and the Korea Tourism Organization.', tags: ['Better里', 'Pilots', 'UGC'] },
+      { k: 'Public sector · Local gov', t: 'Public events &amp; tourism pilots', d: 'Ceremonies, expo booths and forums through to regional tourism pilots for foreign visitors, with protocol, safety and settlement paperwork to public-tender standard.', tags: ['Ceremonies', 'Expo booths', 'Forums', 'Local tours'], ref: 'Incheon Children’s Day, 25,000 · Best Booth, Seoul Int’l Travel Fair · KTO Better里, 3 years' },
+      { k: 'Universities · Anchor projects', t: 'Student jobs, startups &amp; settlement', d: 'Overseas competitions, career and startup training (one-day classes, five-day bootcamps), three-day IT hackathons, settlement camps and company visits — built around each project’s KPIs.', tags: ['Overseas competitions', 'Career &amp; startup training', 'IT hackathons', 'Settlement camps', 'Company visits'], ref: 'Daeduk HCMC competition · SeoulTech ANCHOR camp · Kyung Hee × Amorepacific' },
+      { k: 'Startup &amp; business support', t: 'Investor IR, export &amp; global meetups', d: 'Startup IR days and investment forums, overseas market entry for supported companies and meetups for foreign founders — from planning through investor and buyer matching.', tags: ['IR days', 'Investment forums', 'Market entry', 'Global meetups'], ref: 'Yonsei Future INVEST FORUM · Tashkent IR · ALL SET · WAVE OF GSC' },
+      { k: 'Hotels · Brands', t: 'International audiences &amp; brand events', d: 'Our 19K community and KOGEMCON bring in participants by nationality and interest; we then run hotel meetups and brand experiences.', tags: ['Audience recruitment', 'Hotel meetups', 'Brand experiences', 'KOGEMCON'], ref: 'Seoul Dragon City meetup, 28 nationalities · INSPIRE · Amorepacific' },
     ],
     eEy: '(04) MICE, end to end', eH: 'One contract.<br><span class="out">Plan to archive.</span>', eP: 'One point of contact. One point of accountability. Results loop back into the next plan.',
     stepWord: 'Step',
@@ -232,7 +238,7 @@ const T = {
       { k: 'Reach', n: 28, u: '개국', t: '밋업 참가자 국적', s: '서울드래곤시티 글로벌 밋업 기준', h: 76 },
     ],
     workEy: '(01) 주요 행사 수행 사례', workH: '규모는 달라도<br>기준은 같습니다<span class="dot">.</span>',
-    filters: [['all', '전체'], ['public', '공공 행사·포럼'], ['global', '해외 판로·IR'], ['tour', '로컬 투어'], ['expo', '박람회 부스'], ['meetup', '글로벌 밋업']],
+    filters: [['all', '전체'], ['gov', '공공기관·지자체'], ['univ', '대학·앵커사업단'], ['startup', '창업·기업 지원기관'], ['biz', '호텔·브랜드']],
     filterLabel: '행사 분류',
     cols: ['No.', '일시', '행사명', '주최·발주', '규모'], pax: '명', coUnit: '개사',
     ev: [
@@ -241,7 +247,7 @@ const T = {
       ['2026 한-베 글로벌 청년 이노베이션 마케터즈 경진대회 (베트남 호치민, 4박 5일)', '대전권대학 산학협의체 · 대덕대학교 앵커사업단'],
       ['2026 인바운드 로컬 관광 실증 사업 운영 (6회)', '철원군청'],
       ['2026년 11월 ANCHOR 취업 및 정주 캠프 (강릉 1박 2일)', '서울과학기술대학교'],
-      ['2026 연세 미래 INVEST FORUM', '연세대학교 미래캠퍼스'],
+      ['2026 연세 미래 INVEST FORUM', '연세대학교 미래기술지주회사 · 미래캠퍼스 앵커사업단'],
       ['Korea Startup IR Day · KOR-UZ Ignite (우즈베키스탄 타슈켄트)', '대전창조경제혁신센터'],
       ['경희대학교 × 아모레퍼시픽 글로벌 직무역량 강화 워크숍', '경희대학교'],
       ['철원군 야간관광 실증 사업 운영', '강원창조경제혁신센터'],
@@ -250,14 +256,16 @@ const T = {
       ['제104회 어린이날 기념행사', '인천광역시'],
       ['제6회 대한민국 대표 축제박람회 인천관', '한국지방신문협회'],
       ['제23회 내나라 여행박람회 인천관', '문화체육관광부'],
+      ['외국인 유학생 채용박람회', '부산외국어대학교 · 경성대학교 (중소벤처기업부 주최)'],
       ['기르 × 서울드래곤시티 글로벌 밋업', '서울드래곤시티호텔'],
       ['2025 제2회 대한민국 일자리 포럼', '인천광역시'],
       ['인천광역시 양성평등의 날 기념행사', '인천광역시'],
       ['지역사회보장협의체 10주년 기념행사', '인천광역시'],
+      ['Better里 외국인 유학생 로컬 프로그램 (제천·단양·김제, MBC 「오늘N」 방영)', '한국관광공사'],
     ],
     casesEy: 'Case files', allEvents: '우리 행사 상담하기 →',
     cases: [
-      { img: 'forum', alt: '연세대 미래캠퍼스 컨버전스홀에서 열린 미래 INVEST FORUM 발표 현장', big: '200명', k: 'MICE · 투자 포럼 · 2026.11', n: '2026 연세 미래 INVEST FORUM', s: '연세대학교 미래캠퍼스 · 블루포인트파트너스, 강쎈, 와이앤아처 등 투자사 6개사', f: '기업별 IR·투자사 매칭 · 기획·운영·설치' },
+      { img: 'forum', alt: '연세대 미래캠퍼스 컨버전스홀에서 열린 미래 INVEST FORUM 발표 현장', big: '200명', k: 'MICE · 투자 포럼 · 2026.11', n: '2026 연세 미래 INVEST FORUM', s: '연세대학교 미래캠퍼스 앵커사업단 · 스타트업 6개사 IR, 투자사 8곳', f: '기업별 IR·투자사 매칭 · 기획·운영·설치' },
       { img: 'group', alt: 'WAVE OF GSC 글로벌 밋업 참가자 단체 사진', big: '80명', k: 'MICE · 글로벌 밋업 · 2026.09', n: 'WAVE OF GSC 글로벌 밋업', s: '창업진흥원 산하 GSC 주최 · 기르 단독 수행', f: '타일러 라쉬 특강 · 기획·모객·운영' },
       { img: 'booth', alt: '서울국제관광전 인천관 부스 럭키볼 이벤트', big: '최우수 부스운영상', a: true, k: 'EXPO · 부스 운영 · 2026.06', n: '제41회 서울국제관광전 인천관', s: '서울국제관광전조직위 주최', f: '방문 5,300 · 평균 체류 2분' },
       { img: 'kids', alt: '어린이날 행사장을 메운 가족 방문객', big: '2.5만 명 (예상 1만)', k: 'PUBLIC · 축제 운영 · 2026.05', n: '제104회 어린이날 기념행사', s: '인천광역시 주최·주관', f: '안전사고 0건 · 운영 인력 60+' },
@@ -271,11 +279,12 @@ const T = {
       ['뷰티·브랜드', '04', [['amorepacific','아모레퍼시픽'],['paparecipe','파파레시피'],['egattoc','에가톳'],['elbeauty','이엘뷰티엔바이오']]],
       ['대학', '13', [['snu','서울대학교'],['hanyang','한양대학교'],['hufs','한국외국어대학교'],['sejong','세종대학교'],['dku','단국대학교'],['yonsei','연세대학교'],['khu','경희대학교'],['paichai','배재대학교'],['hanbat','한밭대학교'],['daeduk','대덕대학교'],['','서울과학기술대학교'],['dongduk','동덕여자대학교'],['','8개국 국제유학생협의회']]],
     ],
-    sEy: '(03) 기르가 하는 일', sH: '행사장을 채우는<br>세 가지 방법<span class="dot">.</span>',
+    sEy: '(03) 기르가 하는 일', sH: '누가 맡기든,<br>한 팀이 끝까지<span class="dot">.</span>', sP: '발주하는 곳에 따라 필요한 행사가 다릅니다. 기르는 네 고객군의 과제에 맞춰 기획, 외국인 모객, 다국어 운영, 결과 보고까지 한 번에 맡습니다.', sRef: '대표 실적',
     services: [
-      { k: 'MICE', t: 'MICE · 공공행사 운영', d: '기념행사, 박람회 부스, 포럼, 컨퍼런스를 기획부터 의전·현장 운영, 결과 리포트까지 수행합니다.', tags: ['기념행사', '박람회 부스', '포럼', '의전'] },
-      { k: 'Audience', t: '외국인 모객 · 글로벌 밋업', d: '1.9만 자체 커뮤니티와 예약 플랫폼 코잼컨으로 타깃별 외국인 참가자를 모으고 행사를 운영합니다.', tags: ['모객', '밋업', '코잼컨'] },
-      { k: 'Local', t: '지역 연계 로컬 투어', d: '지역 자원을 발굴해 재한 외국인 대상 투어를 만들고, 지자체·관광공사 실증사업을 수행합니다.', tags: ['Better里', '실증사업', 'UGC'] },
+      { k: '공공기관 · 지자체', t: '공공 행사 · 관광 실증', d: '기념행사, 박람회 부스, 포럼부터 외국인 대상 지역 관광 실증까지 운영합니다. 의전, 안전, 정산 증빙을 공공 용역 기준에 맞춥니다.', tags: ['기념행사', '박람회 부스', '포럼', '로컬 투어'], ref: '인천 어린이날 2.5만 명 · 서울국제관광전 최우수 부스운영상 · 한국관광공사 Better里 3년' },
+      { k: '대학 · 앵커사업단', t: '유학생 취·창업 · 정주 프로그램', d: '해외 경진대회, 취업·창업 교육(1일 특강, 5일 부트캠프), 3일 IT 해커톤, 정주 캠프, 기업 탐방을 사업단 과제와 성과지표에 맞춰 운영합니다.', tags: ['해외 경진대회', '취·창업 교육', 'IT 해커톤', '정주 캠프', '기업 탐방'], ref: '대덕대 앵커사업단 호치민 경진대회 · 서울과기대 ANCHOR 캠프 · 경희대×아모레퍼시픽' },
+      { k: '창업 · 기업 지원기관', t: '투자 IR · 해외 판로 · 글로벌 밋업', d: '스타트업 IR 데이와 투자 포럼, 지원 기업의 해외 판로개척, 외국인 창업가 밋업을 기획부터 투자사·바이어 매칭까지 맡습니다.', tags: ['IR 데이', '투자 포럼', '해외 판로개척', '글로벌 밋업'], ref: '연세 미래 INVEST FORUM · 타슈켄트 IR · ALL SET 판로개척 · WAVE OF GSC' },
+      { k: '호텔 · 브랜드', t: '외국인 모객 · 브랜드 행사', d: '1.9만 외국인 커뮤니티와 예약 플랫폼 코잼컨으로 원하는 국적과 관심사의 참가자를 모으고, 호텔 밋업과 브랜드 체험 행사를 운영합니다.', tags: ['외국인 모객', '호텔 밋업', '브랜드 체험', '코잼컨'], ref: '서울드래곤시티 글로벌 밋업 28개국 · 인스파이어 · 아모레퍼시픽' },
     ],
     eEy: '(04) MICE End-to-End', eH: '한 번의 계약으로<br><span class="out">기획부터 아카이빙까지.</span>', eP: '창구는 하나, 책임도 하나입니다. 결과 데이터는 다음 행사 기획에 반영합니다.',
     stepWord: 'Step',
@@ -327,7 +336,7 @@ const T = {
     look: [['프로젝트 기획', '최우선', '여러 이해관계자와 예산을 조율해 하나의 행사를 끝까지 완결해 본 경험', true], ['프로그램 기획', '가점', '단일 콘텐츠의 완성도를 끌어올리는 감각, 참가자가 반응하는 장면을 만드는 힘'], ['사업 기획', '성장 시그널', '반복되고 확장되는 구조를 만들어 내려는 사고']],
     process: ['서류 접수', '실무 과제', '인터뷰', '합류'], rolesBtn: '진행 중인 공고 보기',
     prEy: '(14) 회사소개서', prH: '기르 회사소개서,<br><span class="out">13쪽으로.</span>', prP: '이메일을 남기면 바로 PDF를 내려받을 수 있습니다. 제안 검토나 내부 보고에 그대로 쓰실 수 있도록 정리했습니다.',
-    toc: ['회사 개요와 기획·운영 방식', '주요 행사 수행 실적 18건', 'MICE·포럼·투자 IR', '공공 기념행사·박람회 부스', '호텔·브랜드·대학, 관광·지역 실증', '파트너·팀·언론 보도'],
+    toc: ['회사 개요와 기획·운영 방식', '주요 행사 수행 실적 20건', 'MICE·포럼·투자 IR', '공공 기념행사·박람회 부스', '호텔·브랜드·대학, 관광·지역 실증', '파트너·팀·언론 보도'],
     pdfMeta: 'PDF · 13쪽 · 2026년 12월 기준',
     bEmail: '이메일 *', bOrg: '기관·회사명', bEmailPh: 'name@organization.com', bOrgPh: '기관 또는 회사명',
     bAgree: '<b>[필수]</b> 회사소개서 제공과 사업 문의 응대를 위한 이메일, 기관·회사명 수집·이용에 동의합니다. 수집일로부터 1년간 보관 후 파기합니다. (<a class="ul" href="/privacy.html" target="_blank" rel="noopener" style="font-weight:700">개인정보처리방침</a>)',
@@ -365,7 +374,7 @@ function chromeTop(lang, opts = {}) {
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="${t.path}" aria-label="GIRR ${en ? 'home' : '홈'}"><b>GIRR<span class="dot">/</span></b><span class="mono">${t.tagline}</span></a>
+    <a class="logo" href="${t.path}" aria-label="GIRR ${en ? 'home' : '홈'}"><b>${LOGO()}</b><span class="mono">${t.tagline}</span></a>
     <nav class="nav" id="nav" aria-label="${en ? 'Main' : '주 메뉴'}">${navHtml}<a class="btn sm pri m-cta" href="${fix('#contact')}">${t.cta} <span class="ar">→</span></a></nav>
     <div class="hdr-r">
       <div class="lang mono" role="group" aria-label="Language"><a href="/en/" ${en ? 'aria-current="true"' : ''} hreflang="en" lang="en">EN</a><a href="/" ${en ? '' : 'aria-current="true"'} hreflang="ko" lang="ko">KR</a></div>
@@ -382,7 +391,7 @@ function chromeFoot(lang, opts = {}) {
   const base = opts.base || '';
   const fix = h => (h.startsWith('#') ? base + h : h);
   return `<footer>
-  <div class="ft-big mq sg" aria-hidden="true"><div class="l slow"><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span><span style="padding-right:48px">GIRR<span class="dot">/</span> <span class="out">Global event partner</span> </span></div></div>
+  <div class="ft-big mq sg" aria-hidden="true"><div class="l slow"><span style="padding-right:48px">${LOGO()} <span class="out">Global event partner</span> </span><span style="padding-right:48px">${LOGO()} <span class="out">Global event partner</span> </span></div></div>
   <div class="wrap ft-grid">
     <div><p style="font-weight:800;font-size:18px;letter-spacing:-.02em;margin-bottom:10px">GIRR Inc. · 주식회사 기르</p><p class="mut" style="max-width:30ch">${t.ftTag}</p></div>
     <nav aria-label="Footer"><p class="mono mut" style="margin-bottom:12px">${t.ftMenu}</p><div class="ft-menu">${t.nav.map(([h, l]) => `<a class="ul" href="${fix(h)}">${l}</a>`).join('')}<a class="ul" href="${fix('#contact')}">${t.contactL}</a><a class="ul" href="${t.other.href}" lang="${en ? 'ko' : 'en'}">${t.other.label}</a></div></nav>
@@ -416,6 +425,7 @@ function render(lang) {
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="naver-site-verification" content="6086b2f69a45e16ba9d64433afea0ab64a4a8e97">
 <title>${esc(t.title)}</title>
@@ -528,12 +538,13 @@ ${chromeTop(lang)}
 </section>
 
 <section id="services" class="bb">
-  <div class="wrap sec" style="padding-bottom:56px"><p class="eyebrow mono k"><i></i>${t.sEy}</p><h2 class="h2 rv">${t.sH}</h2></div>
+  <div class="wrap sec" style="padding-bottom:56px"><p class="eyebrow mono k"><i></i>${t.sEy}</p><div class="head"><h2 class="h2 rv">${t.sH}</h2><p class="lead rv">${t.sP}</p></div></div>
   <div class="tiles">
     ${t.services.map((s, i) => `<a class="wrap tile" href="#contact">
       <div style="display:flex;justify-content:space-between;align-items:start"><span class="n sg">${pad(i + 1)}</span><span class="mono">${s.k}</span></div>
       <span class="t">${s.t}</span><span class="d">${s.d}</span>
       <ul class="mono k">${s.tags.map(x => `<li>${x}</li>`).join('')}</ul>
+      <span class="rf"><b class="mono">${t.sRef}</b>${s.ref}</span>
       <span class="ar sg" aria-hidden="true">↗</span>
     </a>`).join('')}
   </div>

@@ -27,6 +27,8 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 .cv-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.82) 62%,rgba(0,0,0,.9) 100%)}
 .cv-top{position:absolute;left:var(--P);right:var(--P);top:26px;display:flex;justify-content:space-between;color:#fff;font-size:14.7px;font-weight:600;letter-spacing:.04em}
 .cv-top .brand{font-size:24.7px;letter-spacing:-.03em}
+.brand .gl{display:block;height:19px;width:auto}.cv-top .brand .gl{height:26px}
+.bk-logo .gl{display:block;height:330px;width:auto}
 .cv-text{position:absolute;left:var(--P);right:var(--P);bottom:40px;color:#fff}
 .cv-k{font-size:17.7px;font-weight:600;opacity:.9}
 .cover h1{margin-top:12px;font-size:58.7px;font-weight:800;letter-spacing:-.04em;line-height:1.18}
@@ -90,12 +92,12 @@ h2{margin-top:8px;font-size:36.7px;font-weight:800;letter-spacing:-.035em;line-h
 /* 실적 표 */
 .ev{width:100%;border-collapse:collapse;font-size:15.2px}
 .ev th{text-align:left;font-weight:600;color:var(--mute);font-size:14.2px;padding:0 12px 7px 0;border-bottom:2px solid var(--ink)}
-.ev td{padding:0 12px 0 0;height:29px;border-bottom:1px solid var(--line)}
+.ev td{padding:0 12px 0 0;height:26.5px;border-bottom:1px solid var(--line)}
 .ev .d{white-space:nowrap;color:var(--mute);width:96px}
 .ev .nm{font-weight:700}
 .ev .g{white-space:nowrap;color:var(--acc);font-weight:700;width:120px}
 .ev tr.gs td{border-top:2px solid var(--ink)}
-.ev .c{color:var(--mute);width:200px}
+.ev .c{color:var(--mute);width:230px}
 .ev .r{text-align:right;padding-right:0;font-weight:800;white-space:nowrap;width:70px}
 
 /* 파트너 */

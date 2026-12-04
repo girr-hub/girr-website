@@ -18,7 +18,7 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:20;background:var(--k);color:var(--w);border-bottom:1px solid rgba(255,255,255,.12)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{font-family:var(--f-display);font-weight:900;font-style:italic;font-size:calc(26px + 3px);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.logo img{display:block;height:24px;width:auto}
 .logo small{order:3;font-family:var(--f-body);font-style:normal;font-weight:500;font-size:calc(13px + 3px);color:#A3A3A3;letter-spacing:0}
 .nav a.back{font-size:calc(14px + 3px);color:#CFCFCF;text-decoration:none}
 .nav a.back:hover{color:#fff}
