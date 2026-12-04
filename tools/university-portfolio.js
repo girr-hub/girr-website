@@ -33,7 +33,7 @@ function logoTile(key, name) {
   return `<span class="lg"><img src="${logoSrc(key)}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" alt="${name}"></span>`;
 }
 
-const TOTAL = 11;
+const TOTAL = 13;
 const uimg = k => 'file://' + path.join(ROOT, `static/img/univ/${k}.jpg`);
 const page = (no, label, body, cls = '') => `<section class="pg ${cls}">
   <header class="pg-top"><span class="brand">GIRR<span class="acc">/</span></span><span class="lab">${label}</span></header>
@@ -185,8 +185,59 @@ pages.push(page(9, '제안 가능한 프로그램', `
   <div class="progs">${PROGRAMS.map(([k, n, d, r]) => `<div><p class="pk">${k}</p><div><h3>${n}</h3><p>${d}</p><p class="ref">수행 경험 · ${r}</p></div></div>`).join('')}</div>
 `, 'progpg'));
 
+// 10 취업·창업 교육 · 부트캠프 · 해커톤
+const FORMATS = [
+  ['1 DAY', '데일리 특강 · 워크숍', '3~6시간', [
+    ['특강', '취업 또는 창업 주제 핵심 강의'],
+    ['실습', '이력서 초안, 사업 아이디어 시트 작성'],
+    ['상담', '1:1 개별 상담, 다음 단계 안내']],
+    '이력서 초안 · 아이디어 시트 · 만족도 조사',
+    '서울과기대 강릉 프로그램 취업 특강(대표 직접 강연) · 단국대 창업지원단 교양 강의'],
+  ['1 WEEK', '5일 부트캠프', '취업 트랙 · 창업 트랙', [
+    ['1일차', '역량 진단, 팀 빌딩'],
+    ['2~3일차', '취업: 한국형 이력서·면접 / 창업: 고객 검증·비즈니스 모델'],
+    ['4일차', '기업 탐방, 현직자·창업가 멘토링'],
+    ['5일차', '모의면접 또는 데모데이, 수료식']],
+    '포트폴리오 · 피치덱 · 수료증 · 사전·사후 역량 진단',
+    '용산·노원여성인력개발센터 AI·콘텐츠 마케팅 전문교육과정 강의 · 경희대×아모레퍼시픽 워크숍'],
+  ['3 DAYS', 'IT 해커톤', '유학생·내국인 혼합 팀', [
+    ['1일차', '기업·지역 과제 발표, 문제 정의, 팀 빌딩'],
+    ['2일차', '개발 집중, 기획·디자인·개발 멘토링'],
+    ['3일차', '데모·심사·시상, 투자사·기업 연결']],
+    'MVP 프로토타입 · 발표 자료 · 심사 결과',
+    '연세대·고려대 연합 해커톤 기획·운영(MICE 팀장) · 풀스택 개발 팀장 기술 멘토링'],
+];
+pages.push(page(10, '취업·창업 교육 프로그램', `
+  ${head('교육 프로그램', '취업 교육, 창업 교육,<br>하루부터 일주일까지 맡습니다', '1일 특강부터 5일 부트캠프, 3일 IT 해커톤까지 사업단 일정과 예산에 맞춰 운영합니다. 교육 기획, 강사 섭외, 모객, 장소·숙박, 결과 보고까지 기르가 진행합니다.')}
+  <div class="fmt">${FORMATS.map(([en, n, sub, rows, out, ref]) => `<div>
+    <p class="fe">${en}</p><h3>${n}</h3><p class="fs">${sub}</p>
+    <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <p class="fo"><b>결과물</b>${out}</p>
+    <p class="fr"><b>수행 근거</b>${ref}</p>
+  </div>`).join('')}</div>
+  <div class="trk">
+    <div><b>취업 교육</b><span>한국 취업 시장과 비자(E-7 등) 이해 · 한국형 이력서·자기소개서 · 모의면접 · 기업 탐방 · 채용 연계</span></div>
+    <div><b>창업 교육</b><span>아이디어 검증 · 비즈니스 모델 · AI 활용 마케팅 · 피칭·IR · 창업비자(D-8-4)·OASIS 안내</span></div>
+  </div>
+`, 'edupg'));
+
+// 11 사업단 기대효과
+const EFFECTS = [
+  ['01', '성과지표 증빙이 바로 나옵니다', '참여 인원, 출석·수료율, 만족도, 사전·사후 역량 변화, 취·창업 연계 건수를 정리한 결과보고서를 드립니다. 연차 평가 자료로 바로 쓸 수 있습니다.'],
+  ['02', '유학생 취업·정주 성과로 이어집니다', '교육에서 끝나지 않고 기업 탐방, 현직자 멘토링, 채용 연계까지 이어집니다. 앵커사업단의 지역 취업·정주 과제에 직접 연결됩니다.'],
+  ['03', '창업 파이프라인이 생깁니다', '부트캠프와 해커톤에서 나온 팀을 창업동아리, 예비창업 지원, IR 데이로 연결합니다. Born Global 창업 기업 발굴의 첫 단계가 됩니다.'],
+  ['04', '지역 기업과의 산학 연결', '지역 기업이 해커톤 과제를 내고, 멘토와 심사위원으로 참여하고, 탐방 현장을 엽니다. 기업 참여가 산학협력 실적으로 남습니다.'],
+  ['05', '담당자 행정 부담이 줄어듭니다', '강사 섭외, 모객, 장소·숙박·버스·보험, 정산 증빙, 결과 보고를 한 번의 계약으로 맡깁니다. 담당자는 성과 관리에만 집중하면 됩니다.'],
+  ['06', '대학 홍보와 유학생 유치', '현장 사진·영상과 다국어 SNS 콘텐츠를 함께 제작합니다. 기르 프로그램이 MBC 「오늘N」에 방영된 것처럼 대외 홍보 소재로도 쓰입니다.'],
+];
+pages.push(page(11, '사업단 기대효과', `
+  ${head('기대효과', '사업단이 얻는 것은<br>행사가 아니라 성과입니다', '취업 교육, 창업 교육, 해커톤을 기르와 함께 운영하면 사업단 과제와 평가 지표에 바로 연결되는 결과가 남습니다.')}
+  <div class="eff">${EFFECTS.map(([n, h, d]) => `<div><p class="pn">${n}</p><h3>${h}</h3><p>${d}</p></div>`).join('')}</div>
+  <div class="need"><b>결과 보고 패키지</b><span>참가자 명단·출석부 · 사전·사후 설문과 분석 · 사진·영상 기록 · 성과 요약 보고서 · 정산 증빙 서류</span></div>
+`, 'effpg'));
+
 // 09 운영 역량
-pages.push(page(10, '기르의 운영 역량', `
+pages.push(page(12, '기르의 운영 역량', `
   ${head('운영 역량', '외국인 학생을 모으고,<br>끝까지 몰입하게 만듭니다', t.tmP)}
   <div class="caps">
     <div><p class="n">1.9<small>만</small></p><p class="nt">외국인 커뮤니티</p><p class="ns">자체 채널 기반 타깃 모객</p></div>
@@ -261,6 +312,23 @@ const extra = `
 .flow{margin-top:8px;padding:16px 20px;background:var(--soft);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .flow b{display:block;color:var(--acc);font-size:15px}.flow span{font-size:14.5px;color:var(--mute)}
 .progpg .hd{margin-bottom:16px}
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:2px solid var(--ink)}
+.fmt>div{padding:12px 0 0;display:flex;flex-direction:column}
+.fe{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--acc);letter-spacing:.04em}
+.fmt h3{font-size:21px;font-weight:800;margin-top:2px}
+.fs{font-size:14px;color:var(--mute);margin-top:1px}
+.fmt dl{margin-top:9px;border-top:1px solid var(--line)}
+.fmt dl>div{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.2px;line-height:1.5}
+.fmt dt{font-weight:700}.fmt dd{color:var(--mute)}
+.fo,.fr{font-size:13.6px;line-height:1.5;margin-top:8px}.fo b,.fr b{display:block;font-size:12.6px;color:var(--acc);font-weight:700}
+.fr{color:var(--mute)}
+.trk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.trk>div{background:var(--soft);padding:11px 16px;font-size:14.4px;line-height:1.55}
+.trk b{display:block;font-size:15.5px;font-weight:800;color:var(--acc)}
+.eff{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;border-top:2px solid var(--ink)}
+.eff>div{padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.eff h3{font-size:18.5px;font-weight:800;margin-top:2px}
+.eff p:last-child{font-size:14.6px;color:var(--mute);line-height:1.6;margin-top:4px}
 .progs{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;border-top:2px solid var(--ink)}
 .progs>div{display:grid;grid-template-columns:40px 1fr;padding:11px 0 12px;border-bottom:1px solid var(--line)}
 .pk{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;color:var(--acc);line-height:1.1}
