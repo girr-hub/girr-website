@@ -49,6 +49,16 @@ const LINKS = {
     'https://www.sukbakmagazine.com/news/articleView.html?idxno=69945',
   ],
 };
+// 검색엔진용 회사 정보(홈·인사이트 공통). 이름·로고·채널을 한곳에서 관리해 '기르' 브랜드 신호를 통일한다.
+const ORG = {
+  '@type': 'Organization', '@id': SITE + '/#organization', name: '주식회사 기르', alternateName: ['기르', 'GIRR', '기르 GIRR', 'GIRR Inc.', 'Girr'],
+  url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/img/girr-logo-512.png', width: 512, height: 512 }, image: SITE + '/og.jpg', email: 'girr.official@gmail.com',
+  description: '함성과 박수가 가득한 울림있는 글로벌 행사 파트너. MICE·공공행사 운영, 외국인 모객, 지역 연계 로컬 투어.',
+  address: { '@type': 'PostalAddress', streetAddress: '테헤란로114길 20, 6층', addressLocality: '강남구', addressRegion: '서울특별시', addressCountry: 'KR' },
+  foundingDate: '2025-08-05', founder: { '@type': 'Person', name: '이미현', alternateName: ['Lee Mihyun', 'Sophia Lee'] },
+  sameAs: [LINKS.instagram, 'https://www.tiktok.com/@girr.official', LINKS.kogemcon],
+};
+
 
 // 행사 실적 (공통 데이터)
 const EVENTS = [
@@ -419,15 +429,8 @@ function render(lang) {
   EVENTS.forEach(e => { counts[e.cat] = (counts[e.cat] || 0) + 1; });
   const marq = t.marquee.map((w, i) => (i % 2 ? `<span class="out">${w}</span>` : w) + ' <span class="dot">■</span> ').join('');
   const navHtml = t.nav.map(([h, l]) => `<a class="ul" href="${h}">${l}</a>`).join('');
-  const orgLd = {
-    '@context': 'https://schema.org', '@type': 'Organization', name: '주식회사 기르', alternateName: ['기르', 'GIRR', 'GIRR Inc.', 'Girr'],
-    url: SITE + '/', logo: SITE + '/og.jpg', email: 'girr.official@gmail.com',
-    description: en ? 'Global event partner in Seoul: MICE and public events, international audience recruitment, multilingual operations and regional local tours.' : '함성과 박수가 가득한 울림있는 글로벌 행사 파트너. MICE·공공행사 운영, 외국인 모객, 지역 연계 로컬 투어.',
-    address: { '@type': 'PostalAddress', streetAddress: '테헤란로114길 20, 6층', addressLocality: '강남구', addressRegion: '서울특별시', addressCountry: 'KR' },
-    foundingDate: '2025-08-05', founder: { '@type': 'Person', name: '이미현', alternateName: 'Lee Mihyun' },
-    sameAs: [LINKS.instagram, 'https://www.tiktok.com/@girr.official', LINKS.kogemcon],
-  };
-  const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: en ? 'GIRR' : '기르', alternateName: ['기르', 'GIRR', '기르 GIRR', '주식회사 기르'], url: SITE + '/', inLanguage: en ? 'en' : 'ko' };
+  const orgLd = { '@context': 'https://schema.org', ...ORG, description: en ? 'Global event partner in Seoul: MICE and public events, international audience recruitment, multilingual operations and regional local tours.' : ORG.description };
+  const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', publisher: { '@id': SITE + '/#organization' }, name: en ? 'GIRR' : '기르', alternateName: ['기르', 'GIRR', '기르 GIRR', '주식회사 기르'], url: SITE + '/', inLanguage: en ? 'en' : 'ko' };
 
   return renumber(`<!doctype html>
 <html lang="${t.lang}">
@@ -447,7 +450,7 @@ function render(lang) {
 <meta name="keywords" content="기르, 주식회사 기르, GIRR, GIRR Inc., global event, MICE Korea, 글로벌 행사, MICE, 행사 대행, 외국인 모객, 외국인 행사, 로컬 투어, 코잼컨, KOGEMCON">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="GIRR 기르">
+<meta property="og:site_name" content="기르 GIRR">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
@@ -473,7 +476,7 @@ ${chromeTop(lang)}
 <section id="top" class="hero grid-bg">
   <div class="wrap hero-l">
     <p class="eyebrow mono k"><i></i>${t.eyebrow}</p>
-    <h1><span class="flip"><span>${t.h1[0]}</span></span><br><span class="flip f2"><span class="out">${t.h1[1]}</span></span><br><span class="flip f3"><span class="acc">${t.h1[2]}</span></span><span class="caret" aria-hidden="true"></span></h1>
+    <h1><span class="sr">${en ? 'GIRR (기르) — ' : '기르 GIRR — '}</span><span class="flip"><span>${t.h1[0]}</span></span><br><span class="flip f2"><span class="out">${t.h1[1]}</span></span><br><span class="flip f3"><span class="acc">${t.h1[2]}</span></span><span class="caret" aria-hidden="true"></span></h1>
     <p class="hero-p">${t.heroP}</p>
     <div class="hero-ctas">
       <a class="btn pri" href="#contact">${t.cta} <span class="ar">→</span></a>
@@ -652,4 +655,4 @@ ${chromeFoot(lang)}
 
 function renumber(html) { let n = 0; return html.replace(/(<p class="eyebrow[^"]*"><i><\/i>)\(\d+\) /g, (m, a) => `${a}(${String(n++).padStart(2, '0')}) `); }
 
-module.exports = { render, chromeTop, chromeFoot, T, IMG, EVENTS };
+module.exports = { ORG, render, chromeTop, chromeFoot, T, IMG, EVENTS };
