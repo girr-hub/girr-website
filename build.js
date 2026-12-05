@@ -229,7 +229,7 @@ ${HOME.chromeFoot('ko', { base: '/' })}
 </body>
 </html>`;
 }
-const orgLd = { '@type': 'Organization', name: '주식회사 기르', alternateName: ['기르', 'GIRR'], url: SITE + '/', logo: SITE + '/og.jpg' };
+const orgLd = require('./home/render.js').ORG;
 const authorLd = { '@type': 'Person', name: '이미현', alternateName: 'Sophia Lee', jobTitle: '대표이사', worksFor: orgLd, url: AUTHOR.url };
 
 function row(p, lead = false) {
@@ -343,6 +343,8 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(u => `  <url><loc>${u.loc}</loc>${u.mod ? `<lastmod>${u.mod}</lastmod>` : ''}<priority>${u.pri}</priority></url>`).join('\n')}
 </urlset>
 `);
+// Cloudflare Pages 로 빌드될 때 *.pages.dev 주소가 www.girr.co.kr 과 중복 색인되지 않게 막는다 (Netlify 빌드에는 영향 없음)
+if (process.env.CF_PAGES) fs.appendFileSync(path.join(OUT, '_headers'), '\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
 write('robots.txt', IS_PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /apply.html\nDisallow: /files/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`빌드 완료: 글 ${posts.length}편${IS_PREVIEW ? ' (미리보기: 초안 포함)' : ''} → dist/`);
