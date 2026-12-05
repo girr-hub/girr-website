@@ -482,7 +482,7 @@ ${chromeTop(lang)}
     </div>
   </div>
   <div class="hero-r">
-    <figure class="wipe">${pic('hero', t.heroAlt, { sizes: '(max-width: 900px) 100vw, 40vw', eager: true })}<video class="reel" src="/media/hero-reel-${t.lang}.mp4" poster="/img/home/hero-800.webp" autoplay muted loop playsinline preload="auto" aria-label="${t.reelAlt}"></video></figure>
+    <figure class="wipe">${pic('hero', t.heroAlt, { sizes: '(max-width: 900px) 100vw, 58vw', eager: true })}<video class="reel" src="/media/hero-reel-${t.lang}.mp4" poster="/img/home/hero-1600.webp" autoplay muted loop playsinline preload="auto" aria-label="${t.reelAlt}"></video></figure>
     <div class="tag"><span class="mono">${t.featured}</span><b>${t.featuredT}</b></div>
     <div class="badge" aria-hidden="true">
       <svg class="spin" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#2F5BFF"/><text><textPath href="#circ">GLOBAL EVENT PARTNER • SINCE 2025 • SEOUL •</textPath></text></svg>
