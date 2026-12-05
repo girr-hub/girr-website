@@ -82,7 +82,7 @@ const T = {
     skip: 'Skip to content',
     top: 'Now planning the 2027 season — public, hotel & brand events', kst: 'Seoul · KST',
     tagline: 'Global event partner',
-    nav: [['#work', 'Work'], ['#services', 'Services'], ['#strengths', 'Strengths'], ['#about', 'About'], ['/insights/', 'Insights'], ['/careers.html', 'Careers']],
+    nav: [['#cases', 'Work'], ['#services', 'Services'], ['#about', 'Team'], ['#media', 'Press'], ['/insights/', 'Insights'], ['/careers.html', 'Careers']],
     menu: 'Menu', cta: 'Start a project',
     eyebrow: 'MICE &amp; global events · Seoul, since 2025',
     h1: ['Cheers.', 'Applause.', 'Resonance'],
@@ -93,7 +93,7 @@ const T = {
     featured: 'Highlights', featuredT: 'Event highlights · 2025–2026', reelAlt: 'Montage of GIRR forums, public festivals, expo booths, global meetups and university programs',
     heroAlt: 'International participants at the WAVE OF GSC Global Meetup with Tyler Rasch',
     marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
-    numEy: '(00) GIRR in numbers', numH: 'Fifteen months.<br><span class="out">No pause.</span>',
+    numEy: '(00) GIRR in numbers', numH: '', numStmt: 'In its first year GIRR ran 120 events — public festivals, university competitions, investor forums — and filled every room with a 19K-strong international community.', caseEy: '(00) Case files', caseH: 'Rooms we<br>filled<span class="dot">.</span>', evMore: 'Show all 20', evLess: 'Show fewer', meMore: 'More press', meLess: 'Show fewer',
     numP: 'Since incorporating in August 2025 we have run public ceremonies, expos, forums, global meetups and regional tour pilots back to back.',
     stats: [
       { k: 'Events', n: 120, u: '', t: 'Events delivered', s: '2025–2026, in one year', h: 120, a: true },
@@ -226,7 +226,7 @@ const T = {
     skip: '본문 바로가기',
     top: '2027 시즌 행사를 준비하고 있습니다 — 공공·호텔·브랜드 행사', kst: 'Seoul · KST',
     tagline: '글로벌 행사 파트너',
-    nav: [['#work', '레퍼런스'], ['#services', '사업'], ['#strengths', '강점'], ['#about', '회사소개'], ['/insights/', '인사이트'], ['/careers.html', '채용']],
+    nav: [['#cases', '레퍼런스'], ['#services', '사업'], ['#about', '팀 · 대표'], ['#media', '언론'], ['/insights/', '인사이트'], ['/careers.html', '채용']],
     menu: '메뉴', cta: '행사 문의',
     eyebrow: 'MICE · 글로벌 행사 · 서울, 2025년부터',
     h1: ['함성과', '박수가 가득한', '울림'],
@@ -237,7 +237,7 @@ const T = {
     featured: 'Highlights', featuredT: '주요 행사 하이라이트 · 2025–2026', reelAlt: '기르가 운영한 포럼, 공공 축제, 박람회 부스, 글로벌 밋업, 대학 프로그램 현장 사진 모음',
     heroAlt: '타일러 라쉬와 함께한 WAVE OF GSC 글로벌 밋업의 외국인 참가자들',
     marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
-    numEy: '(00) 숫자로 보는 기르', numH: '15개월,<br><span class="out">쉬지 않았습니다.</span>',
+    numEy: '(00) 숫자로 보는 기르', numH: '', numStmt: '기르는 첫 1년 동안 120번의 행사를 맡았습니다. 공공 축제부터 대학 경진대회, 투자 포럼까지 1.9만 명의 외국인 커뮤니티와 함께 현장을 채웁니다.', caseEy: '(00) 대표 사례', caseH: '현장이<br>증명합니다<span class="dot">.</span>', evMore: '전체 20건 보기', evLess: '접기', meMore: '기사 더 보기', meLess: '접기',
     numP: '2025년 8월 법인 설립 이후 공공 기념행사, 박람회, 포럼, 글로벌 밋업, 지역 실증 투어를 쉬지 않고 운영해 왔습니다.',
     stats: [
       { k: 'Events', n: 120, u: '회', t: '누적 행사 수행', s: '2025~2026년, 1년 기준', h: 120, a: true },
@@ -245,7 +245,7 @@ const T = {
       { k: 'Community', n: 19, u: 'K', t: '인스타그램 팔로워', s: '재한 외국인 중심 자체 커뮤니티', h: 96 },
       { k: 'Reach', n: 28, u: '개국', t: '밋업 참가자 국적', s: '서울드래곤시티 글로벌 밋업 기준', h: 76 },
     ],
-    workEy: '(01) 주요 행사 수행 사례', workH: '규모는 달라도<br>기준은 같습니다<span class="dot">.</span>',
+    workEy: '(01) 주요 행사 수행 실적', workH: '규모는 달라도<br>기준은 같습니다<span class="dot">.</span>',
     filters: [['all', '전체'], ['gov', '공공기관·지자체'], ['univ', '대학·앵커사업단'], ['startup', '창업·기업 지원기관'], ['biz', '호텔·브랜드']],
     filterLabel: '행사 분류',
     cols: ['No.', '일시', '행사명', '주최·발주', '규모'], pax: '명', coUnit: '개사',
@@ -429,11 +429,12 @@ function render(lang) {
   };
   const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: en ? 'GIRR' : '기르', alternateName: ['기르', 'GIRR', '기르 GIRR', '주식회사 기르'], url: SITE + '/', inLanguage: en ? 'en' : 'ko' };
 
-  return `<!doctype html>
+  return renumber(`<!doctype html>
 <html lang="${t.lang}">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("tw")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="naver-site-verification" content="6086b2f69a45e16ba9d64433afea0ab64a4a8e97">
 <title>${esc(t.title)}</title>
@@ -493,14 +494,9 @@ ${chromeTop(lang)}
   </div>
 </section>
 
-<section class="dk marq mq sg bb" aria-label="${en ? 'What we do' : '행사 분야'}">
-  <div class="l"><span style="padding-right:44px">${marq}</span><span aria-hidden="true" style="padding-right:44px">${marq}</span></div>
-</section>
-
 <section id="numbers" class="bb">
   <div class="wrap head" style="padding-top:clamp(72px,8vw,104px)">
-    <div><p class="eyebrow mono k"><i></i>${t.numEy}</p><h2 class="h2 rv">${t.numH}</h2></div>
-    <p class="lead rv">${t.numP}</p>
+    <div style="flex:1 1 100%"><p class="eyebrow mono k"><i></i>${t.numEy}</p><p class="stmt" data-stmt>${t.numStmt.split(' ').map(w => `<span>${w}</span>`).join(' ')}</p></div>
   </div>
   <div class="stats">
     ${t.stats.map((s, i) => `<div class="wrap stat">
@@ -511,37 +507,14 @@ ${chromeTop(lang)}
   </div>
 </section>
 
-<section id="work" class="wrap sec bb">
-  <p class="eyebrow mono k"><i></i>${t.workEy}</p>
-  <div class="head">
-    <h2 class="h2 rv">${t.workH}</h2>
-    <div class="chips" role="group" aria-label="${t.filterLabel}">
-      ${t.filters.map(([id, l], i) => `<button class="chip" type="button" data-filter="${id}" aria-pressed="${i === 0}">${l} <sup>${pad(counts[id])}</sup></button>`).join('')}
-    </div>
-  </div>
-  <div class="tbl" id="events">
-    <div class="th mono" aria-hidden="true"><span class="c-no">${t.cols[0]}</span><span class="c-date">${t.cols[1]}</span><span class="c-name" style="font-size:12px">${t.cols[2]}</span><span class="c-cl">${t.cols[3]}</span><span class="c-sc" style="font-size:12px">${t.cols[4]}</span><span class="c-go" style="opacity:1"></span></div>
-    ${EVENTS.map((e, i) => `<div class="tr" data-cat="${e.cat}">
-      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale ? `${e.scale}<span class="mono">${e.unit === 'co' ? t.coUnit : t.pax}</span>` : '<span class="mut">—</span>'}</span><span class="c-go sg" aria-hidden="true">→</span>
-      ${e.img ? pic(e.img, '', { sizes: '220px', cls: 'thumb' }) : ''}
-    </div>`).join('')}
-  </div>
-  <div class="head" style="margin-top:96px"><p class="eyebrow mono"><i></i>${t.casesEy}</p><a class="ul sg" href="#contact" style="font-weight:700;font-size:16px">${t.allEvents}</a></div>
+<section id="cases" class="wrap sec bb">
+  <p class="eyebrow mono k"><i></i>${t.caseEy}</p>
+  <div class="head"><h2 class="h2 rv">${t.caseH}</h2><a class="ul sg" href="#contact" style="font-weight:700;font-size:17px">${t.allEvents}</a></div>
   <div class="cards">
     ${t.cases.map((c, i) => `<article class="card">
       <div class="im">${pic(c.img, c.alt, { sizes: '(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw' })}<span class="big sg${c.a ? ' a' : ''}">${c.big}</span><span class="no mono">${pad(i + 1)} / ${pad(t.cases.length)}</span></div>
       <div class="bd"><p class="k mono k">${c.k}</p><h3>${c.n}</h3><p class="sub">${c.s}</p><div class="ft"><p>${c.f}</p><span class="cor sg" aria-hidden="true">↗</span></div></div>
     </article>`).join('')}
-  </div>
-</section>
-
-<section class="dk sec bb" aria-labelledby="partners-h">
-  <div class="wrap head">
-    <div><p class="eyebrow mono k"><i></i>${t.pEy}</p><h2 class="h2 rv" id="partners-h">${t.pH}</h2></div>
-    <p class="lead rv">${t.pP}</p>
-  </div>
-  <div style="margin-top:64px;border-top:1px solid var(--dk-line)">
-    ${t.partners.map(([g, n, list], i) => { const set = []; while (set.length < 10) set.push(...list); const run = (hide) => `<span class="lg-run"${hide ? ' aria-hidden="true"' : ''}>${set.map(([k, name], j) => logo(k, name, hide || j >= list.length)).join('')}</span>`; return `<div class="prow mq"><div class="wrap lab mono k"><span>${g}</span><b>${n}</b></div><div class="belt"><div class="${i % 2 ? 'r' : 'l'}">${run(false)}${run(true)}</div></div></div>`; }).join('')}
   </div>
 </section>
 
@@ -558,90 +531,35 @@ ${chromeTop(lang)}
   </div>
 </section>
 
-<section class="wrap sec bb">
-  <p class="eyebrow mono k"><i></i>${t.eEy}</p>
-  <div class="head"><h2 class="h2 rv">${t.eH}</h2><p class="lead rv">${t.eP}</p></div>
-  <ol class="steps" style="list-style:none;padding:0">
-    ${t.steps.map(([b, d], i) => `<li class="step"><div style="display:flex;justify-content:space-between"><span class="mono mut">${t.stepWord} ${pad(i + 1)}</span><span class="sg${i === 3 ? ' acc' : ''}" aria-hidden="true">→</span></div><span class="n sg${i === 3 ? ' acc' : ''}">${pad(i + 1)}</span><b>${b}</b><span class="d">${d}</span></li>`).join('')}
-  </ol>
-  <div class="track" aria-hidden="true"><i class="barx vt"></i></div>
-  <p class="mono k" style="margin:16px 0 0;display:flex;gap:10px;align-items:center"><span class="sg acc" style="font-size:18px">↻</span>${t.loop}</p>
-  <div class="ops">${t.ops.map(([h, p], i) => `<div><p class="mono acc" style="margin:0">${'ABC'[i]}</p><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
-</section>
-
-<section class="split bb">
-  <div class="wrap main sec" style="border-right:2px solid var(--ink)">
-    <p class="eyebrow mono k"><i></i>${t.rEy}</p>
-    <h2 class="h2 rv" style="font-size:clamp(34px,4.4vw,66px)">${t.rH}</h2>
-    <div class="boxes" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:56px">
-      ${t.rel.map(([g, v, l, a]) => `<div><p class="mono k mut" style="margin:0">${g}</p><p class="v sg${a ? ' acc' : ''}">${v}</p><p class="t">${l}</p></div>`).join('')}
-    </div>
-    <p class="mut" style="margin:18px 0 0;font-size:13px">${t.rNote}</p>
-  </div>
-  <figure class="side-photo zoomable">${pic('danyang', t.rAlt, { sizes: '(max-width: 900px) 100vw, 40vw' })}<figcaption class="mono k">${t.rCap}</figcaption></figure>
-</section>
-
-<section id="strengths" class="wrap sec bb">
-  <p class="eyebrow mono k"><i></i>${t.dEy}</p>
-  <h2 class="h2 rv">${t.dH}</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:48px;margin-top:64px">
-    <div class="cmp-wrap">
-      <table class="cmp">
-        <caption class="mono k">${t.cmpCap}</caption>
-        <thead><tr class="mono k"><th scope="col">${t.cmpCols[0]}</th><th scope="col" style="width:150px">${t.cmpCols[1]}</th><th scope="col" class="g">${t.cmpCols[2]}</th></tr></thead>
-        <tbody>${t.cmp.map(([k, a]) => `<tr><th scope="row">${k}</th><td><span class="mono k">${a}</span></td><td class="g"><svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="${t.yes}"><circle cx="11" cy="11" r="10" fill="#2F5BFF"/><path d="M6.5 11.2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"/></svg></td></tr>`).join('')}</tbody>
-      </table>
-    </div>
-    <div class="safety">
-      <div class="hd"><p class="mono mut" style="margin:0">${t.safeK}</p><p class="big sg"><span class="count" style="--num:100"></span><span class="acc">%</span></p><p style="margin:14px 0 0;font-size:19px;font-weight:800;letter-spacing:-.02em">${t.safeT}</p></div>
-      ${t.safety.map(([b, s], i) => `<div class="it"><span class="mono acc" style="padding-top:3px">${pad(i + 1)}</span><p><b>${b}</b><small>${s}</small></p></div>`).join('')}
+<section id="work" class="wrap sec bb">
+  <p class="eyebrow mono k"><i></i>${t.workEy}</p>
+  <div class="head">
+    <h2 class="h2 rv">${t.workH}</h2>
+    <div class="chips" role="group" aria-label="${t.filterLabel}">
+      ${t.filters.map(([id, l], i) => `<button class="chip" type="button" data-filter="${id}" aria-pressed="${i === 0}">${l} <sup>${pad(counts[id])}</sup></button>`).join('')}
     </div>
   </div>
+  <div class="tbl" id="events">
+    <div class="th mono" aria-hidden="true"><span class="c-no">${t.cols[0]}</span><span class="c-date">${t.cols[1]}</span><span class="c-name" style="font-size:12px">${t.cols[2]}</span><span class="c-cl">${t.cols[3]}</span><span class="c-sc" style="font-size:12px">${t.cols[4]}</span><span class="c-go" style="opacity:1"></span></div>
+    ${EVENTS.map((e, i) => `<div class="tr${i >= 8 ? ' x' : ''}" data-cat="${e.cat}">
+      <span class="c-no mono">${pad(i + 1)}</span><span class="c-date sg">${e.date}</span><span class="c-name">${t.ev[i][0]}</span><span class="c-cl">${t.ev[i][1]}</span><span class="c-sc sg">${e.scale ? `${e.scale}<span class="mono">${e.unit === 'co' ? t.coUnit : t.pax}</span>` : '<span class="mut">—</span>'}</span><span class="c-go sg" aria-hidden="true">→</span>
+      ${e.img ? pic(e.img, '', { sizes: '220px', cls: 'thumb' }) : ''}
+    </div>`).join('')}
+  </div>
+  <div class="more-row"><button class="btn" type="button" id="ev-more">${t.evMore} <span class="ar">↓</span></button></div>
 </section>
 
-<section class="dk sec bb">
-  <div class="wrap">
-    <p class="eyebrow mono k"><i></i>${t.cEy}</p>
-    <h2 class="h2 rv">${t.cH}</h2>
-    <p class="lead rv" style="margin-top:24px;max-width:46ch">${t.cP}</p>
+<section class="dk sec bb" aria-labelledby="partners-h">
+  <div class="wrap head">
+    <div><p class="eyebrow mono k"><i></i>${t.pEy}</p><h2 class="h2 rv" id="partners-h">${t.pH}</h2></div>
+    <p class="lead rv">${t.pP}</p>
   </div>
-  <div class="wrap chs">
-    <article class="ch">
-      <div class="hd"><span class="mono">${t.ig.k}</span><span class="mono mut">${t.ig.h}</span></div>
-      <div class="body"><div class="shot">${pic('instagram', t.ig.alt, { sizes: '132px' })}</div><div class="figs">${t.ig.figs.map(([v, l]) => `<div><p class="sg">${v}</p><p class="mono k">${l}</p></div>`).join('')}</div></div>
-      <p class="desc">${t.ig.d}</p>
-      <div class="cta"><a class="btn inv sm" href="${LINKS.instagram}" target="_blank" rel="noopener">${t.ig.b} <span class="ar">↗</span></a></div>
-    </article>
-    <article class="ch">
-      <div class="hd"><span class="mono">${t.kg.k}</span><span class="mono k mut">${t.kg.h}</span></div>
-      <div class="body"><div class="shot">${pic('kogemcon', t.kg.alt, { sizes: '132px' })}</div><div class="tags mono">${t.kg.tags.map((x, i) => `<span${i === 5 ? ' class="a"' : ''}>${x}</span>`).join('')}</div></div>
-      <p class="desc">${t.kg.d}</p>
-      <div class="cta"><a class="btn inv sm" href="${LINKS.kogemcon}" target="_blank" rel="noopener">${t.kg.b} <span class="ar">↗</span></a></div>
-    </article>
+  <div style="margin-top:64px;border-top:1px solid var(--dk-line)">
+    ${t.partners.map(([g, n, list], i) => { const set = []; while (set.length < 10) set.push(...list); const run = (hide) => `<span class="lg-run"${hide ? ' aria-hidden="true"' : ''}>${set.map(([k, name], j) => logo(k, name, hide || j >= list.length)).join('')}</span>`; return `<div class="prow mq"><div class="wrap lab mono k"><span>${g}</span><b>${n}</b></div><div class="belt"><div class="${i % 2 ? 'r' : 'l'}">${run(false)}${run(true)}</div></div></div>`; }).join('')}
   </div>
 </section>
 
-<section id="tour" class="wrap sec bb">
-  <p class="eyebrow mono k"><i></i>${t.tEy}</p>
-  <h2 class="h2 rv">${t.tH}</h2>
-  <p class="lead rv" style="margin-top:28px;max-width:60ch">${t.tP}</p>
-  <div class="timeline"><ol>${t.regions.map(([n, y, c]) => `<li><i class="${c}"></i><b class="sg">${n}</b><span class="mono k">${y}</span></li>`).join('')}</ol></div>
-  <div class="boxes" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:64px">
-    ${t.tStats.map(([v, l]) => `<div style="padding:26px 24px"><p class="sg" style="margin:0;font-size:52px;font-weight:700;letter-spacing:-.05em;line-height:1">${v}</p><p class="mut" style="margin:10px 0 0;font-size:14px;line-height:1.45">${l}</p></div>`).join('')}
-  </div>
-  <div class="tours">
-    ${t.tours.map(([k, c, n, s, alt]) => `<figure class="zoomable"><div class="im">${pic(k, alt, { sizes: '(max-width: 700px) 100vw, 25vw' })}<span class="mono">${c}</span></div><figcaption><b>${n}</b><span>${s}</span></figcaption></figure>`).join('')}
-  </div>
-</section>
-
-<section id="about" class="dk bb">
-  <div class="wrap sec" style="padding-bottom:56px"><p class="eyebrow mono k"><i></i>${t.mEy}</p><h2 class="h2 rv">${t.mH}</h2></div>
-  <div style="border-top:1px solid var(--dk-line)">
-    ${t.mission.map(([w, d], i) => `<div class="wrap mrow"><span class="mono">(${['i', 'ii', 'iii', 'iv'][i]})</span><b>${w}</b><span>${d}</span></div>`).join('')}
-  </div>
-</section>
-
-<section class="split bb">
+<section id="about" class="split bb">
   <div class="wrap sec" style="flex:1 1 420px;border-right:2px solid var(--ink)">
     <p class="eyebrow mono k"><i></i>${t.coEy}</p>
     <h2 class="h2 rv" style="font-size:clamp(32px,3.6vw,54px)">${t.coH}</h2>
@@ -664,34 +582,12 @@ ${chromeTop(lang)}
   </div>
 </section>
 
-<section class="wrap sec bb media">
+<section id="media" class="wrap sec bb media">
   <div class="head"><div><p class="eyebrow mono k"><i></i>${t.meEy}</p><h2 class="h2 rv">${t.meH}</h2></div><p class="mono k mut" style="margin:0">${t.meNote}</p></div>
   <div style="margin-top:56px;border-top:2px solid var(--ink)">
-    ${t.media.map(([o, d, ti], i) => `<a class="tr" href="${LINKS.press[i]}" target="_blank" rel="noopener"><span class="m-o sg">${o}</span><span class="m-d mono">${d}</span><span class="m-t">${ti}${t.kr}</span><span class="c-go sg" aria-hidden="true" style="width:auto">↗</span></a>`).join('')}
+    ${t.media.map((m, i) => [m, i]).reverse().map(([[o, d, ti], i], j) => `<a class="tr${j >= 6 ? ' x' : ''}" href="${LINKS.press[i]}" target="_blank" rel="noopener"><span class="m-o sg">${o}</span><span class="m-d mono">${d}</span><span class="m-t">${ti}${t.kr}</span><span class="c-go sg" aria-hidden="true" style="width:auto">↗</span></a>`).join('')}
   </div>
-</section>
-
-<section id="careers" class="dk sec bb">
-  <div class="wrap">
-    <p class="eyebrow mono k"><i></i>${t.caEy}</p>
-    <h2 class="h2 rv">${t.caH}</h2>
-    <p class="lead rv" style="margin-top:24px;max-width:52ch">${t.caP}</p>
-    <div class="job">
-      <div>
-        <div class="pills mono k">${t.jobPills.map((p, i) => `<span${i === 0 ? ' class="a"' : ''}>${p}</span>`).join('')}</div>
-        <h3>${t.jobT}</h3>
-        <ul>${t.jobL.map(x => `<li>${x}</li>`).join('')}</ul>
-      </div>
-      <div>
-        <p class="mono mut" style="margin:0 0 12px">${t.lookK}</p>
-        ${t.look.map(([b, k, d, a]) => `<div class="crit"><div class="row"><b>${b}</b><span class="mono k" style="color:${a ? 'var(--acc)' : '#9a9a9a'}">${k}</span></div><p>${d}</p></div>`).join('')}
-      </div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:32px">
-      <ol class="process mono k">${t.process.map((p, i) => `<li${i === 3 ? ' class="a"' : ''}><i>${i + 1}</i>${p}</li>`).join('')}</ol>
-      <a class="btn inv" href="/careers.html">${t.rolesBtn} <span class="ar">→</span></a>
-    </div>
-  </div>
+  <div class="more-row"><button class="btn" type="button" id="me-more">${t.meMore} <span class="ar">↓</span></button></div>
 </section>
 
 <section id="profile" class="split bb">
@@ -751,7 +647,9 @@ ${chromeFoot(lang)}
 <script src="/home.js?v=${IMG.__v}" defer></script>
 </body>
 </html>
-`;
+`);
 }
+
+function renumber(html) { let n = 0; return html.replace(/(<p class="eyebrow[^"]*"><i><\/i>)\(\d+\) /g, (m, a) => `${a}(${String(n++).padStart(2, '0')}) `); }
 
 module.exports = { render, chromeTop, chromeFoot, T, IMG, EVENTS };
