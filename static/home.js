@@ -2,8 +2,8 @@
 (function () {
   var L = document.documentElement.lang === 'ko' ? 'ko' : 'en';
   var T = {
-    en: { copy: 'Copy', copied: 'Copied ✓', selected: 'Selected', bEmail: 'Please check your email address.', bAgree: 'Please agree to the required item to download.', bWait: 'Preparing your PDF…', bOk: 'Download started. If it didn’t, <a href="{pdf}" download>download it here</a>.', bErr: 'Something went wrong. Please try again, or email girr.official@gmail.com.', cMiss: 'Please check: ', cName: 'name', cOrg: 'organization', cEmail: 'a valid email', cMsg: 'message', cAgree: 'privacy consent', cOk: 'Your mail app is ready with the inquiry. If it didn’t open, write to girr.official@gmail.com.', subj: '[GIRR inquiry] ', pdfName: 'GIRR_Company_Profile_2026.pdf', fields: ['Type', 'Name', 'Organization', 'Email', 'Phone', 'Preferred date', 'Expected attendance', 'Message'] },
-    ko: { copy: '복사', copied: '복사됨 ✓', selected: '선택됨', bEmail: '이메일 주소를 확인해 주세요.', bAgree: '필수 항목(개인정보 수집·이용)에 동의해 주세요.', bWait: '준비 중입니다…', bOk: '다운로드를 시작했습니다. 시작되지 않으면 <a href="{pdf}" download>여기를 눌러 주세요</a>.', bErr: '잠시 후 다시 시도해 주세요. 계속 안 되면 girr.official@gmail.com 으로 요청해 주세요.', cMiss: '다음 항목을 확인해 주세요: ', cName: '담당자명', cOrg: '기관·회사명', cEmail: '올바른 이메일', cMsg: '문의 내용', cAgree: '개인정보 수집 동의', cOk: '메일 앱에 문의 내용을 채워 두었습니다. 메일 앱이 열리지 않으면 girr.official@gmail.com 으로 직접 보내주세요.', subj: '[기르 문의] ', pdfName: '기르_GIRR_회사소개서_2026.pdf', fields: ['문의 유형', '담당자', '기관·회사', '이메일', '연락처', '희망 일정', '예상 규모', '문의 내용'] }
+    en: { evMore: 'Show all 20', evLess: 'Show fewer', meMore: 'More press', meLess: 'Show fewer', copy: 'Copy', copied: 'Copied ✓', selected: 'Selected', bEmail: 'Please check your email address.', bAgree: 'Please agree to the required item to download.', bWait: 'Preparing your PDF…', bOk: 'Download started. If it didn’t, <a href="{pdf}" download>download it here</a>.', bErr: 'Something went wrong. Please try again, or email girr.official@gmail.com.', cMiss: 'Please check: ', cName: 'name', cOrg: 'organization', cEmail: 'a valid email', cMsg: 'message', cAgree: 'privacy consent', cOk: 'Your mail app is ready with the inquiry. If it didn’t open, write to girr.official@gmail.com.', subj: '[GIRR inquiry] ', pdfName: 'GIRR_Company_Profile_2026.pdf', fields: ['Type', 'Name', 'Organization', 'Email', 'Phone', 'Preferred date', 'Expected attendance', 'Message'] },
+    ko: { evMore: '전체 20건 보기', evLess: '접기', meMore: '기사 더 보기', meLess: '접기', copy: '복사', copied: '복사됨 ✓', selected: '선택됨', bEmail: '이메일 주소를 확인해 주세요.', bAgree: '필수 항목(개인정보 수집·이용)에 동의해 주세요.', bWait: '준비 중입니다…', bOk: '다운로드를 시작했습니다. 시작되지 않으면 <a href="{pdf}" download>여기를 눌러 주세요</a>.', bErr: '잠시 후 다시 시도해 주세요. 계속 안 되면 girr.official@gmail.com 으로 요청해 주세요.', cMiss: '다음 항목을 확인해 주세요: ', cName: '담당자명', cOrg: '기관·회사명', cEmail: '올바른 이메일', cMsg: '문의 내용', cAgree: '개인정보 수집 동의', cOk: '메일 앱에 문의 내용을 채워 두었습니다. 메일 앱이 열리지 않으면 girr.official@gmail.com 으로 직접 보내주세요.', subj: '[기르 문의] ', pdfName: '기르_GIRR_회사소개서_2026.pdf', fields: ['문의 유형', '담당자', '기관·회사', '이메일', '연락처', '희망 일정', '예상 규모', '문의 내용'] }
   }[L];
   function $(id) { return document.getElementById(id); }
 
@@ -46,12 +46,66 @@
     cnt.forEach(function (el) { co.observe(el); });
   }
 
+
+  // ---- 토스 스타일 모션: 스크롤 등장, 순차 지연, 문장 하이라이트 ----
+  var tw = document.documentElement.classList.contains('tw');
+  if (tw) {
+    var groups = [
+      ['.h2', 0], ['.lead', 1], ['.eyebrow', 0], ['.stat', 1], ['.card', 1], ['.tile', 1], ['#events .tr', 1], ['.chips', 0],
+      ['.prow', 1], ['.facts', 0], ['.ceo', 0], ['.team > div', 1], ['.media .tr', 1], ['.toc li', 1], ['.pf-form', 0], ['.aud > div', 1], ['.ct-l > div', 1], ['.cf', 0], ['.more-row', 0], ['.hero-meta > *', 1]
+    ];
+    var els = [];
+    groups.forEach(function (g) {
+      [].slice.call(document.querySelectorAll(g[0])).forEach(function (el) {
+        if (el.closest('.hero-l') && g[0] !== '.hero-meta > *') return;
+        if (el.hasAttribute('data-rv')) return;
+        el.setAttribute('data-rv', '');
+        if (g[1]) { var sib = [].slice.call(el.parentNode.children).filter(function (c) { return c.matches(g[0].split(' ').pop()); }); var k = sib.indexOf(el); el.style.setProperty('--d', Math.min(k, 7) * 70 + 'ms'); }
+        els.push(el);
+      });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+    // 행을 펼칠 때 새로 보이는 행도 바로 등장
+    window.__twShow = function (root) { [].slice.call(root.querySelectorAll('[data-rv]:not(.in)')).forEach(function (el) { el.style.setProperty('--d', '0ms'); requestAnimationFrame(function () { el.classList.add('in'); }); }); };
+  }
+  // 큰 문장: 스크롤에 따라 단어가 하나씩 진해짐
+  var stmt = document.querySelector('[data-stmt]');
+  if (stmt) {
+    var words = [].slice.call(stmt.querySelectorAll('span'));
+    var paint = function () {
+      var r = stmt.getBoundingClientRect(), vh = innerHeight;
+      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.45);
+      var n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    if (tw) { addEventListener('scroll', paint, { passive: true }); paint(); } else words.forEach(function (w) { w.classList.add('on'); });
+  }
+  // 더 보기 / 접기
+  function moreBtn(btnId, box, on, off) {
+    var b = $(btnId); if (!b || !box) return;
+    b.addEventListener('click', function () {
+      var open = box.classList.toggle('all');
+      b.firstChild.nodeValue = (open ? off : on) + ' ';
+      b.querySelector('.ar').textContent = open ? '↑' : '↓';
+      if (open && window.__twShow) window.__twShow(box);
+      if (!open) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  moreBtn('ev-more', $('events'), T.evMore, T.evLess);
+  moreBtn('me-more', document.querySelector('.media'), T.meMore, T.meLess);
+
   // 수행 실적 필터
   var chips = [].slice.call(document.querySelectorAll('[data-filter]'));
   chips.forEach(function (b) {
     b.addEventListener('click', function () {
       var f = b.dataset.filter, n = 0;
       chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      var ev = $('events'), mb = $('ev-more');
+      if (f !== 'all') { ev.classList.add('all'); if (mb) mb.parentNode.style.display = 'none'; if (window.__twShow) window.__twShow(ev); }
+      else { ev.classList.remove('all'); if (mb) { mb.parentNode.style.display = ''; mb.firstChild.nodeValue = T.evMore + ' '; mb.querySelector('.ar').textContent = '↓'; } }
       document.querySelectorAll('#events .tr').forEach(function (r) {
         var show = f === 'all' || r.dataset.cat === f; r.classList.toggle('hide', !show);
         if (show) { n++; r.querySelector('.c-no').textContent = (n < 10 ? '0' : '') + n; }
