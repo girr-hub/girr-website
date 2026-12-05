@@ -1,4 +1,4 @@
-/* 기르 홈페이지 — Toss 스타일 (밝은 회색 면, 둥근 카드, 큰 굵은 글자, 블루 포인트) · hero 16:11 */
+/* 기르 홈페이지 — Toss 스타일 (밝은 회색 면, 둥근 카드, 큰 굵은 글자, 블루 포인트) · hero 16:11 (r2) */
 @property --num{syntax:'<integer>';inherits:false;initial-value:0}
 :root{
   --blue:#3182f6;--blue-d:#1b64da;--blue-50:#e8f3ff;
