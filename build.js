@@ -208,13 +208,10 @@ function page({ title, description, canonical, body, jsonld = [], ogType = 'webs
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="기르 인사이트" href="${SITE}/insights/feed.xml">
 ${extraHead}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/home.css?v=${HOME.IMG.__v}">
 <link rel="stylesheet" href="/insights.css?v=${HOME.IMG.__v}">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body>
@@ -284,7 +281,7 @@ for (const p of posts) {
   </div>
 </div>
 </article>
-<section class="dk bb"><div class="wrap icta"><div><p class="eyebrow mono k"><i></i>Contact</p><h2 style="margin-top:18px">외국인 대상 행사·모객·투어,<br><span class="acc">기르와 함께 만들까요?</span></h2></div><a class="btn pri" href="/#contact">행사 문의하기 <span class="ar">→</span></a></div></section>
+<section><div class="wrap icta"><div><p class="eyebrow mono k"><i></i>Contact</p><h2 style="margin-top:18px">외국인 대상 행사·모객·투어,<br><span class="acc">기르와 함께 만들까요?</span></h2></div><a class="btn pri" href="/#contact">행사 문의하기 <span class="ar">→</span></a></div></section>
 ${(related.length + more.length) ? `<section class="wrap irel"><div class="head"><div><p class="eyebrow mono k"><i></i>Read next</p><h2 class="h2" style="font-size:clamp(30px,3.6vw,52px)">함께 읽으면 좋은 글</h2></div><a class="ul sg" href="/insights/" style="font-weight:700">전체 인사이트 →</a></div><div class="ilist">${[...related, ...more].map(r => row(r)).join('')}</div></section>` : ''}`;
   write(`insights/${p.meta.slug}/index.html`, page({
     title: `${p.meta.title} | 기르 인사이트`, description: p.meta.description, canonical: url, body, ogType: 'article',

@@ -234,7 +234,7 @@ const T = {
     profileBtn: '회사소개서 받기',
     meta: [['설립', '2025년 8월'], ['누적 수행', '행사 120회'], ['한 자리에', '28개국']],
     scroll: 'Scroll',
-    featured: 'Highlights', featuredT: '주요 행사 하이라이트 · 2025–2026', reelAlt: '기르가 운영한 포럼, 공공 축제, 박람회 부스, 글로벌 밋업, 대학 프로그램 현장 사진 모음',
+    featured: '하이라이트', featuredT: '주요 행사 · 2025–2026', reelAlt: '기르가 운영한 포럼, 공공 축제, 박람회 부스, 글로벌 밋업, 대학 프로그램 현장 사진 모음',
     heroAlt: '타일러 라쉬와 함께한 WAVE OF GSC 글로벌 밋업의 외국인 참가자들',
     marquee: ['MICE', 'Global meetup', 'Expo booth', 'Public event', 'Forum', 'Local tour'],
     numEy: '(00) 숫자로 보는 기르', numH: '', numStmt: '기르는 첫 1년 동안 120번의 행사를 맡았습니다. 공공 축제부터 대학 경진대회, 투자 포럼까지 1.9만 명의 외국인 커뮤니티와 함께 현장을 채웁니다.', caseEy: '(00) 대표 사례', caseH: '현장이<br>증명합니다<span class="dot">.</span>', evMore: '전체 20건 보기', evLess: '접기', meMore: '기사 더 보기', meLess: '접기',
@@ -445,7 +445,7 @@ function render(lang) {
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="keywords" content="기르, 주식회사 기르, GIRR, GIRR Inc., global event, MICE Korea, 글로벌 행사, MICE, 행사 대행, 외국인 모객, 외국인 행사, 로컬 투어, 코잼컨, KOGEMCON">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GIRR 기르">
 <meta property="og:url" content="${url}">
@@ -455,9 +455,6 @@ function render(lang) {
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:locale:alternate" content="${en ? 'ko_KR' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="/img/home/hero-1600.webp" imagesrcset="${IMG.hero.w.map(w => `/img/home/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="(max-width: 900px) 100vw, 40vw">
 <link rel="stylesheet" href="/home.css?v=${IMG.__v}">
@@ -470,7 +467,7 @@ function render(lang) {
 ${chromeTop(lang)}
 
 <main id="main">
-<section id="top" class="hero grid-bg">
+<section id="top" class="hero">
   <div class="wrap hero-l">
     <p class="eyebrow mono k"><i></i>${t.eyebrow}</p>
     <h1><span class="flip"><span>${t.h1[0]}</span></span><br><span class="flip f2"><span class="out">${t.h1[1]}</span></span><br><span class="flip f3"><span class="acc">${t.h1[2]}</span></span><span class="caret" aria-hidden="true"></span></h1>
@@ -650,6 +647,6 @@ ${chromeFoot(lang)}
 `);
 }
 
-function renumber(html) { let n = 0; return html.replace(/(<p class="eyebrow[^"]*"><i><\/i>)\(\d+\) /g, (m, a) => `${a}(${String(n++).padStart(2, '0')}) `); }
+function renumber(html) { let n = 0; return html.replace(/(<p class="eyebrow[^"]*"><i><\/i>)\(\d+\) /g, (m, a) => a); }
 
 module.exports = { render, chromeTop, chromeFoot, T, IMG, EVENTS };
