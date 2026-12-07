@@ -5,7 +5,9 @@
 ## 1. 발행 흐름
 - 새 글은 `content/insights/YYYY-MM-DD-영문슬러그.md` 파일 하나로 만든다. 하루 2편이므로 슬러그로 구분한다.
 - 브랜치 `insights/YYYY-MM-DD-am`(칼럼) 또는 `insights/YYYY-MM-DD-pm`(분석)에 커밋하고 `main` 으로 Pull Request 를 연다. PR 제목: `[인사이트 초안·칼럼]` 또는 `[인사이트 초안·분석]` + 글 제목.
-- Netlify 가 PR 마다 미리보기 주소를 만든다. 소피아가 **PR 을 병합(Merge)하면 게시**된다. `main` 에 직접 커밋하거나 병합하지 않는다.
+- **자동 게시(2026-12-07 대표 결정):** 8장 점검을 모두 통과하면 글을 쓴 작업이 그 PR 을 직접 squash 병합해 바로 게시한다. `gh api -X PUT repos/girr-hub/girr-website/pulls/<번호>/merge -f merge_method=squash`
+- 병합 뒤 `gh api repos/girr-hub/girr-website/commits/main/check-runs` 로 Cloudflare Pages 배포가 `completed:success` 인지 확인한다. 30분 넘게 `in_progress` 면 사소한 변경으로 재배포 PR 을 열어 병합한다.
+- 점검을 통과하지 못했거나 병합이 충돌하면 병합하지 않고 PR 을 열어 둔 채 이유를 대표에게 알린다. `main` 에 직접 커밋하지는 않는다.
 
 ## 2. 파일 형식
 ```
